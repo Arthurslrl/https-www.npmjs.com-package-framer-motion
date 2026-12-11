@@ -1,0 +1,6 @@
+{
+  "name": "master-bar",
+  "version": "0.1.0",
+  "description": "Barre au-dessus du prompt : anneaux contexte / 5 h / 7 j, cache chaud ou froid, bouton Master prompt",
+  "types": "./types/index.d.ts"
+}
