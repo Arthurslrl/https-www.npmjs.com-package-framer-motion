@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrimia v2 : planches de style</title>
+<meta name="claude:search" content="Planches de style pour la version 2 de Patrimia, logiciel de conformité pour cabinets de gestion de patrimoine : trois directions visuelles (vert forêt, corail et ardoise, nuit) appliquées à la même fiche client, avec un graphique en anneau de répartition du patrimoine par type d'actif, des pictogrammes ou des emoji par type, et le statut des documents réglementaires.">
+<meta name="theme-color" content="#e7e8e4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;scroll-padding-top:84px}
+body{margin:0;background:#e7e8e4;color:#1d2024;font:15px/1.5 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:2px solid #1d2024;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Barre de la page de planches ---------- */
+.deck-top{position:sticky;top:0;z-index:20;background:rgba(231,232,228,.92);backdrop-filter:blur(8px);border-bottom:1px solid #d3d5cf}
+.deck-in{max-width:1380px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.deck-in h1{font-size:17px;margin:0;font-weight:650;letter-spacing:-.01em;text-wrap:balance}
+.deck-in nav{display:flex;gap:4px;flex-wrap:wrap}
+.deck-in nav a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;color:#3b4047}
+.deck-in nav a:hover{background:#d9dbd5}
+.switch{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:#3b4047}
+.seg{display:inline-flex;background:#d9dbd5;border-radius:99px;padding:3px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:99px;font-size:14px;font-weight:550;color:#3b4047}
+.seg button[aria-pressed=true]{background:#fff;color:#1d2024;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.intro{max-width:1380px;margin:0 auto;padding:28px 28px 8px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px}
+.intro p{margin:0;color:#4a4f57;max-width:64ch}
+.intro ul{margin:0;padding-left:18px;color:#4a4f57}
+.intro b{color:#1d2024}
+
+.plate{max-width:1380px;margin:0 auto;padding:36px 28px 12px}
+.plate-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;margin-bottom:14px}
+.plate-h h2{margin:0;font-size:26px;letter-spacing:-.02em;font-weight:700}
+.plate-h p{margin:0;color:#4a4f57;max-width:70ch;grid-column:1}
+.plate-h dl{margin:0;grid-row:1 / span 2;grid-column:2;display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:13.5px}
+.plate-h dt{color:#6a7079}
+.plate-h dd{margin:0;font-weight:600}
+.scroller{overflow-x:auto;border-radius:18px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -24px rgba(30,34,40,.35)}
+.frame{min-width:1180px}
+.foot{max-width:1380px;margin:0 auto;padding:28px 28px 60px;color:#4a4f57;font-size:14px}
+
+/* ---------- Éléments communs aux trois planches ---------- */
+.pic{--c:#888;display:inline-grid;place-items:center;flex:none;border-radius:50%;background:color-mix(in srgb,var(--c) 20%,transparent);color:color-mix(in srgb,var(--c) 58%,#10141a)}
+.pic i{font-size:1.15em}
+.pic .em{font-size:1.05em;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+body:not(.emoji) .pic .em{display:none}
+body.emoji .pic i{display:none}
+.donut{display:block;overflow:visible}
+.donut .seg-arc{transition:opacity .2s,stroke-width .2s;cursor:pointer}
+.hl .seg-arc{opacity:.28}
+.hl .seg-arc.on{opacity:1}
+.hl [data-k]:not(.seg-arc){opacity:.55;transition:opacity .2s}
+.hl [data-k].on{opacity:1}
+.num{font-variant-numeric:tabular-nums}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+
+/* =========================================================
+   A. FORÊT : banque privée moderne
+   ========================================================= */
+.bA{--bg:#eef1ec;--sf:#fbfcfa;--ink:#14211b;--mu:#56635c;--ln:#d9dfd6;--rail:#15332a;--rail-ink:#d9e8df;--rail-mu:#8fb3a2;--amb:#e3a82b;--pri:#1f4d3d;
+  font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--bg);display:grid;grid-template-columns:228px minmax(0,1fr);min-height:860px}
+.bA .rail{background:var(--rail);color:var(--rail-ink);padding:26px 18px;display:flex;flex-direction:column;gap:26px}
+.bA .wm{font-weight:700;font-size:21px;letter-spacing:-.03em}
+.bA .wm span{color:var(--amb)}
+.bA .cab{font-size:13px;color:var(--rail-mu);margin-top:-20px}
+.bA .rail nav{display:flex;flex-direction:column;gap:2px}
+.bA .rail nav a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;padding:9px 12px;border-radius:8px;font-size:14.5px;color:var(--rail-ink);position:relative}
+.bA .rail nav a:hover{background:rgba(255,255,255,.06)}
+.bA .rail nav a.on{background:rgba(255,255,255,.09);font-weight:600}
+.bA .rail nav a.on::before{content:"";position:absolute;left:-18px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--amb)}
+.bA .rail nav small{font-size:12.5px;color:var(--rail-mu);font-variant-numeric:tabular-nums}
+.bA .rail nav small.alert{color:var(--amb);font-weight:600}
+.bA .rail-foot{margin-top:auto;font-size:14px;border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
+.bA .rail-foot span{display:block;font-size:12.5px;color:var(--rail-mu)}
+.bA .main{padding:26px 40px 40px;display:flex;flex-direction:column;gap:22px}
+.bA .crumb{font-size:13.5px;color:var(--mu)}
+.bA .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.bA h3{margin:0;font-size:34px;letter-spacing:-.03em;font-weight:700;line-height:1.1}
+.bA .head p{margin:6px 0 0;color:var(--mu);font-size:15.5px}
+.bA .acts{display:flex;gap:10px}
+.bA .btn{border-radius:9px;padding:10px 16px;font-weight:600;font-size:14.5px;border:1px solid var(--ln);background:var(--sf);display:inline-flex;gap:8px;align-items:center}
+.bA .btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.bA .btn:hover{border-color:#b9c3b6}
+.bA .btn.pri:hover{background:#163a2e}
+.bA .found{display:flex;align-items:center;gap:16px;background:#fbf3df;border-left:3px solid var(--amb);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14.5px}
+.bA .found b{font-weight:650}
+.bA .found .lnk{margin-left:auto;font-weight:650;color:var(--pri);background:none;border:0;padding:0;white-space:nowrap}
+.bA .tabs{display:flex;gap:26px;border-bottom:1px solid var(--ln)}
+.bA .tabs a{text-decoration:none;padding:0 0 11px;font-size:14.5px;color:var(--mu);border-bottom:2px solid transparent;margin-bottom:-1px}
+.bA .tabs a.on{color:var(--ink);font-weight:650;border-color:var(--pri)}
+.bA .pat{display:grid;grid-template-columns:330px minmax(0,1fr);gap:40px;align-items:start}
+.bA .chart{display:flex;flex-direction:column;align-items:center;gap:22px}
+.bA .fams{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln);padding-top:14px}
+.bA .fams div{font-size:13px;color:var(--mu)}
+.bA .fams b{display:block;font-size:17px;color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+.bA .fams i.sw{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
+.bA .rows{display:flex;flex-direction:column}
+.bA .fam-h{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:600;padding:16px 0 6px}
+.bA .fam-h:first-child{padding-top:0}
+.bA .row{display:grid;grid-template-columns:40px minmax(0,1fr) 130px 56px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln);outline-offset:4px}
+.bA .row .pic{width:40px;height:40px;font-size:19px}
+.bA .row b{display:block;font-weight:600}
+.bA .row span.d{font-size:13.5px;color:var(--mu)}
+.bA .row .m{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.bA .row .p{text-align:right;font-size:13.5px;color:var(--mu);font-variant-numeric:tabular-nums}
+.bA .row.debt .m{color:#8a3b2b}
+.bA .net{display:flex;justify-content:space-between;padding-top:12px;font-size:15px}
+.bA .net b{font-variant-numeric:tabular-nums}
+.bA h4{margin:4px 0 0;font-size:17px;font-weight:650}
+.bA .docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--ln);border-radius:12px;background:var(--sf);overflow:hidden}
+.bA .doc{padding:14px 16px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);display:flex;flex-direction:column;gap:4px}
+.bA .doc:nth-child(4n){border-right:0}
+.bA .doc:nth-child(n+5){border-bottom:0}
+.bA .doc .n{font-size:14px;font-weight:600}
+.bA .doc .w{font-size:13px;color:var(--mu)}
+.bA .st.ok{color:#256b43}.bA .st.warn{color:#9a5b00}.bA .st.bad{color:#a8322a}
+.bA .ctr-v{font:700 25px "Hanken Grotesk";fill:var(--ink);letter-spacing:-.02em}
+.bA .ctr-l{font:500 12.5px "Hanken Grotesk";fill:var(--mu)}
+
+/* =========================================================
+   B. CORAIL ET ARDOISE : fintech nette et chaleureuse
+   ========================================================= */
+.bB{--bg:#f4f5f7;--sf:#ffffff;--ink:#1c2230;--mu:#5d6676;--ln:#e3e6eb;--cor:#ee6a4d;--cor-s:#fde9e3;
+  font-family:"Figtree",system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:860px}
+.bB .top{display:flex;align-items:center;gap:30px;padding:16px 36px;background:var(--sf);border-bottom:1px solid var(--ln)}
+.bB .wm{font:750 22px "Bricolage Grotesque",sans-serif;letter-spacing:-.04em}
+.bB .wm span{color:var(--cor)}
+.bB .top nav{display:flex;gap:4px}
+.bB .top nav a{text-decoration:none;padding:8px 14px;border-radius:99px;font-size:14.5px;font-weight:550;color:var(--mu)}
+.bB .top nav a.on{background:var(--ink);color:#fff}
+.bB .top nav a:hover:not(.on){background:var(--bg)}
+.bB .search{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:99px;padding:8px 16px;color:var(--mu);font-size:14px;width:260px}
+.bB .me{width:36px;height:36px;border-radius:50%;background:#e8eaf0;display:grid;place-items:center;font-weight:700;font-size:13px}
+.bB .wrap{padding:28px 36px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.bB .card{background:var(--sf);border-radius:20px;padding:26px 28px;box-shadow:0 1px 2px rgba(28,34,48,.05)}
+.bB .hero{grid-column:1 / -1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
+.bB .ini{width:64px;height:64px;border-radius:20px;background:var(--cor-s);color:#b8432a;display:grid;place-items:center;font:750 24px "Bricolage Grotesque",sans-serif}
+.bB h3{margin:0;font:750 34px/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.035em}
+.bB .chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.bB .chips span{font-size:13.5px;padding:4px 11px;border-radius:99px;background:var(--bg);color:#3d4555;font-weight:550}
+.bB .btn{border-radius:99px;padding:11px 20px;font-weight:650;font-size:14.5px;border:0;background:var(--bg);display:inline-flex;gap:8px;align-items:center}
+.bB .btn.pri{background:var(--cor);color:#fff}
+.bB .btn.pri:hover{background:#dc5839}
+.bB .hero .acts{display:flex;gap:10px}
+.bB h4{margin:0;font:650 20px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.bB .pat-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.bB .totals{display:flex;gap:26px;font-size:13.5px;color:var(--mu)}
+.bB .totals b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700}
+.bB .pat{display:grid;grid-template-columns:290px minmax(0,1fr);gap:30px;align-items:center}
+.bB .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bB .tile{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--bg);outline-offset:2px}
+.bB .tile .pic{width:44px;height:44px;font-size:21px;grid-row:span 2;border-radius:14px}
+.bB .tile b{font-weight:650;font-size:14.5px;line-height:1.25}
+.bB .tile .v{display:flex;justify-content:space-between;font-size:14px;color:var(--mu)}
+.bB .tile .v strong{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:650}
+.bB .tile.debt{background:#fff6f3}
+.bB .tile.debt strong{color:#b8432a}
+.bB .ctr-v{font:750 24px "Bricolage Grotesque",sans-serif;fill:var(--ink);letter-spacing:-.03em}
+.bB .ctr-l{font:550 12.5px "Figtree";fill:var(--mu)}
+.bB .side{display:flex;flex-direction:column;gap:24px}
+.bB .found{background:var(--ink);color:#fff;border-radius:20px;padding:22px 24px}
+.bB .found h4{color:#fff;font-size:17px}
+.bB .found ul{margin:12px 0 16px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.bB .found li{display:flex;gap:10px;align-items:flex-start}
+.bB .found li i{color:#ffb3a1;margin-top:3px}
+.bB .found .btn{background:#fff;color:var(--ink)}
+.bB .docs{display:flex;flex-direction:column;margin-top:12px}
+.bB .doc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:14.5px}
+.bB .doc:last-child{border-bottom:0}
+.bB .doc .w{display:block;font-size:12.5px;color:var(--mu)}
+.bB .st{font-size:12.5px;padding:3px 10px;border-radius:99px}
+.bB .st.ok{background:#e4f4ea;color:#1f6b3e}.bB .st.warn{background:#fdf0d8;color:#8a5200}.bB .st.bad{background:#fde4e1;color:#a92c22}
+.bB .score{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.bB .score b{font:750 30px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.bB .score span{color:var(--mu);font-size:14px}
+
+/* =========================================================
+   C. NUIT : poste de travail sombre et dense
+   ========================================================= */
+.bC{--bg:#0f141b;--p1:#151b24;--p2:#1b2230;--ink:#e6eaf0;--mu:#8a94a3;--ln:#262e3b;--acc:#8fd0ff;
+  font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);display:grid;grid-template-columns:64px 240px minmax(0,1fr) 290px;min-height:860px;color-scheme:dark}
+.bC .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.bC .ico{border-right:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 0}
+.bC .ico .wm{font:600 15px "IBM Plex Mono",monospace;color:var(--acc);margin-bottom:14px;letter-spacing:-.04em}
+.bC .ico a{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--mu);font-size:20px;text-decoration:none}
+.bC .ico a.on{background:var(--p2);color:var(--ink)}
+.bC .ico a:hover{color:var(--ink)}
+.bC .list{border-right:1px solid var(--ln);display:flex;flex-direction:column}
+.bC .list-h{padding:18px 16px 12px;display:flex;flex-direction:column;gap:10px}
+.bC .list-h b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:500}
+.bC .fake-in{display:flex;align-items:center;gap:8px;background:var(--p1);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;color:var(--mu);font-size:13.5px}
+.bC .cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:10px 16px;border-top:1px solid var(--ln);font-size:14px}
+.bC .cl span{font-size:12.5px;color:var(--mu)}
+.bC .cl em{font-style:normal;font-size:12px;align-self:center;grid-row:span 2}
+.bC .cl.on{background:var(--p2);box-shadow:inset 2px 0 0 var(--acc)}
+.bC .center{padding:24px 30px;display:flex;flex-direction:column;gap:20px}
+.bC h3{margin:0;font-size:28px;font-weight:600;letter-spacing:-.02em}
+.bC .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.bC .facts div{background:var(--p1);padding:10px 14px;font-size:12.5px;color:var(--mu)}
+.bC .facts b{display:block;color:var(--ink);font-size:14.5px;font-weight:500}
+.bC .pat{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px 26px;align-items:center;background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:20px}
+.bC .pat .tbl{grid-column:1 / -1}
+.bC .pat-h{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:baseline}
+.bC h4{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:500}
+.bC table{width:100%;border-collapse:collapse;font-size:14px}
+.bC th{text-align:left;font-weight:500;color:var(--mu);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:0 8px 8px;border-bottom:1px solid var(--ln)}
+.bC td{padding:8px;border-bottom:1px solid var(--ln)}
+.bC tr:last-child td{border-bottom:0}
+.bC td.r,.bC th.r{text-align:right}
+.bC td .pic{width:30px;height:30px;font-size:16px;vertical-align:middle;margin-right:10px}
+.bC .debt td{color:#ff9b8f}
+.bC .ctr-v{font:500 21px "IBM Plex Mono",monospace;fill:var(--ink);letter-spacing:-.04em}
+.bC .ctr-l{font:400 12px "IBM Plex Sans";fill:var(--mu)}
+.bC .fams{display:flex;flex-direction:column;gap:10px;font-size:14px}
+.bC .fams div{display:flex;justify-content:space-between;gap:12px;color:var(--mu);padding-bottom:10px;border-bottom:1px solid var(--ln)}
+.bC .fams div:last-child{border-bottom:0;padding-bottom:0}
+.bC td .d{display:block;font-size:12.5px;color:var(--mu)}
+.bC td .t{display:flex;align-items:center}
+.bC .pic{color:color-mix(in srgb,var(--c) 85%,#ffffff);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.bC td.r{white-space:nowrap}
+.bC .fams b{color:var(--ink);font-weight:500}
+.bC .fams i.sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.bC .right{border-left:1px solid var(--ln);padding:24px 20px;display:flex;flex-direction:column;gap:22px;background:var(--p1)}
+.bC .doc{display:grid;grid-template-columns:18px minmax(0,1fr);gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.bC .doc i{grid-row:span 2;margin-top:2px;font-size:17px}
+.bC .doc span{font-size:12.5px;color:var(--mu)}
+.bC .ok i{color:#6fd39a}.bC .warn i{color:#ffc561}.bC .bad i{color:#ff8a7e}
+.bC .bad span{color:#ffb1a8}
+.bC .found{border:1px solid #3a4d63;border-radius:10px;padding:14px;background:#14202d}
+.bC .found ul{margin:10px 0 12px;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.bC .btn{border-radius:8px;padding:9px 14px;font-weight:500;font-size:14px;border:1px solid var(--ln);background:var(--p2);color:var(--ink);display:inline-flex;gap:8px;align-items:center}
+.bC .btn.pri{background:var(--acc);border-color:var(--acc);color:#0b1a26;font-weight:600}
+.bC .btn.pri:hover{background:#b0deff}
+.bC .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.bC .head p{margin:4px 0 0;color:var(--mu);font-size:14px}
+.bC .head .acts{display:flex;gap:8px}
+
+@media (max-width:760px){
+  .intro{grid-template-columns:minmax(0,1fr)}
+  .deck-in{padding:12px 16px;gap:12px}
+  .switch{margin-left:0}
+  .plate,.intro,.foot{padding-inline:16px}
+  .plate-h{grid-template-columns:minmax(0,1fr)}
+  .plate-h dl{grid-row:auto;grid-column:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="deck-top">
+  <div class="deck-in">
+    <h1>Patrimia v2 : trois pistes de style</h1>
+    <nav aria-label="Planches"><a href="#a">A. Forêt</a><a href="#b">B. Corail</a><a href="#c">C. Nuit</a></nav>
+    <div class="switch"><span id="sw-l">Types de patrimoine</span>
+      <div class="seg" role="group" aria-labelledby="sw-l">
+        <button type="button" data-mode="pic" aria-pressed="true">Pictos</button>
+        <button type="button" data-mode="emoji" aria-pressed="false">Emoji</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="intro" aria-label="Mode d'emploi">
+  <p>Le même écran, la fiche de Marc Delaunay, dans trois univers différents. Le contenu ne change pas, seuls la police, les couleurs et la mise en page changent. Passez la souris sur l'anneau ou sur une ligne pour voir chaque type de patrimoine.</p>
+  <ul>
+    <li><b>Anneau du patrimoine</b> : un segment par type, regroupés par famille (immobilier, financier, liquidités).</li>
+    <li><b>Pictos ou emoji</b> : le bouton en haut à droite bascule les trois planches.</li>
+    <li>Les couleurs des statuts (vert, orange, rouge) restent celles de votre Excel.</li>
+  </ul>
+</section>
+
+<section class="plate" id="a" aria-labelledby="a-t">
+  <div class="plate-h">
+    <h2 id="a-t">A. Forêt</h2>
+    <p>Banque privée, en moderne. Menu vert sapin, fond clair légèrement verdi, touche ambrée pour ce qui demande votre attention. Aéré, posé, rassurant.</p>
+    <dl><dt>Police</dt><dd>Hanken Grotesk</dd><dt>Couleurs</dt><dd>Vert sapin, ambre, blanc cassé</dd><dt>Structure</dt><dd>Menu latéral sombre</dd></dl>
+  </div>
+  <div class="scroller"><div class="frame bA" data-board="A">
+    <aside class="rail">
+      <div class="wm">patrimia<span>.</span></div>
+      <div class="cab">Valmonde Patrimoine</div>
+      <nav aria-label="Menu planche A">
+        <a href="#a">Tableau de bord</a>
+        <a href="#a" class="on" aria-current="page">Clients <small>24</small></a>
+        <a href="#a">Conformité <small class="alert">10</small></a>
+        <a href="#a">Campagnes <small>1</small></a>
+        <a href="#a">Collecte</a>
+        <a href="#a">Journal</a>
+        <a href="#a">Réglages</a>
+      </nav>
+      <div class="rail-foot">Camille Robin<span>Assistante conformité</span></div>
+    </aside>
+    <div class="main">
+      <div class="crumb">Clients / Marc Delaunay</div>
+      <div class="head">
+        <div><h3>Marc Delaunay</h3><p>66 ans, retraité depuis septembre. Marié, 3 enfants. Suivi par Thomas Arnaud.</p></div>
+        <div class="acts"><button class="btn" type="button"><i class="ph ph-device-mobile" aria-hidden="true"></i>Espace client</button><button class="btn pri" type="button">Mettre à jour le dossier</button></div>
+      </div>
+      <div class="found"><i class="ph ph-envelope-simple" aria-hidden="true"></i><span><b>3 changements repérés dans ses mails :</b> retraite, pension de 4 850 € par mois, 3 enfants au lieu de 2.</span><button class="lnk" type="button">Vérifier</button></div>
+      <nav class="tabs" aria-label="Onglets planche A"><a href="#a">Synthèse</a><a href="#a" class="on" aria-current="page">Patrimoine</a><a href="#a">Documents</a><a href="#a">Mails et fichiers</a><a href="#a">Historique</a></nav>
+      <div class="pat">
+        <div class="chart"><div data-donut="A"></div><div class="fams" data-fams="A"></div></div>
+        <div class="rows" data-rows="A"></div>
+      </div>
+      <h4>Documents réglementaires</h4>
+      <div class="docs" data-docs="A"></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="plate" id="b" aria-labelledby="b-t">
+  <div class="plate-h">
+    <h2 id="b-t">B. Corail et ardoise</h2>
+    <p>Fintech nette et chaleureuse. Fond gris très clair, blocs blancs bien arrondis, titres à caractère, corail pour l'action principale. Plus coloré, plus vivant.</p>
+    <dl><dt>Polices</dt><dd>Bricolage Grotesque et Figtree</dd><dt>Couleurs</dt><dd>Corail, ardoise, bleu lagon</dd><dt>Structure</dt><dd>Menu en haut</dd></dl>
+  </div>
+  <div class="scroller"><div class="frame bB" data-board="B">
+    <div class="top">
+      <div class="wm">patrimia<span>*</span></div>
+      <nav aria-label="Menu planche B"><a href="#b">Accueil</a><a href="#b" class="on" aria-current="page">Clients</a><a href="#b">Conformité</a><a href="#b">Campagnes</a><a href="#b">Collecte</a></nav>
+      <div class="search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i>Rechercher un client…</div>
+      <div class="me" aria-label="Camille Robin">CR</div>
+    </div>
+    <div class="wrap">
+      <div class="card hero">
+        <div class="ini" aria-hidden="true">MD</div>
+        <div><h3>Marc Delaunay</h3><div class="chips"><span>66 ans</span><span>Retraité</span><span>Marié, 3 enfants</span><span>Entzheim</span><span>Conseiller : Thomas Arnaud</span></div></div>
+        <div class="acts"><button class="btn" type="button">Espace client</button><button class="btn pri" type="button">Mettre à jour le dossier</button></div>
+      </div>
+      <div class="card">
+        <div class="pat-h"><h4>Patrimoine</h4>
+          <div class="totals"><div>Brut<b data-tot="brut"></b></div><div>Crédits<b data-tot="dette"></b></div><div>Net<b data-tot="net"></b></div></div>
+        </div>
+        <div class="pat"><div data-donut="B"></div><div class="tiles" data-rows="B"></div></div>
+      </div>
+      <div class="side">
+        <div class="found">
+          <h4>Repéré dans ses mails</h4>
+          <ul><li><i class="ph ph-arrow-right" aria-hidden="true"></i>Retraité depuis le 1er septembre</li><li><i class="ph ph-arrow-right" aria-hidden="true"></i>Pension d'environ 4 850 € par mois</li><li><i class="ph ph-arrow-right" aria-hidden="true"></i>3 enfants, 2 dans le dossier</li></ul>
+          <button class="btn" type="button">Vérifier et mettre à jour</button>
+        </div>
+        <div class="card">
+          <h4>Conformité</h4>
+          <div class="score"><b class="num">6 / 8</b><span>documents à jour</span></div>
+          <div class="docs" data-docs="B"></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="plate" id="c" aria-labelledby="c-t">
+  <div class="plate-h">
+    <h2 id="c-t">C. Nuit</h2>
+    <p>Poste de travail sombre et dense, pour qui passe la journée dans l'outil. Liste des clients toujours visible, chiffres en police à chasse fixe, bleu glacier pour l'action. Très « salle des marchés ».</p>
+    <dl><dt>Polices</dt><dd>IBM Plex Sans et Plex Mono</dd><dt>Couleurs</dt><dd>Bleu nuit, bleu glacier, lilas</dd><dt>Structure</dt><dd>Liste et fiche côte à côte</dd></dl>
+  </div>
+  <div class="scroller"><div class="frame bC" data-board="C">
+    <nav class="ico" aria-label="Menu planche C">
+      <div class="wm">pa.</div>
+      <a href="#c" aria-label="Tableau de bord"><i class="ph ph-squares-four" aria-hidden="true"></i></a>
+      <a href="#c" class="on" aria-label="Clients" aria-current="page"><i class="ph ph-users" aria-hidden="true"></i></a>
+      <a href="#c" aria-label="Conformité"><i class="ph ph-shield-check" aria-hidden="true"></i></a>
+      <a href="#c" aria-label="Campagnes"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></a>
+      <a href="#c" aria-label="Collecte"><i class="ph ph-envelope-simple" aria-hidden="true"></i></a>
+      <a href="#c" aria-label="Réglages"><i class="ph ph-gear" aria-hidden="true"></i></a>
+    </nav>
+    <div class="list">
+      <div class="list-h"><b>Clients</b><div class="fake-in"><i class="ph ph-magnifying-glass" aria-hidden="true"></i>Rechercher…</div></div>
+      <div class="cl"><div>Nathalie Courtois</div><em style="color:#ff8a7e">5 à régulariser</em><span class="mono">201 k€</span></div>
+      <div class="cl"><div>Thierry Klein</div><em style="color:#ff8a7e">3 à régulariser</em><span class="mono">1,08 M€</span></div>
+      <div class="cl on"><div>Marc Delaunay</div><em style="color:#ff8a7e">2 à régulariser</em><span class="mono">1,20 M€</span></div>
+      <div class="cl"><div>Karim Benali</div><em style="color:#ffc561">1 à renouveler</em><span class="mono">498 k€</span></div>
+      <div class="cl"><div>Monique Keller</div><em style="color:#ffc561">1 à renouveler</em><span class="mono">198 k€</span></div>
+      <div class="cl"><div>Élodie Vasseur</div><em style="color:#6fd39a">À jour</em><span class="mono">356 k€</span></div>
+      <div class="cl"><div>Bernard Kieffer</div><em style="color:#6fd39a">À jour</em><span class="mono">742 k€</span></div>
+      <div class="cl"><div>Romain Petit</div><em style="color:#ff8a7e">2 à régulariser</em><span class="mono">72 k€</span></div>
+    </div>
+    <div class="center">
+      <div class="head">
+        <div><h3>Marc Delaunay</h3><p>Client depuis 2019. Conseiller : Thomas Arnaud.</p></div>
+        <div class="acts"><button class="btn" type="button">Espace client</button><button class="btn pri" type="button">Mettre à jour</button></div>
+      </div>
+      <div class="facts"><div>Âge<b>66 ans</b></div><div>Situation<b>Marié, 3 enfants</b></div><div>Profession<b>Retraité</b></div><div>Profil<b>Prudent</b></div></div>
+      <div class="pat">
+        <div class="pat-h"><h4>Patrimoine</h4><span class="mono" style="font-size:13px;color:var(--mu)">mis à jour le 18/12/26</span></div>
+        <div data-donut="C"></div>
+        <div class="fams" data-fams="C"></div>
+        <div class="tbl" data-rows="C"></div>
+      </div>
+    </div>
+    <aside class="right">
+      <div>
+        <h4>Conformité</h4>
+        <div data-docs="C" style="margin-top:8px"></div>
+      </div>
+      <div class="found">
+        <h4 style="color:var(--acc)">Repéré dans ses mails</h4>
+        <ul><li>Retraité depuis le 1er septembre</li><li>Pension d'environ 4 850 € par mois</li><li>3 enfants, 2 dans le dossier</li></ul>
+        <button class="btn pri" type="button">Vérifier</button>
+      </div>
+    </aside>
+  </div></div>
+</section>
+
+<p class="foot">Planches de travail. Cabinet, client et montants fictifs. Après votre choix, toute l'application est refaite dans le style retenu, avec le même contenu que la v1.</p>
+
+<script>
+(() => {
+  const NF = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+  const PF = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+  const eur = (n) => NF.format(n) + " €";
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const ASSETS = [
+    { k: "rp", fam: "imm", lab: "Résidence principale", det: "Maison à Entzheim", m: 485000, ph: "house", em: "🏠" },
+    { k: "loc", fam: "imm", lab: "Immobilier locatif", det: "T3 à Strasbourg, loué 890 € par mois", m: 212000, ph: "building-apartment", em: "🏢" },
+    { k: "scpi", fam: "imm", lab: "SCPI", det: "Pierre Rhénane, 128 parts", m: 64000, ph: "buildings", em: "🏘️" },
+    { k: "av", fam: "fin", lab: "Assurance-vie", det: "Horizon Vie Patrimoine, Altéa", m: 312481, ph: "umbrella", em: "☂️" },
+    { k: "pea", fam: "fin", lab: "PEA", det: "Banque Rhénane", m: 96350, ph: "chart-line-up", em: "📈" },
+    { k: "cto", fam: "fin", lab: "Compte-titres", det: "Banque Rhénane", m: 41200, ph: "chart-bar", em: "📊" },
+    { k: "per", fam: "fin", lab: "PER", det: "PER Altéa, ouvert en 2026", m: 20000, ph: "piggy-bank", em: "🐷" },
+    { k: "liq", fam: "liq", lab: "Livrets et comptes", det: "Livret A, LDDS, compte courant", m: 38900, ph: "coins", em: "💶" }
+  ];
+  const DEBT = { k: "debt", lab: "Crédit immobilier", det: "Prêt du T3, jusqu'en 2031", m: -74300, ph: "key", em: "🔑" };
+  const FAMS = [{ k: "imm", lab: "Immobilier" }, { k: "fin", lab: "Financier" }, { k: "liq", lab: "Liquidités" }];
+  const DOCS = [
+    { lab: "Document d'entrée en relation", court: "DER", st: "ok", txt: "À jour", d: "jusqu'en mai 2027" },
+    { lab: "Lettre de mission", court: "Lettre de mission", st: "ok", txt: "À jour", d: "jusqu'en mars 2027" },
+    { lab: "Recueil d'informations", court: "Recueil", st: "bad", txt: "Expiré", d: "depuis novembre 2026" },
+    { lab: "Profil investisseur", court: "Profil investisseur", st: "warn", txt: "À revoir", d: "passage à la retraite" },
+    { lab: "Préférences de durabilité", court: "Durabilité", st: "ok", txt: "À jour", d: "jusqu'en août 2027" },
+    { lab: "Pièce d'identité", court: "Pièce d'identité", st: "ok", txt: "À jour", d: "jusqu'en juin 2029" },
+    { lab: "Justificatif de domicile", court: "Domicile", st: "bad", txt: "Expiré", d: "depuis octobre 2026" },
+    { lab: "Origine des fonds", court: "Origine des fonds", st: "ok", txt: "À jour", d: "jusqu'en janvier 2028" }
+  ];
+  const ST_ICON = { ok: "check-circle", warn: "clock-countdown", bad: "warning-circle" };
+  const brut = ASSETS.reduce((s, a) => s + a.m, 0);
+  const net = brut + DEBT.m;
+  const pct = (m) => PF.format((m / brut) * 100) + " %";
+
+  // Couleurs des types, par planche : une teinte par famille, déclinée par type
+  const COL = {
+    A: { rp: "#1f4d3d", loc: "#3d7a62", scpi: "#8bb9a3", av: "#c98f1e", pea: "#dcae4f", cto: "#ebcb86", per: "#f3e0b5", liq: "#7d8a96", debt: "#a8503d" },
+    B: { rp: "#ee6a4d", loc: "#f4937c", scpi: "#f9c0b2", av: "#1f7a99", pea: "#3fa1c2", cto: "#7cc3db", per: "#b6dfec", liq: "#e7b53c", debt: "#b8432a" },
+    C: { rp: "#8fd0ff", loc: "#4f9fdc", scpi: "#2d6aa3", av: "#c4b2ff", pea: "#9d86f2", cto: "#7a63d6", per: "#ddd2ff", liq: "#e6cf96", debt: "#ff9b8f" }
+  };
+  const FAMCOL = { A: { imm: "#1f4d3d", fin: "#c98f1e", liq: "#7d8a96" }, B: { imm: "#ee6a4d", fin: "#1f7a99", liq: "#e7b53c" }, C: { imm: "#8fd0ff", fin: "#c4b2ff", liq: "#e6cf96" } };
+  const RING = { A: { size: 300, w: 34, gap: 2.2, cap: "butt", track: "#e4e9e1" }, B: { size: 280, w: 30, gap: 5, cap: "round", track: "#f1f2f5" }, C: { size: 190, w: 22, gap: 1.6, cap: "butt", track: "#1f2733" } };
+
+  const pic = (a, b) => '<span class="pic" style="--c:' + COL[b][a.k] + '"><i class="ph-duotone ph-' + a.ph + '" aria-hidden="true"></i><span class="em" aria-hidden="true">' + a.em + "</span></span>";
+
+  function donut(b) {
+    const o = RING[b], r = 80, C = 2 * Math.PI * r;
+    const capPad = o.cap === "round" ? o.w * 0.5 : 0;
+    let off = 0, segs = "";
+    ASSETS.forEach((a) => {
+      const len = (a.m / brut) * C;
+      const vis = Math.max(len - o.gap - capPad, 0.6);
+      segs += '<circle class="seg-arc" data-k="' + a.k + '" cx="100" cy="100" r="' + r + '" fill="none" stroke="' + COL[b][a.k] + '" stroke-width="' + (o.w * 0.5) + '" stroke-linecap="' + o.cap + '" stroke-dasharray="' + vis.toFixed(2) + " " + (C - vis).toFixed(2) + '" stroke-dashoffset="' + (-(off + (o.gap + capPad) / 2)).toFixed(2) + '" transform="rotate(-90 100 100)"><title>' + esc(a.lab + " : " + eur(a.m) + ", " + pct(a.m)) + "</title></circle>";
+      off += len;
+    });
+    const label = "Répartition du patrimoine brut de " + eur(brut) + " : " + ASSETS.map((a) => a.lab + " " + pct(a.m)).join(", ");
+    return '<svg class="donut" viewBox="0 0 200 200" width="' + o.size + '" height="' + o.size + '" role="img" aria-label="' + esc(label) + '">' +
+      '<circle cx="100" cy="100" r="' + r + '" fill="none" stroke="' + o.track + '" stroke-width="' + (o.w * 0.5) + '"/>' + segs +
+      '<text class="ctr-v" x="100" y="99" text-anchor="middle" data-ctr-v>' + esc(eur(net)) + '</text><text class="ctr-l" x="100" y="119" text-anchor="middle" data-ctr-l>patrimoine net</text></svg>';
+  }
+  function fams(b) {
+    return FAMS.map((f) => { const t = ASSETS.filter((a) => a.fam === f.k).reduce((s, a) => s + a.m, 0); return '<div><span><i class="sw" style="background:' + FAMCOL[b][f.k] + '"></i>' + f.lab + "</span><b" + (b === "C" ? ' class="mono"' : "") + ">" + (b === "C" ? eur(t) + " <span style=\"color:var(--mu)\">" + pct(t) + "</span>" : eur(t)) + "</b></div>"; }).join("") +
+      (b === "C" ? '<div><span>Crédits</span><b class="mono" style="color:#ff9b8f">' + eur(DEBT.m) + '</b></div>' : "");
+  }
+  function rowsA() {
+    return FAMS.map((f) => '<div class="fam-h">' + f.lab + "</div>" + ASSETS.filter((a) => a.fam === f.k).map((a) =>
+      '<div class="row" data-k="' + a.k + '" tabindex="0">' + pic(a, "A") + "<div><b>" + esc(a.lab) + '</b><span class="d">' + esc(a.det) + '</span></div><div class="m">' + eur(a.m) + '</div><div class="p">' + pct(a.m) + "</div></div>").join("")).join("") +
+      '<div class="fam-h">Crédits</div><div class="row debt">' + pic(DEBT, "A") + "<div><b>" + DEBT.lab + '</b><span class="d">' + DEBT.det + '</span></div><div class="m">' + eur(DEBT.m) + '</div><div class="p"></div></div>' +
+      '<div class="net"><span>Patrimoine net</span><b>' + eur(net) + "</b></div>";
+  }
+  function rowsB() {
+    return ASSETS.map((a) => '<div class="tile" data-k="' + a.k + '" tabindex="0">' + pic(a, "B") + "<b>" + esc(a.lab) + '</b><div class="v"><strong>' + eur(a.m) + "</strong><span>" + pct(a.m) + "</span></div></div>").join("") +
+      '<div class="tile debt">' + pic(DEBT, "B") + "<b>" + DEBT.lab + '</b><div class="v"><strong>' + eur(DEBT.m) + "</strong><span>jusqu'en 2031</span></div></div>";
+  }
+  function rowsC() {
+    return '<table><caption class="sr">Détail du patrimoine</caption><thead><tr><th>Type</th><th class="r">Montant</th><th class="r">Part</th></tr></thead><tbody>' +
+      ASSETS.map((a) => '<tr data-k="' + a.k + '" tabindex="0"><td><div class="t">' + pic(a, "C") + "<div>" + esc(a.lab) + '<span class="d">' + esc(a.det) + '</span></div></div></td><td class="r mono">' + eur(a.m) + '</td><td class="r mono" style="color:var(--mu)">' + pct(a.m) + "</td></tr>").join("") +
+      '<tr class="debt"><td><div class="t">' + pic(DEBT, "C") + "<div>" + DEBT.lab + '<span class="d">' + DEBT.det + '</span></div></div></td><td class="r mono">' + eur(DEBT.m) + '</td><td></td></tr></tbody></table>';
+  }
+  function docs(b) {
+    if (b === "A") return DOCS.map((d) => '<div class="doc"><span class="n">' + esc(d.lab) + '</span><span class="st ' + d.st + '"><i class="ph ph-' + ST_ICON[d.st] + '" aria-hidden="true"></i>' + d.txt + '</span><span class="w">' + d.d + "</span></div>").join("");
+    if (b === "B") return DOCS.map((d) => '<div class="doc"><div>' + esc(d.court) + '<span class="w">' + d.d + '</span></div><span class="st ' + d.st + '">' + d.txt + "</span></div>").join("");
+    return DOCS.map((d) => '<div class="doc ' + d.st + '"><i class="ph ph-' + ST_ICON[d.st] + '" aria-hidden="true"></i><div>' + esc(d.court) + '</div><span>' + d.txt + ", " + d.d + "</span></div>").join("");
+  }
+
+  ["A", "B", "C"].forEach((b) => {
+    document.querySelector('[data-donut="' + b + '"]').innerHTML = donut(b);
+    const f = document.querySelector('[data-fams="' + b + '"]'); if (f) f.innerHTML = fams(b);
+    document.querySelector('[data-rows="' + b + '"]').innerHTML = b === "A" ? rowsA() : b === "B" ? rowsB() : rowsC();
+    document.querySelector('[data-docs="' + b + '"]').innerHTML = docs(b);
+  });
+  document.querySelector('[data-tot="brut"]').textContent = eur(brut);
+  document.querySelector('[data-tot="dette"]').textContent = eur(DEBT.m);
+  document.querySelector('[data-tot="net"]').textContent = eur(net);
+
+  // Survol et focus : l'anneau et la liste se répondent, le centre affiche le type survolé
+  function hi(board, k) {
+    const a = ASSETS.find((x) => x.k === k);
+    board.classList.toggle("hl", !!a);
+    board.querySelectorAll("[data-k]").forEach((el) => el.classList.toggle("on", !!a && el.dataset.k === k));
+    const v = board.querySelector("[data-ctr-v]"), l = board.querySelector("[data-ctr-l]");
+    v.textContent = a ? eur(a.m) : eur(net);
+    l.textContent = a ? a.lab + ", " + pct(a.m) : "patrimoine net";
+  }
+  document.querySelectorAll("[data-board]").forEach((board) => {
+    board.addEventListener("pointerover", (e) => { const t = e.target.closest("[data-k]"); hi(board, t ? t.dataset.k : null); });
+    board.addEventListener("pointerleave", () => hi(board, null));
+    board.addEventListener("focusin", (e) => { const t = e.target.closest("[data-k]"); hi(board, t ? t.dataset.k : null); });
+    board.addEventListener("focusout", () => hi(board, null));
+  });
+
+  // Pictos ou emoji
+  document.querySelectorAll("[data-mode]").forEach((btn) => btn.addEventListener("click", () => {
+    const emoji = btn.dataset.mode === "emoji";
+    document.body.classList.toggle("emoji", emoji);
+    document.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", String(x === btn)));
+  }));
+})();
+</script>
+</body>
+</html>
