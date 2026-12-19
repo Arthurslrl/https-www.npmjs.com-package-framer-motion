@@ -223,16 +223,15 @@
   /* ================= Rendu : coquille ================= */
   const NAV = [
     { h: "tableau", label: "Tableau de bord" },
-    { h: "clients", label: "Clients", cnt: () => scoped().length, sr: "clients" },
-    { h: "conformite", label: "Suivi de conformité", cnt: () => scoped().filter((c) => clientState(c).st === "bad").length, hot: true, sr: "clients avec des documents expirés ou manquants" },
-    { h: "campagnes", label: "Campagnes et relances", cnt: () => S.campagnes.reduce((n, k) => n + k.items.filter((i) => ["envoye", "relance", "ouvert", "signe"].includes(i.statut) && inScope(i.cid)).length, 0), sr: "dossiers en cours chez les clients" },
+    { h: "clients", label: "Clients", cnt: () => scoped().filter((c) => clientState(c).st === "bad").length, hot: true, sr: "clients avec des documents expirés ou manquants" },
+    { h: "campagnes", label: "Campagnes", cnt: () => S.campagnes.reduce((n, k) => n + k.items.filter((i) => ["envoye", "relance", "ouvert", "signe"].includes(i.statut) && inScope(i.cid)).length, 0), sr: "dossiers en cours chez les clients" },
     { h: "collecte", label: "Collecte IA", cnt: () => DEMO.filter((id) => !S.collected[id] && inScope(id)).length, sr: "dossiers avec de nouvelles informations repérées" },
-    { h: "journal", label: "Journal de conformité" },
+    { h: "journal", label: "Journal" },
     { h: "reglages", label: "Réglages" }
   ];
   function shell(route, content) {
     const base = route.split("-")[0];
-    const map = { client: "clients", campagne: "campagnes", collecte: "collecte" };
+    const map = { client: "clients", conformite: "clients", campagne: "campagnes", collecte: "collecte" };
     const cur = map[base] || base;
     const link = (n) => { const v = n.cnt ? n.cnt() : 0; return '<a href="#' + n.h + '"' + (cur === n.h ? ' aria-current="page"' : "") + "><span>" + n.label + "</span>" + (v ? '<span class="cnt' + (n.hot ? " hot" : "") + '">' + v + '<span class="sr"> ' + esc(n.sr) + "</span></span>" : "") + "</a>"; };
     return '<a class="skip" href="#page" data-a="skip">Aller au contenu</a><div class="app">' +
@@ -274,18 +273,16 @@
     const tasks = [];
     S.campagnes.forEach((k) => {
       const sig = k.items.filter((i) => i.statut === "signe" && inScope(i.cid));
-      if (sig.length) tasks.push({ cls: "ok", t: plural(sig.length, "dossier signé", "dossiers signés") + " à classer", s: "Campagne " + k.nom + ". Les documents signés sont prêts à rejoindre les dossiers.", btn: '<button class="btn sm pri" data-a="classer-tout" data-k="' + k.id + '">Classer</button>' });
+      if (sig.length) tasks.push({ cls: "ok", t: plural(sig.length, "dossier signé", "dossiers signés") + " à classer", s: "Campagne " + k.nom, btn: '<button class="btn sm pri" data-a="classer-tout" data-k="' + k.id + '">Classer</button>' });
       const due = k.items.filter((i) => { const n = nextRelance(i); return n && n !== "appel" && n <= TODAY && inScope(i.cid); });
-      if (due.length) tasks.push({ cls: "warn", t: plural(due.length, "relance") + " prévue" + (due.length > 1 ? "s" : "") + " aujourd'hui", s: S.settings.autoRelance ? "Envoi automatique à 8 h 30, ou maintenant si vous préférez." : "Les relances automatiques sont désactivées.", btn: '<button class="btn sm" data-a="relancer-dues" data-k="' + k.id + '">Envoyer maintenant</button>' });
+      if (due.length) tasks.push({ cls: "warn", t: plural(due.length, "relance") + " prévue" + (due.length > 1 ? "s" : "") + " aujourd'hui", s: S.settings.autoRelance ? "Envoi automatique à 8 h 30" : "Relances automatiques désactivées", btn: '<button class="btn sm" data-a="relancer-dues" data-k="' + k.id + '">Relancer</button>' });
       const call = k.items.filter((i) => nextRelance(i) === "appel" && inScope(i.cid));
-      if (call.length) tasks.push({ cls: "bad", t: plural(call.length, "client") + " sans réponse après " + S.settings.relances.length + " relances", s: "Un appel du conseiller est recommandé.", btn: '<a class="btn sm" href="#campagne-' + k.id + '">Voir les clients</a>' });
+      if (call.length) tasks.push({ cls: "bad", t: plural(call.length, "client") + " sans réponse après " + S.settings.relances.length + " relances", s: "Appel du conseiller recommandé", btn: '<a class="btn sm" href="#campagne-' + k.id + '">Voir les clients</a>' });
     });
-    DEMO.forEach((id) => {
-      const c = S.clients.find((x) => x.id === id);
-      if (!S.collected[id] && inScope(id)) tasks.push({ cls: "acc", t: "Nouvelles informations repérées pour " + fullName(c), s: PD.reperes[id].charAt(0).toUpperCase() + PD.reperes[id].slice(1), btn: '<a class="btn sm" href="#collecte-' + id + '">Vérifier</a>' });
-    });
+    const found = DEMO.filter((id) => !S.collected[id] && inScope(id)).map((id) => S.clients.find((x) => x.id === id));
+    if (found.length) tasks.push({ cls: "acc", t: "Infos repérées par l'IA, à valider", html: found.map((c) => '<a href="#client-' + c.id + '">' + esc(fullName(c)) + "</a>").join(", "), btn: '<a class="btn sm" href="#client-' + found[0].id + '">Valider</a>' });
     const horsCamp = states.filter((x) => x.s.n.bad > 0).length;
-    if (horsCamp) tasks.push({ cls: "bad", t: plural(horsCamp, "client") + " avec des documents expirés ou manquants", s: "Préparez une campagne : documents pré-remplis, mails rédigés et relances automatiques.", btn: '<a class="btn sm" href="#campagne-nouvelle">Préparer une campagne</a>' });
+    if (horsCamp) tasks.push({ cls: "bad", t: plural(horsCamp, "client") + " avec des documents expirés ou manquants", s: "Documents pré-remplis et relances automatiques", btn: '<a class="btn sm" href="#campagne-nouvelle">Nouvelle campagne</a>' });
     const rank = { bad: 0, warn: 1, acc: 2, ok: 3 };
     tasks.sort((a, b) => rank[a.cls] - rank[b.cls]);
 
@@ -317,8 +314,8 @@
 
     const k1 = S.campagnes[0];
     const figs = [
-      ["#clients", "Encours conseillé", eurK(enc), plural(cl.length, "client"), ""],
-      ["#conformite", "Dossiers complets", pct + " %", complets + " sur " + cl.length, ""],
+      ["#clients-all", "Encours conseillé", eurK(enc), plural(cl.length, "client"), ""],
+      ["#clients-ok", "Dossiers complets", pct + " %", complets + " sur " + cl.length, ""],
       ["#conformite-bad", "Expirés ou manquants", String(nBad), "documents obligatoires", "bad"],
       ["#conformite-warn", "À renouveler", String(nWarn), "sous " + S.settings.alerte + " jours", "warn"],
       ["#campagnes", "Chez le client", String(nWait), "documents envoyés", ""]
@@ -327,8 +324,8 @@
     return '<div class="phead"><div><h1>Tableau de bord</h1><p class="sub">' + esc(T.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })) + ". " + esc(scopeLabel()) + " : " + plural(tasks.length, "point") + " à traiter.</p></div>" +
       '<div class="row"><a class="btn" href="#collecte">' + ic("file-magnifying-glass") + 'Collecte IA</a><a class="btn pri" href="#campagne-nouvelle">' + ic("paper-plane-tilt") + "Nouvelle campagne</a></div></div>" +
       '<section class="figs" aria-label="Indicateurs">' + figs.map((f) => '<a href="' + f[0] + '"><span class="k">' + f[1] + '</span><span class="v' + (f[4] ? " " + f[4] : "") + '">' + f[2] + '</span><span class="d">' + f[3] + "</span></a>").join("") + "</section>" +
-      '<section class="card"><div class="card-h"><h2>À traiter</h2><span class="muted">Du plus urgent au moins urgent</span></div>' +
-      (tasks.length ? '<div class="tasks">' + tasks.map((t) => '<div class="task ' + t.cls + '"><div><div class="t">' + esc(t.t) + '</div><div class="s">' + esc(t.s) + "</div></div>" + t.btn + "</div>").join("") + "</div>" : '<div class="empty">' + ic("check-circle") + "<p>Rien à traiter pour le moment.</p></div>") +
+      '<section class="card"><h2>À traiter</h2>' +
+      (tasks.length ? '<div class="tasks">' + tasks.map((t) => '<div class="task ' + t.cls + '"><div><div class="t">' + esc(t.t) + '</div><div class="s">' + (t.html || esc(t.s)) + "</div></div>" + t.btn + "</div>").join("") + "</div>" : '<div class="empty">' + ic("check-circle") + "<p>Rien à traiter pour le moment.</p></div>") +
       "</section>" +
       (k1 ? '<section class="card"><div class="card-h"><div><h2>' + esc(k1.nom) + '</h2><p class="muted">Campagne lancée le ' + fdate(k1.cree) + ", " + plural(campStats(k1).total, "client") + '</p></div><a class="btn" href="#campagne-' + k1.id + '">Ouvrir la campagne</a></div>' + pipeHtml(campStats(k1)) + "</section>" : "") +
       '<div class="grid g2">' +
@@ -360,20 +357,24 @@
       '</div><div class="progress" role="img" aria-label="Avancement : ' + n.classe + " classés, " + n.signe + " signés, " + n.ouvert + " liens ouverts sur " + n.total + '"><span class="b-ok" style="width:' + ((n.classe / tot) * 100) + '%"></span><span class="b-wait" style="width:' + ((n.signe / tot) * 100) + '%"></span><span class="b-warn" style="width:' + ((n.ouvert / tot) * 100) + '%"></span></div>';
   }
 
-  /* ================= Page : clients ================= */
+  /* ================= Page : clients (liste et suivi des documents) ================= */
   let Q = "";
-  let CF = "all";
+  let MF = "all";
+  const FILTERS = [["all", "Tous"], ["bad", "Expirés ou manquants"], ["warn", "À renouveler"], ["wait", "Chez le client"], ["ok", "À jour"]];
+  const inFilter = (c, f) => { const s = clientState(c); return f === "all" || (f === "ok" ? s.st === "ok" : s.n[f] > 0); };
+  const filtered = () => { let cl = scoped().filter((c) => inFilter(c, MF)); if (Q) { const q = Q.toLowerCase(); cl = cl.filter((c) => (fullName(c) + " " + c.ville + " " + c.profession).toLowerCase().includes(q)); } return cl; };
+  function clientsHead(view, tools) {
+    const all = scoped();
+    return '<div class="phead"><div><h1>Clients</h1><p class="sub">' + esc(scopeLabel()) + ". " + plural(all.length, "client") + ", " + eurK(all.reduce((s, c) => s + encours(c), 0)) + " d'encours conseillé.</p></div>" +
+      '<nav class="seg" aria-label="Affichage des clients">' + [["clients", "Liste", "list-bullets"], ["conformite", "Suivi des documents", "squares-four"]].map((v) => '<a href="#' + v[0] + '"' + (view === v[0] ? ' aria-current="page"' : "") + ">" + ic(v[2]) + v[1] + "</a>").join("") + "</nav></div>" +
+      '<div class="spread"><div class="seg" role="group" aria-label="Filtrer les clients">' + FILTERS.map((f) => '<button data-a="mf" data-v="' + f[0] + '" aria-pressed="' + (MF === f[0]) + '">' + f[1] + ' <span class="num">' + all.filter((c) => inFilter(c, f[0])).length + "</span></button>").join("") + "</div>" + (tools || "") + "</div>";
+  }
   function pageClients() {
-    let cl = scoped();
-    if (Q) { const q = Q.toLowerCase(); cl = cl.filter((c) => (fullName(c) + " " + c.ville + " " + c.profession).toLowerCase().includes(q)); }
-    if (CF === "todo") cl = cl.filter((c) => ["bad", "warn"].includes(clientState(c).st));
-    if (CF === "ok") cl = cl.filter((c) => clientState(c).st === "ok");
-    cl = cl.slice().sort((a, b) => encours(b) - encours(a));
-    return '<div class="phead"><div><h1>Clients</h1><p class="sub">' + esc(scopeLabel()) + ". " + plural(cl.length, "client") + ", " + eurK(cl.reduce((s, c) => s + encours(c), 0)) + " d'encours conseillé.</p></div>" +
-      '<div class="seg" role="group" aria-label="Filtrer les clients">' + [["all", "Tous"], ["todo", "À traiter"], ["ok", "À jour"]].map((f) => '<button data-a="cf" data-v="' + f[0] + '" aria-pressed="' + (CF === f[0]) + '">' + f[1] + "</button>").join("") + "</div></div>" +
+    const cl = filtered().sort((a, b) => encours(b) - encours(a));
+    return clientsHead("clients") +
       (cl.length ? '<div class="tbl-wrap"><table class="stack"><thead><tr><th>Client</th><th>Conseiller</th><th class="r">Encours conseillé</th><th class="r">Patrimoine net</th><th>Conformité</th><th class="r">Dernier rendez-vous</th></tr></thead><tbody>' +
         cl.map((c) => '<tr class="link" data-go="#client-' + c.id + '" tabindex="0"><td data-l="Client"><div class="who"><b><a href="#client-' + c.id + '" tabindex="-1">' + esc(c.civ + " " + fullName(c)) + "</a></b><small>" + esc(c.profession) + ", " + esc(c.ville) + '</small></div></td><td class="nw" data-l="Conseiller">' + esc(consName(c.conseiller)) + '</td><td class="r num" data-l="Encours">' + eur(encours(c)) + '</td><td class="r num" data-l="Patrimoine net"><span class="pn">' + miniDonut(c) + eur(actifNet(c)) + '</span></td><td data-l="Conformité">' + clientTag(c) + '</td><td class="r num" data-l="Rendez-vous">' + fshort(c.dernierRdv) + "</td></tr>").join("") +
-        "</tbody></table></div>" : '<div class="card empty">' + ic("magnifying-glass") + "<p>Aucun client ne correspond à « " + esc(Q) + " ».</p></div>");
+        "</tbody></table></div>" : '<div class="card empty">' + ic("magnifying-glass") + "<p>" + (Q ? "Aucun client ne correspond à « " + esc(Q) + " »." : "Aucun client dans ce filtre.") + "</p></div>");
   }
 
   /* ================= Page : fiche client ================= */
@@ -382,19 +383,58 @@
     const c = S.clients.find((x) => x.id === id);
     if (!c) return notFound();
     const s = clientState(c);
-    const tabs = [["synthese", "Synthèse"], ["patrimoine", "Patrimoine"], ["documents", "Documents"], ["echanges", "Mails et fichiers"], ["historique", "Historique"]];
+    const tabs = [["synthese", "Synthèse"], ["documents", "Documents"], ["patrimoine", "Patrimoine"], ["activite", "Activité"]];
     let body = "";
     if (TAB === "synthese") body = tabSynthese(c, s);
     if (TAB === "patrimoine") body = tabPatrimoine(c);
     if (TAB === "documents") body = tabDocuments(c, s);
-    if (TAB === "echanges") body = tabEchanges(c);
-    if (TAB === "historique") body = tabHistorique(c);
-    const found = DEMO.includes(c.id) && !S.collected[c.id] ? '<div class="found-strip">' + ic("envelope-simple-open") + "<span><b>Repéré dans " + plural(c.mails.length, "mail") + " et " + plural(c.fichiers.length, "fichier") + " :</b> " + esc(PD.reperes[c.id]) + '</span><a class="lnk" href="#collecte-' + c.id + '">Vérifier</a></div>' : "";
+    if (TAB === "activite") body = tabActivite(c);
     return '<div class="head-block"><div class="crumb"><a href="#clients">Clients</a>' + ic("caret-right") + "<span>" + esc(fullName(c)) + "</span></div>" +
-      '<div class="phead"><div><h1>' + esc(c.civ + " " + fullName(c)) + '</h1><p class="sub">' + age(c) + " ans, " + esc(c.profession) + ". Conseiller : " + esc(consName(c.conseiller)) + ". Profil " + esc(c.profil.toLowerCase()) + ".</p></div>" +
-      '<div class="row"><a class="btn" href="#espace-' + c.id + '">' + ic("device-mobile") + 'Espace client</a><a class="btn" href="#collecte-' + c.id + '">' + ic("file-magnifying-glass") + 'Collecter</a><button class="btn pri" data-a="maj-client" data-c="' + c.id + '">' + ic("paper-plane-tilt") + "Mettre à jour le dossier</button></div></div></div>" +
-      found +
+      '<div class="phead"><div><h1>' + esc(c.civ + " " + fullName(c)) + '</h1><p class="sub">' + age(c) + " ans, " + esc(c.profession) + ". Conseiller : " + esc(consName(c.conseiller)) + ".</p></div>" +
+      '<a class="btn" href="#espace-' + c.id + '">' + ic("device-mobile") + "Espace client</a></div></div>" +
+      dossierBanner(c, s) + propsCard(c) +
       '<div class="tabs" role="tablist" aria-label="Fiche client">' + tabs.map((t) => '<button role="tab" data-a="tab" data-v="' + t[0] + '" aria-selected="' + (TAB === t[0]) + '">' + t[1] + "</button>").join("") + "</div>" + body;
+  }
+  // Ce que le conseiller doit savoir en arrivant : l'état du dossier et la seule action utile
+  function openItem(cid) { let o = null; S.campagnes.forEach((k) => k.items.forEach((it) => { if (it.cid === cid && ["envoye", "relance", "ouvert", "signe"].includes(it.statut)) o = { k, it }; })); return o; }
+  function dossierBanner(c, s) {
+    const todo = s.ds.filter((d) => d.st === "bad" || d.st === "warn");
+    const signed = s.ds.filter((d) => d.txt === "Signé, à classer");
+    const sent = s.ds.filter((d) => d.txt === "Envoyé au client");
+    const open = openItem(c.id);
+    const names = (ds) => ds.map((d) => d.court).join(", ");
+    let st, icon, title, detail, act = "";
+    if (todo.length) {
+      st = s.n.bad ? "bad" : "warn"; icon = s.n.bad ? "warning-circle" : "clock-countdown";
+      title = s.n.bad ? "Dossier incomplet" : "Dossier à renouveler bientôt";
+      detail = [s.n.bad ? plural(s.n.bad, "document expiré ou manquant", "documents expirés ou manquants") : "", s.n.warn ? plural(s.n.warn, "document", "documents") + " à renouveler sous " + S.settings.alerte + " jours" : ""].filter(Boolean).join(", ") + " : " + names(todo) + (sent.length ? ". " + plural(sent.length, "autre déjà chez le client", "autres déjà chez le client") : "") + ".";
+      act = '<button class="btn pri" data-a="maj-client" data-c="' + c.id + '">' + ic("paper-plane-tilt") + "Envoyer au client</button>";
+    } else if (signed.length) {
+      st = "ok"; icon = "signature"; title = plural(signed.length, "document signé", "documents signés") + " à classer"; detail = names(signed) + ".";
+      act = '<button class="btn pri" data-a="classer-client" data-c="' + c.id + '">' + ic("tray-arrow-down") + "Classer</button>";
+    } else if (sent.length) {
+      const nx = open ? nextRelance(open.it) : null;
+      st = "wait"; icon = "paper-plane-tilt"; title = "En attente du client";
+      detail = plural(sent.length, "document envoyé", "documents envoyés") + (open ? " le " + fdate(open.it.envoye) : "") + (nx === "appel" ? ". Relances terminées : appel conseillé." : nx ? ". Prochaine relance le " + fdate(nx) + "." : ".");
+      if (open && ["envoye", "relance", "ouvert"].includes(open.it.statut)) act = '<button class="btn" data-a="relancer" data-k="' + open.k.id + '" data-c="' + c.id + '">' + ic("arrow-clockwise") + "Relancer</button>";
+    } else {
+      const next = s.ds.filter((d) => d.exp && d.req && d.st === "ok").sort((x, y) => (x.exp < y.exp ? -1 : 1))[0];
+      st = "ok"; icon = "check-circle"; title = "Dossier en règle"; detail = next ? "Prochaine échéance : " + next.court + ", le " + fdate(next.exp) + "." : "Tous les documents obligatoires sont à jour.";
+    }
+    return '<section class="dossier ' + st + '" aria-label="État du dossier">' + ic(icon) + '<div><h2>' + esc(title) + "</h2><p>" + esc(detail) + "</p></div>" + act + "</section>";
+  }
+  const stepsLive = () => '<div class="steps-live" aria-live="polite">' + ["Lecture de la fiche logiciel", "Lecture des mails et pièces jointes", "Lecture des fichiers du dossier", "Comparaison avec le dossier et contrôles"].map((s, i) => '<div class="' + (i < CR.step ? "done" : "") + '">' + (i < CR.step ? ic("check-circle") : i === CR.step ? '<span class="dots"><span></span><span></span><span></span></span>' : ic("circle")) + esc(s) + "</div>").join("") + "</div>";
+  // Les infos repérées par l'IA se valident sur la fiche, sans changer de page
+  function propsCard(c) {
+    if (!DEMO.includes(c.id) || S.collected[c.id]) return "";
+    if (CR.cid !== c.id && CR.phase !== "run") CR = Object.assign({}, CR, { cid: c.id, phase: S.results[c.id] ? "done" : "idle", err: "", acc: {}, accA: {} });
+    const mine = CR.cid === c.id;
+    const res = S.results[c.id];
+    const inner = mine && CR.phase === "run" ? stepsLive()
+      : mine && res ? collecteResults(c, res)
+      : '<div class="spread"><p>' + esc(PD.reperes[c.id].charAt(0).toUpperCase() + PD.reperes[c.id].slice(1).replace(/\.+$/, "")) + '.</p><button class="btn pri" data-a="cr-here" data-c="' + c.id + '">Voir les propositions</button></div>';
+    return '<section class="card props"><div class="card-h"><div><h2>Nouvelles infos repérées</h2><p class="muted">Dans ' + plural(c.mails.length, "mail") + " et " + plural(c.fichiers.length, "fichier") + ". Rien n'est modifié sans votre accord.</p></div>" + aiBadge() + "</div>" + inner +
+      (mine && CR.err ? '<div class="alert warn">' + ic("warning") + "<span>" + esc(CR.err) + "</span></div>" : "") + "</section>";
   }
   const docLine = (d) => d.exp ? (d.left < 0 ? "Expiré depuis le " : "Valable jusqu'au ") + fdate(d.exp) : d.req ? "Jamais reçu" : "Non requis pour ce client";
   function tabSynthese(c, s) {
@@ -406,7 +446,9 @@
     const infos = (c.infos || []).map((i) => [i.libelle, i.valeur]);
     const fams = parseFam(c);
     const brut = sum(c.actifs.filter((a) => a.montant > 0)), dette = sum(c.actifs.filter((a) => a.montant < 0));
-    return '<div class="grid g-75">' +
+    return '<section class="stack-s"><div class="card-h"><h2>Documents réglementaires</h2><button class="lnk" data-a="tab" data-v="documents">Voir le détail</button></div>' +
+      '<div class="docs-grid">' + s.ds.map((d) => '<button class="doc-cell" data-a="cell" data-c="' + c.id + '" data-d="' + d.key + '"><span class="n">' + esc(d.court) + "</span>" + stTag(d.st, d.txt) + '<span class="m">' + docLine(d) + "</span></button>").join("") + "</div></section>" +
+      '<div class="grid g-75">' +
       '<section class="card"><div class="card-h"><h2>Identité et situation</h2><span class="src">' + ic("database") + "Wealthcome (simulé)</span></div>" +
       '<div class="facts">' + facts.concat(infos).map((f) => '<div class="fact"><div class="k">' + esc(f[0]) + '</div><div class="v">' + esc(f[1]).replace("@", "<wbr>@") + "</div></div>").join("") + "</div>" +
       '<div class="facts foot-act ruled">' + [["Dernier rendez-vous", fdate(c.dernierRdv)], ["Profil investisseur", c.profil], ["Documents à jour", s.n.ok + " sur " + s.ds.filter((d) => d.st !== "none").length]].map((f) => '<div class="fact"><div class="k">' + f[0] + '</div><div class="v">' + esc(f[1]) + "</div></div>").join("") + "</div></section>" +
@@ -414,9 +456,7 @@
       '<div class="dz-row sm">' + donut(fams, { size: 168, sm: true, ctrV: eurK(brut + dette), ctrL: "net", fmt: eurK, of: "du brut", label: "Patrimoine de " + fullName(c) + " : " + fams.map((f) => f.label + " " + pc(f.m / brut)).join(", ") }) +
       '<div class="lg fam">' + fams.map((f) => '<div class="lg-row" data-k="' + esc(f.k) + '"><i class="dot" style="background:' + f.col + '"></i><span class="k">' + f.label + '</span><span class="m">' + eurK(f.m) + "</span></div>").join("") + "</div></div>" +
       '<div class="facts foot-act ruled">' + [["Brut", eurK(brut), ""], ["Crédits", dette ? "− " + eurK(-dette) : "0 €", dette ? " neg" : ""], ["Encours", eurK(encours(c)), ""]].map((f) => '<div class="fact"><div class="k">' + f[0] + '</div><div class="v num' + f[2] + '">' + f[1] + "</div></div>").join("") + "</div>" +
-      "</section></div>" +
-      '<section class="stack-s"><div class="card-h"><h2>Documents réglementaires</h2><div class="row">' + clientTag(c) + '<button class="btn sm" data-a="tab" data-v="documents">Gérer les documents</button></div></div>' +
-      '<div class="docs-grid">' + s.ds.map((d) => '<button class="doc-cell" data-a="cell" data-c="' + c.id + '" data-d="' + d.key + '"><span class="n">' + esc(d.court) + "</span>" + stTag(d.st, d.txt) + '<span class="m">' + docLine(d) + "</span></button>").join("") + "</div></section>";
+      "</section></div>";
   }
   function tabPatrimoine(c) {
     const pos = c.actifs.filter((a) => a.montant > 0), neg = c.actifs.filter((a) => a.montant < 0);
@@ -445,58 +485,42 @@
       ["Liquidités", eur(liq), mois ? NF1.format(mois) + " mois de revenus" : ""],
       ["Endettement", pc(-dette / brut), "crédits rapportés au brut"]
     ];
-    return '<section class="card"><div class="card-h"><div><h2>Patrimoine</h2><p class="muted">' + plural(pos.length, "actif") + (neg.length ? ", " + plural(neg.length, "crédit") : "") + '</p></div><div class="row"><a class="btn sm" href="#collecte-' + c.id + '">' + ic("file-magnifying-glass") + 'Importer depuis un relevé</a><button class="btn sm pri" data-a="add-actif" data-c="' + c.id + '">' + ic("plus") + "Ajouter une ligne</button></div></div>" +
+    return '<section class="card"><div class="card-h"><div><h2>Patrimoine</h2><p class="muted">' + plural(pos.length, "actif") + (neg.length ? ", " + plural(neg.length, "crédit") : "") + '</p></div><div class="row"><a class="btn sm" href="#collecte-' + c.id + '">' + ic("file-magnifying-glass") + 'Importer un relevé</a><button class="btn sm pri" data-a="add-actif" data-c="' + c.id + '">' + ic("plus") + "Ajouter une ligne</button></div></div>" +
       '<div class="pat" data-dz><div class="pat-chart">' + donut(parts, { size: 280, ctrV: eur(net), ctrL: "patrimoine net", of: "du brut", label: "Patrimoine brut de " + fullName(c) + ", " + eur(brut) + " : " + parts.map((p) => p.label + " " + pc(p.m / brut)).join(", ") }) +
       '<div class="kv">' + kv.map((x) => '<div><span>' + x[0] + (x[2] ? "<small>" + x[2] + "</small>" : "") + "</span><b" + (x[3] ? ' class="' + x[3] + '"' : "") + ">" + x[1] + "</b></div>").join("") + "</div></div>" +
       '<div class="assets">' + groups.map((g) => { const t = sum(g.items); return '<div class="fam-h">' + g.f + "<span>" + eur(t) + ", " + pc(t / brut) + "</span></div>" + g.items.map(row).join(""); }).join("") +
       (neg.length ? '<div class="fam-h">Crédits<span>' + eur(dette) + "</span></div>" + neg.map(row).join("") : "") +
-      '<div class="netline"><span>Patrimoine net</span><b>' + eur(net) + "</b></div></div></div>" +
-      '<p class="note">' + ic("lightbulb") + "Plus besoin de tout ressaisir : déposez un relevé ou laissez l'IA lire les mails du client, puis validez les lignes proposées.</p></section>";
+      '<div class="netline"><span>Patrimoine net</span><b>' + eur(net) + "</b></div></div></div></section>";
   }
   function tabDocuments(c, s) {
-    return '<section class="card"><div class="card-h"><h2>Documents réglementaires</h2><span class="muted">Durées de validité définies dans les réglages</span></div><div class="tbl-wrap"><table class="stack"><thead><tr><th>Document</th><th>Statut</th><th>Signé ou reçu le</th><th>Valable jusqu\'au</th><th class="r">Actions</th></tr></thead><tbody>' +
+    return '<section class="card"><div class="card-h"><h2>Documents réglementaires</h2><a class="lnk" href="#reglages">Règles de validité</a></div><div class="tbl-wrap"><table class="stack"><thead><tr><th>Document</th><th>Statut</th><th>Signé ou reçu le</th><th>Valable jusqu\'au</th><th class="r">Actions</th></tr></thead><tbody>' +
       s.ds.map((d) => '<tr><td data-l="Document"><b class="w5">' + esc(d.label) + '</b></td><td data-l="Statut">' + stTag(d.st, d.txt) + '</td><td class="num" data-l="Reçu le">' + (d.date ? fshort(d.date) : "") + '</td><td class="num" data-l="Valable jusqu\'au">' + (d.exp ? fshort(d.exp) : "") + '</td><td class="r" data-l="Actions"><div class="row end">' +
         (["der", "lm", "recueil", "profil", "esg", "lcb"].includes(d.key) ? '<button class="btn sm" data-a="generer" data-c="' + c.id + '" data-d="' + d.key + '">' + ic("file-text") + "Générer</button>" : '<button class="btn sm" data-a="recu" data-c="' + c.id + '" data-d="' + d.key + '">' + ic("upload-simple") + "Marquer reçu</button>") +
         (d.st === "wait" && c.docs[d.key].signe ? '<button class="btn sm pri" data-a="classer-doc" data-c="' + c.id + '" data-d="' + d.key + '">Classer</button>' : "") +
         "</div></td></tr>").join("") +
       "</tbody></table></div></section>";
   }
-  function tabEchanges(c) {
-    if (!c.mails.length && !c.fichiers.length) return '<section class="card empty">' + ic("envelope-simple-open") + "<p>Aucun mail ni fichier relié à ce client dans la démo.</p><p class=\"mw\">Avec la boîte mail du cabinet connectée, Patrimia rattache automatiquement les mails et pièces jointes de chaque client. Pour voir la collecte en action, ouvrez Nathalie Courtois, Marc Delaunay ou Karim Benali.</p><div class=\"row\"><a class=\"btn\" href=\"#client-c03-echanges\">Nathalie Courtois</a><a class=\"btn\" href=\"#client-c07-echanges\">Marc Delaunay</a><a class=\"btn\" href=\"#client-c12-echanges\">Karim Benali</a></div></section>";
+  function tabActivite(c) {
     const items = c.mails.map((m) => ({ d: m.date, h: '<button class="xrow" data-a="mail" data-c="' + c.id + '" data-m="' + m.id + '"><span class="xic">' + ic("envelope-simple") + '</span><span class="xb"><span class="o">' + esc(m.objet) + '</span><span class="x">' + esc(m.corps.replace(/\n+/g, " ")) + "</span>" + (m.pj.length ? '<span class="src">' + ic("paperclip") + esc(m.pj.join(", ")) + "</span>" : "") + '</span><span class="dt">Mail, ' + fshort(m.date) + "</span></button>" }))
       .concat(c.fichiers.map((f) => ({ d: f.date, h: '<div class="xrow"><span class="xic">' + ic("file-pdf") + '</span><span class="xb"><span class="o">' + esc(f.nom) + '</span><span class="x">' + esc(f.texte) + '</span></span><span class="dt">Fichier, ' + fshort(f.date) + "</span></div>" })))
-      .sort((a, b) => (a.d < b.d ? 1 : -1));
-    return '<section class="card"><div class="card-h"><div><h2>Mails et fichiers reliés</h2><p class="muted">Outlook et dossier partagé du cabinet (simulés)</p></div><a class="btn sm pri" href="#collecte-' + c.id + '">' + ic("file-magnifying-glass") + "Extraire les informations</a></div>" +
-      '<div class="xlist">' + items.map((x) => x.h).join("") + "</div></section>";
-  }
-  function tabHistorique(c) {
-    const ev = S.journal.filter((j) => j.cid === c.id);
-    return '<section class="card"><div class="card-h"><h2>Historique du dossier</h2><span class="muted">Horodaté, non modifiable</span></div>' + (ev.length ? '<div class="timeline">' + ev.map((j) => '<div class="tl"><span class="d">' + fshort(j.t) + " " + j.t.slice(11) + '</span><div><b class="w5">' + esc(j.action) + '</b> <span class="muted">par ' + esc(j.who) + '</span><div class="muted sm-t">' + esc(j.detail) + "</div></div></div>").join("") + "</div>" : '<div class="empty">' + ic("clock") + "<p>Aucun événement enregistré pour ce client.</p></div>") + "</section>";
+      .concat(S.journal.filter((j) => j.cid === c.id).map((j) => ({ d: j.t, h: '<div class="xrow ev"><span class="xic">' + ic("clock-counter-clockwise") + '</span><span class="xb"><span class="o">' + esc(j.action) + '</span><span class="x">' + esc(j.detail) + (j.detail ? ", " : "") + "par " + esc(j.who) + '</span></span><span class="dt">' + fshort(j.t) + " " + esc(j.t.slice(11)) + "</span></div>" })))
+      .sort((x, y) => (x.d < y.d ? 1 : -1));
+    return '<section class="card"><div class="card-h"><div><h2>Activité</h2><p class="muted">Mails et fichiers reliés, historique horodaté</p></div></div>' +
+      (items.length ? '<div class="xlist">' + items.map((x) => x.h).join("") + "</div>" : '<div class="empty">' + ic("clock") + "<p>Aucune activité pour ce client.</p></div>") + "</section>";
   }
 
-  /* ================= Page : suivi de conformité (remplace le tableur) ================= */
-  let MF = "all";
+  /* ---------- Vue « suivi des documents » : le tableur en couleurs ---------- */
   const SEL = new Set();
   function pageConformite() {
-    let cl = scoped();
-    if (MF === "bad") cl = cl.filter((c) => clientState(c).n.bad > 0);
-    if (MF === "warn") cl = cl.filter((c) => clientState(c).n.warn > 0);
-    if (MF === "wait") cl = cl.filter((c) => clientState(c).n.wait > 0);
-    if (Q) { const q = Q.toLowerCase(); cl = cl.filter((c) => fullName(c).toLowerCase().includes(q)); }
-    cl = cl.slice().sort((a, b) => clientState(b).n.bad - clientState(a).n.bad || clientState(b).n.warn - clientState(a).n.warn);
-    const all = scoped();
-    const cnt = (f) => all.filter((c) => clientState(c).n[f] > 0).length;
+    const cl = filtered().sort((a, b) => clientState(b).n.bad - clientState(a).n.bad || clientState(b).n.warn - clientState(a).n.warn);
     const selN = [...SEL].filter((id) => cl.some((c) => c.id === id)).length;
-    return '<div class="phead"><div><h1>Suivi de conformité</h1><p class="sub">Chaque case correspond à un document réglementaire. Les couleurs se mettent à jour seules, à partir des dates et des règles du cabinet.</p></div>' +
-      '<div class="row"><button class="btn pri" data-a="camp-from-sel" ' + (selN ? "" : "disabled") + ">" + ic("paper-plane-tilt") + "Lancer une campagne" + (selN ? " (" + selN + ")" : "") + "</button></div></div>" +
-      '<div class="spread"><div class="seg" role="group" aria-label="Filtrer les clients">' + [["all", "Tous", all.length], ["bad", "Expirés ou manquants", cnt("bad")], ["warn", "À renouveler", cnt("warn")], ["wait", "Chez le client", cnt("wait")]].map((f) => '<button data-a="mf" data-v="' + f[0] + '" aria-pressed="' + (MF === f[0]) + '">' + f[1] + ' <span class="num muted">' + f[2] + "</span></button>").join("") + "</div>" +
-      '<div class="legend"><span><i class="sw" style="background:var(--ok-bg);box-shadow:inset 0 0 0 1px var(--ok)"></i>À jour</span><span><i class="sw" style="background:var(--warn-bg);box-shadow:inset 0 0 0 1px var(--warn)"></i>À renouveler sous ' + S.settings.alerte + ' j</span><span><i class="sw" style="background:var(--bad-bg);box-shadow:inset 0 0 0 1px var(--bad)"></i>Expiré ou manquant</span><span><i class="sw" style="background:var(--wait-bg);box-shadow:inset 0 0 0 1px var(--wait)"></i>Chez le client</span><span><i class="sw" style="box-shadow:inset 0 0 0 1px var(--line2)"></i>Non requis</span></div></div>' +
+    const legend = '<div class="legend"><span><i class="sw" style="background:var(--ok-bg);box-shadow:inset 0 0 0 1px var(--ok)"></i>À jour</span><span><i class="sw" style="background:var(--warn-bg);box-shadow:inset 0 0 0 1px var(--warn)"></i>À renouveler sous ' + S.settings.alerte + ' j</span><span><i class="sw" style="background:var(--bad-bg);box-shadow:inset 0 0 0 1px var(--bad)"></i>Expiré ou manquant</span><span><i class="sw" style="background:var(--wait-bg);box-shadow:inset 0 0 0 1px var(--wait)"></i>Chez le client</span><span><i class="sw" style="box-shadow:inset 0 0 0 1px var(--line2)"></i>Non requis</span></div>';
+    return clientsHead("conformite", '<div class="row">' + (selN ? "" : '<span class="muted sm-t">Cochez des clients pour les relancer ensemble</span>') + '<button class="btn pri" data-a="camp-from-sel" ' + (selN ? "" : "disabled") + ">" + ic("paper-plane-tilt") + "Nouvelle campagne" + (selN ? " (" + selN + ")" : "") + "</button></div>") +
       (cl.length ? '<div class="tbl-wrap" style="max-height:70dvh"><table class="matrix"><thead><tr><th><label class="check"><input type="checkbox" data-a="sel-all" ' + (selN && selN === cl.length ? "checked" : "") + ' aria-label="Tout sélectionner"> Client</label></th>' +
         PD.docTypes.map((t) => "<th>" + esc(rule(t.key).court) + "</th>").join("") + "</tr></thead><tbody>" +
         cl.map((c) => '<tr><td><label class="check"><input type="checkbox" data-a="sel" data-c="' + c.id + '" ' + (SEL.has(c.id) ? "checked" : "") + ' aria-label="Sélectionner ' + esc(fullName(c)) + '"><span><a href="#client-' + c.id + '" style="color:var(--ink);text-decoration:none;font-weight:550">' + esc(fullName(c)) + '</a><br><small class="muted">' + esc(cons(c.conseiller).ini) + ", " + eurK(encours(c)) + "</small></span></label></td>" +
           docsOf(c).map((d) => '<td><button class="cell c-' + d.st + '" data-a="cell" data-c="' + c.id + '" data-d="' + d.key + '" aria-label="' + esc(d.label + " : " + d.txt) + '">' + esc(d.txt) + (d.exp && d.st !== "none" ? "<small>" + fmy(d.exp) + "</small>" : "") + "</button></td>").join("") + "</tr>").join("") +
-        "</tbody></table></div>" : '<div class="card empty">' + ic("check-circle") + "<p>Aucun client dans ce filtre.</p></div>") +
-      '<p class="note">' + ic("info") + "Les durées de validité sont des valeurs par défaut, à adapter à la procédure du cabinet dans les réglages. Le questionnaire d'origine des fonds n'est exigé ici qu'au-delà de " + eur(S.settings.docs.lcb.seuil) + " d'encours.</p>";
+        "</tbody></table></div>" + legend : '<div class="card empty">' + ic("check-circle") + "<p>Aucun client dans ce filtre.</p></div>");
   }
 
   /* ================= Pages : campagnes ================= */
@@ -507,12 +531,12 @@
     const key = (x) => (x.nx === "appel" ? "0" : x.nx);
     up.sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
     const stLbl = { envoye: ["wait", "Envoyé"], relance: ["warn", "Relancé"], ouvert: ["wait", "Lien ouvert"] };
-    return '<div class="phead"><div><h1>Campagnes et relances</h1><p class="sub">Une campagne envoie à chaque client ses documents pré-remplis, un mail personnalisé et un lien pour signer en ligne. Les relances partent seules jusqu\'à la signature.</p></div><a class="btn pri" href="#campagne-nouvelle">' + ic("plus") + "Nouvelle campagne</a></div>" +
-      '<section class="card flat"><div class="spread"><div><h2>Relances automatiques</h2><p class="muted sm-t">Après l\'envoi, tant que le client n\'a pas signé</p></div><div class="cadence">' + S.settings.relances.map((r, i) => "<span>Relance " + (i + 1) + " : J+" + r + "</span>").join("") + '<span>Puis appel du conseiller</span></div><a class="btn sm" href="#reglages">Modifier</a></div></section>' +
+    return '<div class="phead"><div><h1>Campagnes</h1><p class="sub">' + plural(S.campagnes.length, "campagne") + ", " + plural(up.length, "dossier") + ' en attente de signature.</p></div><a class="btn pri" href="#campagne-nouvelle">' + ic("plus") + "Nouvelle campagne</a></div>" +
+      '<section class="card flat"><div class="spread"><div><h2>Relances automatiques</h2><p class="muted sm-t">Tant que le client n\'a pas signé</p></div><div class="cadence">' + S.settings.relances.map((r, i) => "<span>Relance " + (i + 1) + " : J+" + r + "</span>").join("") + '<span>Puis appel du conseiller</span></div><a class="btn sm" href="#reglages">Modifier</a></div></section>' +
       S.campagnes.slice().reverse().map((k) => { const n = campStats(k); return '<section class="card"><div class="card-h"><div><h2>' + esc(k.nom) + '</h2><p class="muted">Lancée le ' + fdate(k.cree) + " par " + esc(k.par) + ". " + esc(k.canal) + '.</p></div><a class="btn" href="#campagne-' + k.id + '">Ouvrir</a></div>' + pipeHtml(n) + "</section>"; }).join("") +
-      '<section class="card"><div class="card-h"><div><h2>Prochaines relances</h2><p class="muted">' + plural(up.length, "dossier") + " sans signature, toutes campagnes confondues</p></div>" + (S.settings.autoRelance ? stTag("ok", "Envoi automatique activé") : stTag("warn", "Envoi automatique en pause")) + "</div>" +
+      '<section class="card"><div class="card-h"><div><h2>Prochaines relances</h2><p class="muted">Toutes campagnes confondues</p></div>' + (S.settings.autoRelance ? stTag("ok", "Envoi automatique activé") : stTag("warn", "Envoi automatique en pause")) + "</div>" +
       (up.length ? '<div class="tbl-wrap"><table class="stack"><thead><tr><th>Client</th><th>Campagne</th><th>Statut</th><th>Prochaine étape</th><th class="r">Action</th></tr></thead><tbody>' +
-        up.map((x) => { const s = stLbl[x.it.statut] || ["wait", "Envoyé"]; const n = x.it.relances.length + 1; return '<tr><td data-l="Client"><div class="who"><b><a href="#client-' + x.c.id + '">' + esc(fullName(x.c)) + "</a></b><small>" + esc(consName(x.c.conseiller)) + '</small></div></td><td data-l="Campagne">' + esc(x.k.nom) + '</td><td data-l="Statut">' + stTag(s[0], s[1]) + '</td><td class="nw" data-l="Prochaine étape">' + (x.nx === "appel" ? stTag("bad", "Appeler le client") : x.nx <= TODAY ? stTag("warn", "Relance " + n + " à envoyer") : "Relance " + n + ", le " + fdate(x.nx)) + '</td><td class="r" data-l="Action">' + (x.nx === "appel" ? '<a class="btn sm" href="#client-' + x.c.id + '">Ouvrir la fiche</a>' : '<button class="btn sm" data-a="relancer" data-k="' + x.k.id + '" data-c="' + x.c.id + '">Relancer maintenant</button>') + "</td></tr>"; }).join("") +
+        up.map((x) => { const s = stLbl[x.it.statut] || ["wait", "Envoyé"]; const n = x.it.relances.length + 1; return '<tr><td data-l="Client"><div class="who"><b><a href="#client-' + x.c.id + '">' + esc(fullName(x.c)) + "</a></b><small>" + esc(consName(x.c.conseiller)) + '</small></div></td><td data-l="Campagne">' + esc(x.k.nom) + '</td><td data-l="Statut">' + stTag(s[0], s[1]) + '</td><td class="nw" data-l="Prochaine étape">' + (x.nx === "appel" ? stTag("bad", "Appeler le client") : x.nx <= TODAY ? stTag("warn", "Relance " + n + " à envoyer") : "Relance " + n + ", le " + fdate(x.nx)) + '</td><td class="r" data-l="Action">' + (x.nx === "appel" ? '<a class="btn sm" href="#client-' + x.c.id + '">Ouvrir la fiche</a>' : '<button class="btn sm" data-a="relancer" data-k="' + x.k.id + '" data-c="' + x.c.id + '">Relancer</button>') + "</td></tr>"; }).join("") +
         "</tbody></table></div>" : '<div class="empty">' + ic("check-circle") + "<p>Aucune relance en attente.</p></div>") + "</section>";
   }
   function pageCampagne(id) {
@@ -556,7 +580,7 @@
     let body = "";
     if (W.step === 1) {
       const next = (cls) => '<button class="btn pri' + (cls || "") + '" data-a="w-next" ' + (chosen.length ? "" : "disabled") + ">Continuer avec " + plural(chosen.length, "client") + "</button>";
-      body = '<section class="card"><div class="card-h"><h2>Critères</h2><span class="muted">La liste se met à jour à chaque changement</span></div>' +
+      body = '<section class="card"><div class="card-h"><h2>Critères</h2></div>' +
         '<div class="crit"><div class="fld"><label for="w-nom">Nom de la campagne</label><input type="text" id="w-nom" data-a="w-nom" value="' + esc(W.nom) + '"></div>' +
         '<div class="fld"><label for="w-jours">Horizon d\'anticipation (jours)</label><input type="number" id="w-jours" min="0" max="365" data-a="w-jours" value="' + W.jours + '"></div>' +
         '<fieldset class="fld"><legend class="lbl">Documents à reprendre</legend><label class="check"><input type="checkbox" data-a="w-bad" ' + (W.bad ? "checked" : "") + '> Expirés ou manquants</label><label class="check"><input type="checkbox" data-a="w-warn" ' + (W.warn ? "checked" : "") + "> Qui expirent bientôt</label></fieldset></div>" +
@@ -568,7 +592,7 @@
     }
     if (W.step === 2) {
       const ready = chosen.every((x) => W.drafts[x.c.id]);
-      body = '<section class="card"><div class="card-h"><div><h2>Mails personnalisés</h2><p class="muted">L\'IA rédige un mail par client à partir de son dossier : documents concernés, conseiller, ton choisi. Vous relisez et modifiez avant l\'envoi.</p></div>' + aiBadge() + '</div><div class="row"><div class="seg" role="group" aria-label="Ton des mails">' + [["cordial", "Cordial"], ["formel", "Formel"], ["bref", "Très court"]].map((t) => '<button data-a="w-ton" data-v="' + t[0] + '" aria-pressed="' + (W.ton === t[0]) + '">' + t[1] + "</button>").join("") + '</div><button class="btn pri" data-a="w-gen" ' + (W.gen === "run" ? "disabled" : "") + ">" + ic("pencil-simple-line") + (ready ? "Réécrire les mails" : "Rédiger les " + chosen.length + " mails") + '</button><button class="btn ghost" data-a="w-tpl">Utiliser le modèle standard</button></div>' +
+      body = '<section class="card"><div class="card-h"><div><h2>Mails personnalisés</h2><p class="muted">Un mail par client, à relire avant l\'envoi.</p></div>' + aiBadge() + '</div><div class="row"><div class="seg" role="group" aria-label="Ton des mails">' + [["cordial", "Cordial"], ["formel", "Formel"], ["bref", "Très court"]].map((t) => '<button data-a="w-ton" data-v="' + t[0] + '" aria-pressed="' + (W.ton === t[0]) + '">' + t[1] + "</button>").join("") + '</div><button class="btn pri" data-a="w-gen" ' + (W.gen === "run" ? "disabled" : "") + ">" + ic("pencil-simple-line") + (ready ? "Réécrire les mails" : "Rédiger les " + chosen.length + " mails") + '</button><button class="btn ghost" data-a="w-tpl">Utiliser le modèle standard</button></div>' +
         (W.gen === "run" ? '<div class="think"><span class="dots"><span></span><span></span><span></span></span>Rédaction en cours pour ' + plural(chosen.length, "client") + "…</div>" : "") +
         (W.err ? '<div class="alert warn">' + ic("warning") + "<span>" + esc(W.err) + "</span></div>" : "") + "</section>" +
         '<div class="drafts">' + chosen.map((x) => { const d = W.drafts[x.c.id]; return '<div class="draft"><div class="spread"><b>' + esc(fullName(x.c)) + '</b><span class="muted sm-t">' + esc(x.c.email) + "</span></div>" + (d ? '<div class="fld"><label for="obj-' + x.c.id + '">Objet</label><input type="text" id="obj-' + x.c.id + '" data-a="w-obj" data-c="' + x.c.id + '" value="' + esc(d.objet) + '"></div><div class="fld"><label for="txt-' + x.c.id + '">Message</label><textarea id="txt-' + x.c.id + '" data-a="w-txt" data-c="' + x.c.id + '">' + esc(d.corps) + '</textarea></div><p class="note">' + ic("link") + "Le lien sécurisé vers l'espace client est ajouté automatiquement sous la signature.</p>" : '<p class="muted">Mail pas encore rédigé.</p>') + "</div>"; }).join("") + "</div>" +
@@ -582,7 +606,7 @@
         '<section class="card"><h2>Ce qui va se passer</h2><ol class="flow">' + [["Aujourd'hui", "Envoi des " + chosen.length + " mails avec le lien sécurisé"], ["Dès l'ouverture", "Le client vérifie ses informations pré-remplies et signe"], ["J+" + S.settings.relances[0], "Relance automatique si rien n'est signé"], ["J+" + S.settings.relances[S.settings.relances.length - 1], "Dernière relance, puis alerte pour un appel"], ["À la signature", "Vous classez en un clic, les échéances se recalculent"]].map((x) => '<li><span class="d">' + esc(x[0]) + "</span><span>" + esc(x[1]) + "</span></li>").join("") + "</ol></section>" +
         '<div class="row"><button class="btn" data-a="w-back">Retour</button><button class="btn pri" data-a="w-launch">' + ic("paper-plane-tilt") + "Lancer la campagne</button></div>";
     }
-    return '<div class="head-block"><div class="crumb"><a href="#campagnes">Campagnes</a>' + ic("caret-right") + "<span>Nouvelle campagne</span></div><div class=\"phead\"><div><h1>Nouvelle campagne</h1><p class=\"sub\">Repérez les dossiers à mettre à jour, laissez l'IA préparer les mails, puis envoyez tout d'un coup.</p></div></div></div>" +
+    return '<div class="head-block"><div class="crumb"><a href="#campagnes">Campagnes</a>' + ic("caret-right") + "<span>Nouvelle campagne</span></div><div class=\"phead\"><div><h1>Nouvelle campagne</h1></div></div></div>" +
       '<div class="spread"><div class="wizard">' + steps.map((s, i) => '<span class="' + (W.step === i + 1 ? "on" : W.step > i + 1 ? "done" : "") + '">' + (W.step > i + 1 ? ic("check") : "") + s + "</span>").join("") + "</div>" + (W.step === 1 ? W.topNext : "") + "</div>" + body;
   }
 
@@ -610,12 +634,12 @@
         (CR.imgErr ? '<div class="alert warn">' + ic("warning") + "<span>" + esc(CR.imgErr) + "</span></div>" : "") +
         (CR.imgRes ? imgResults(c) : CR.imgURL ? '<img class="preview-doc" src="' + esc(CR.imgURL) + '" alt="Aperçu du document choisi : ' + esc(CR.imgName) + '">' : "") + "</div>"
       : '<div class="placeholder">' + ic("file-magnifying-glass") + "<p>Choisissez un spécimen ou déposez une image. Les informations lues apparaîtront ici, prêtes à rattacher au bon dossier.</p></div>";
-    return '<div class="phead"><div><h1>Collecte IA</h1><p class="sub">L\'IA va chercher les informations là où elles sont vraiment : logiciel, mails, dossier sur le poste. Elle propose, vous validez. Rien n\'est modifié sans votre accord.</p></div>' + aiBadge() + "</div>" +
-      '<section class="card"><div class="card-h"><h2>Mettre à jour un dossier</h2><div class="row"><label for="cr-client" class="lbl">Client</label><select id="cr-client" data-a="cr-client">' + opts + '</select><button class="btn pri" data-a="cr-run" ' + (CR.phase === "run" ? "disabled" : "") + ">" + (res ? "Relancer la collecte" : "Lancer la collecte") + "</button></div></div>" +
+    return '<div class="phead"><div><h1>Collecte IA</h1><p class="sub">L\'IA lit la fiche, les mails et les fichiers d\'un client. Elle propose, vous validez.</p></div>' + aiBadge() + "</div>" +
+      '<section class="card"><div class="card-h"><h2>Analyser un dossier</h2><div class="row"><label for="cr-client" class="lbl">Client</label><select id="cr-client" data-a="cr-client">' + opts + '</select><button class="btn pri" data-a="cr-run" ' + (CR.phase === "run" ? "disabled" : "") + ">" + (res ? "Analyser à nouveau" : "Lancer l'analyse") + "</button></div></div>" +
       '<div class="srcs">' + srcs.map((s) => '<div class="srcb"><span class="xic">' + ic(s.icon) + '</span><div><b>' + esc(s.n) + '</b><div class="m">' + esc(s.d) + "</div></div>" + (s.on ? stTag("ok", "Lu") : stTag("none", "Vide")) + "</div>").join("") + "</div>" +
-      (c.mails.length ? "" : '<p class="note">' + ic("info") + "Pour une démo parlante, choisissez Nathalie Courtois, Marc Delaunay ou Karim Benali.</p>") +
+      (c.mails.length ? "" : '<p class="note">' + ic("info") + "Mails reliés dans la démo : Nathalie Courtois, Marc Delaunay, Karim Benali.</p>") +
       results + "</section>" +
-      '<section class="card"><div class="card-h"><div><h2>Lire un document</h2><p class="muted">Relevé, facture ou pièce d\'identité : l\'IA en extrait les informations utiles au dossier.</p></div></div>' +
+      '<section class="card"><div class="card-h"><div><h2>Lire un document</h2><p class="muted">Relevé, facture ou pièce d\'identité</p></div></div>' +
       '<div class="reader"><div class="stack-s"><div class="spec-grid">' + SPECS.map((s) => '<button class="spec" data-a="spec" data-v="' + s.id + '" aria-pressed="' + (CR.spec === s.id) + '"><img alt="" src="' + specimenURL(s.id) + '"><span>' + esc(s.label) + "</span></button>").join("") + "</div>" +
       '<label class="drop" id="drop">' + ic("upload-simple") + " Ou déposez votre propre image (photo ou capture)<input type=\"file\" id=\"file\" accept=\"image/jpeg,image/png,image/webp,image/gif\" class=\"sr\"></label>" +
       '<p class="note">' + ic("lock-simple") + "Les fichiers sont seulement lus pour l'analyse : rien n'est conservé. Les spécimens sont des documents fictifs.</p></div>" +
@@ -630,7 +654,7 @@
       (ch.length ? '<div class="found-list">' + ch.map((x, i) => { const cf = confLbl[x.confiance] || confLbl.moyenne; return '<div class="found"><input type="checkbox" data-a="acc" data-i="' + i + '" ' + (CR.acc[i] !== false ? "checked" : "") + ' aria-label="Retenir ' + esc(x.libelle) + '"><div><div class="l">' + esc(x.libelle) + '</div><div class="conf conf-' + cf[0] + '">' + cf[1] + '</div></div><div><div class="val">' + esc(x.valeur) + "</div>" + (x.ancienne ? '<div class="old">' + esc(x.ancienne) + "</div>" : "") + '</div><span class="src">' + ic(x.source && x.source.type === "fichier" ? "file-pdf" : "envelope-simple") + esc((x.source && x.source.ref) || "") + "</span></div>"; }).join("") + "</div>" : "") +
       (ac.length ? '<h3>Patrimoine</h3><div class="found-list">' + ac.map((x, i) => '<div class="found asset-f"><input type="checkbox" data-a="accA" data-i="' + i + '" ' + (CR.accA[i] !== false ? "checked" : "") + ' aria-label="Ajouter ' + esc(x.libelle) + '">' + pic(x.type, true) + '<div><div class="val">' + esc(x.libelle) + '</div><div class="l">' + esc(AT(x.type).label) + '</div></div><span class="num val">' + eur(x.montant) + '</span><span class="src">' + ic("envelope-simple") + esc(x.source || "") + "</span></div>").join("") + "</div>" : "") +
       (mq.length ? '<div class="alert info">' + ic("question") + "<span><b>Encore manquant :</b> " + esc(mq.join(" ")) + "</span></div>" : "") +
-      '<div class="row"><button class="btn pri" data-a="cr-apply" ' + (nSel && !S.collected[c.id] ? "" : "disabled") + ">" + ic("check") + (S.collected[c.id] ? "Dossier mis à jour" : "Valider et mettre à jour le dossier (" + nSel + ")") + '</button><button class="btn" data-a="generer" data-c="' + c.id + '" data-d="recueil">' + ic("file-text") + "Générer le recueil mis à jour</button></div></div>";
+      '<div class="row"><button class="btn pri" data-a="cr-apply" ' + (nSel && !S.collected[c.id] ? "" : "disabled") + ">" + ic("check") + (S.collected[c.id] ? "Validé" : "Valider (" + nSel + ")") + '</button><button class="btn" data-a="generer" data-c="' + c.id + '" data-d="recueil">' + ic("file-text") + "Générer le recueil</button></div></div>";
   }
   function imgResults(c) {
     const r = CR.imgRes;
@@ -749,7 +773,7 @@
   function pageJournal() {
     let j = S.journal.filter((x) => !x.cid || inScope(x.cid));
     if (JQ) { const q = JQ.toLowerCase(); j = j.filter((x) => (x.action + " " + x.detail + " " + x.who + " " + (x.cid ? fullName(S.clients.find((c) => c.id === x.cid)) : "")).toLowerCase().includes(q)); }
-    return '<div class="phead"><div><h1>Journal de conformité</h1><p class="sub">Chaque action est horodatée : envoi, ouverture, signature, relance, mise à jour par l\'IA validée par un humain. Utile en cas de contrôle.</p></div><button class="btn" data-a="copy-journal">' + ic("copy") + "Copier le journal</button></div>" +
+    return '<div class="phead"><div><h1>Journal</h1><p class="sub">Chaque action est horodatée, prête pour un contrôle.</p></div><button class="btn" data-a="copy-journal">' + ic("copy") + "Copier le journal</button></div>" +
       '<div class="fld" style="max-width:420px"><label for="jq">Filtrer</label><input type="search" id="jq" data-a="jq" value="' + esc(JQ) + '" placeholder="Client, action, auteur…"></div>' +
       '<div class="tbl-wrap"><table class="stack"><thead><tr><th>Date</th><th>Action</th><th>Client</th><th>Auteur</th><th>Détail</th></tr></thead><tbody>' +
       j.slice(0, 200).map((x) => { const c = x.cid ? S.clients.find((y) => y.id === x.cid) : null; return '<tr><td class="num" data-l="Date">' + fshort(x.t) + " " + esc(x.t.slice(11)) + '</td><td data-l="Action"><b class="w5">' + esc(x.action) + '</b></td><td data-l="Client" class="nw">' + (c ? '<a href="#client-' + c.id + '">' + esc(fullName(c)) + "</a>" : '<span class="muted">Cabinet</span>') + '</td><td data-l="Auteur" class="nw">' + esc(x.who) + '</td><td class="muted" data-l="Détail">' + esc(x.detail) + "</td></tr>"; }).join("") +
@@ -768,21 +792,21 @@
       ["yousign", "signature", "Signature électronique", "Envoi et suivi des signatures (Yousign, Docusign…)"]
     ];
     const preview = ["rp", "locatif", "av", "per", "pea", "liq"];
-    return '<div class="phead"><div><h1>Réglages</h1><p class="sub">Les règles du cabinet pilotent les couleurs du suivi, les campagnes et les relances.</p></div></div>' +
+    return '<div class="phead"><div><h1>Réglages</h1></div></div>' +
       '<section class="card"><div class="card-h"><h2>Durée de validité des documents</h2><div class="row"><label for="alerte" class="lbl">Alerte orange</label><input type="number" id="alerte" class="w-num" min="0" max="365" data-a="set-alerte" value="' + st.alerte + '"><span class="muted">jours avant l\'échéance</span></div></div>' +
       '<div class="tbl-wrap vwrap"><table class="vtbl"><thead><tr><th>Document</th><th>Validité</th><th>Obligatoire</th><th>Seuil d\'encours</th></tr></thead><tbody>' +
-      PD.docTypes.map((t) => { const r = st.docs[t.key]; return '<tr><td data-l="Document"><b class="w5">' + esc(t.label) + '</b><div class="muted sm-t">' + esc(t.aide) + '</div></td><td data-l="Validité">' + (t.key === "cni" ? '<span class="muted">Date d\'expiration du document</span>' : '<span class="row nowrap"><label class="sr" for="m-' + t.key + '">Validité en mois</label><input type="number" id="m-' + t.key + '" class="w-num" min="1" max="120" data-a="set-mois" data-d="' + t.key + '" value="' + r.mois + '"><span class="muted">mois</span></span>') + '</td><td data-l="Obligatoire"><label class="sr" for="r-' + t.key + '">Obligatoire</label><select id="r-' + t.key + '" data-a="set-requis" data-d="' + t.key + '"><option value="toujours"' + (r.requis === "toujours" ? " selected" : "") + '>Toujours</option><option value="seuil"' + (r.requis === "seuil" ? " selected" : "") + '>Au-delà d\'un seuil</option><option value="jamais"' + (r.requis === "jamais" ? " selected" : "") + '>Non suivi</option></select></td><td data-l="Seuil d\'encours">' + (r.requis === "seuil" ? '<span class="row nowrap"><label class="sr" for="s-' + t.key + '">Seuil</label><input type="number" id="s-' + t.key + '" class="w-num lg-num" step="10000" min="0" data-a="set-seuil" data-d="' + t.key + '" value="' + r.seuil + '"><span class="muted">€</span></span>' : '<span class="muted">Sans objet</span>') + "</td></tr>"; }).join("") +
-      '</tbody></table></div><p class="note">' + ic("info") + "Valeurs par défaut de la démo. La réglementation n'impose pas une durée unique : chaque cabinet fixe sa périodicité dans sa procédure interne.</p></section>" +
+      PD.docTypes.map((t) => { const r = st.docs[t.key]; return '<tr><td data-l="Document"><b class="w5">' + esc(t.label) + '</b></td><td data-l="Validité">' + (t.key === "cni" ? '<span class="muted">Date d\'expiration du document</span>' : '<span class="row nowrap"><label class="sr" for="m-' + t.key + '">Validité en mois</label><input type="number" id="m-' + t.key + '" class="w-num" min="1" max="120" data-a="set-mois" data-d="' + t.key + '" value="' + r.mois + '"><span class="muted">mois</span></span>') + '</td><td data-l="Obligatoire"><label class="sr" for="r-' + t.key + '">Obligatoire</label><select id="r-' + t.key + '" data-a="set-requis" data-d="' + t.key + '"><option value="toujours"' + (r.requis === "toujours" ? " selected" : "") + '>Toujours</option><option value="seuil"' + (r.requis === "seuil" ? " selected" : "") + '>Au-delà d\'un seuil</option><option value="jamais"' + (r.requis === "jamais" ? " selected" : "") + '>Non suivi</option></select></td><td data-l="Seuil d\'encours">' + (r.requis === "seuil" ? '<span class="row nowrap"><label class="sr" for="s-' + t.key + '">Seuil</label><input type="number" id="s-' + t.key + '" class="w-num lg-num" step="10000" min="0" data-a="set-seuil" data-d="' + t.key + '" value="' + r.seuil + '"><span class="muted">€</span></span>' : '<span class="muted">Sans objet</span>') + "</td></tr>"; }).join("") +
+      '</tbody></table></div><p class="note">' + ic("info") + "Valeurs par défaut, à adapter à la procédure du cabinet.</p></section>" +
       '<div class="grid g2">' +
-      '<section class="card"><div class="set-row"><div><h2>Relances automatiques</h2><p class="muted">Nombre de jours après l\'envoi. Après la dernière, une tâche « appeler le client » apparaît pour le conseiller.</p></div><span class="switch"><input type="checkbox" aria-label="Relances automatiques" data-a="set-auto" ' + (st.autoRelance ? "checked" : "") + "><span></span></span></div>" +
+      '<section class="card"><div class="set-row"><div><h2>Relances automatiques</h2><p class="muted">Jours après l\'envoi, tant que le client n\'a pas signé.</p></div><span class="switch"><input type="checkbox" aria-label="Relances automatiques" data-a="set-auto" ' + (st.autoRelance ? "checked" : "") + "><span></span></span></div>" +
       '<div class="rel-fields">' + st.relances.map((r, i) => '<div class="fld"><label for="rl-' + i + '">Relance ' + (i + 1) + '</label><input type="number" id="rl-' + i + '" min="1" max="90" data-a="set-rel" data-i="' + i + '" value="' + r + '"></div>').join("") + "</div>" +
       '<div class="cadence foot-act">' + (st.autoRelance ? ["Envoi"].concat(st.relances.map((r) => "J+" + r), ["Appel du conseiller"]) : ["Aucune relance automatique"]).map((x) => "<span>" + x + "</span>").join("") + "</div></section>" +
-      '<section class="card"><div><h2>Affichage du patrimoine</h2><p class="muted">Pictogrammes sobres ou emoji à côté de chaque type d\'actif.</p></div>' +
-      '<div class="seg" role="group" aria-label="Icônes des types de patrimoine">' + [["pictos", "Pictogrammes"], ["emoji", "Emoji"]].map((x) => '<button data-a="set-icones" data-v="' + x[0] + '" aria-pressed="' + ((st.icones || "pictos") === x[0]) + '">' + x[1] + "</button>").join("") + "</div>" +
+      '<section class="card"><div class="card-h"><div><h2>Affichage du patrimoine</h2><p class="muted">Pour chaque type d\'actif</p></div>' +
+      '<div class="seg" role="group" aria-label="Icônes des types de patrimoine">' + [["pictos", "Pictogrammes"], ["emoji", "Emoji"]].map((x) => '<button data-a="set-icones" data-v="' + x[0] + '" aria-pressed="' + ((st.icones || "pictos") === x[0]) + '">' + x[1] + "</button>").join("") + "</div></div>" +
       '<div class="pics-preview foot-act">' + preview.map((k) => "<div>" + pic(k, true) + "<span>" + esc(AT(k).label) + "</span></div>").join("") + "</div></section>" +
       "</div>" +
       '<section class="card"><div class="card-h"><h2>Connexions</h2><span class="tag t-warn">Simulées dans la démo</span></div><div class="conns">' + conn.map((x) => '<div class="conn"><span class="xic">' + ic(x[1]) + '</span><div><b class="w5">' + esc(x[2]) + '</b><div class="muted sm-t">' + esc(x[3]) + '</div></div><span class="switch"><input type="checkbox" aria-label="' + esc(x[2]) + '" data-a="set-conn" data-v="' + x[0] + '" ' + (st.connexions[x[0]] ? "checked" : "") + "><span></span></span></div>").join("") + "</div></section>" +
-      '<section class="card flat"><div class="set-row"><div><h2>Démo</h2><p class="muted">Remet les clients, campagnes et réglages dans leur état de départ, avant un rendez-vous par exemple.</p></div><button class="btn" data-a="reset">' + ic("arrow-counter-clockwise") + "Réinitialiser la démo</button></div></section>";
+      '<section class="card flat"><div class="set-row"><div><h2>Démo</h2><p class="muted">Remet clients, campagnes et réglages à leur état de départ.</p></div><button class="btn" data-a="reset">' + ic("arrow-counter-clockwise") + "Réinitialiser la démo</button></div></section>";
   }
 
   const notFound = () => '<div class="card empty">' + ic("compass") + '<p>Cette page n\'existe pas.</p><a class="btn" href="#tableau">Retour au tableau de bord</a></div>';
@@ -855,11 +879,12 @@
     log("Signature électronique", c.id, it.docs.length + " documents signés", who || fullName(c));
   }
 
-  async function runCollecte() {
+  const collecteView = () => ["collecte", "client"].includes(route().name);
+  async function runCollecte(fast) {
     const c = S.clients.find((x) => x.id === CR.cid);
     CR.phase = "run"; CR.step = 0; CR.err = ""; CR.acc = {}; CR.accA = {}; S.collected[c.id] = false;
     render();
-    const tick = setInterval(() => { if (CR.phase !== "run") return clearInterval(tick); if (CR.step < 3) { CR.step++; if (route().name === "collecte") render(); } }, 900);
+    const tick = setInterval(() => { if (CR.phase !== "run") return clearInterval(tick); if (CR.step < 3) { CR.step++; if (collecteView()) render(); } }, fast ? 330 : 900);
     let res = null;
     const hasSrc = c.mails.length || c.fichiers.length;
     if (AI === "on" && hasSrc) {
@@ -867,13 +892,13 @@
       catch (e) { CR.err = aiError(e); res = null; }
     }
     if (!res) {
-      await new Promise((r) => setTimeout(r, AI === "on" && hasSrc ? 200 : 3400));
+      await new Promise((r) => setTimeout(r, AI === "on" && hasSrc ? 200 : fast ? 1300 : 3400));
       res = PD.fallbackCollecte[c.id] ? Object.assign({ sim: true }, JSON.parse(JSON.stringify(PD.fallbackCollecte[c.id]))) : { sim: true, champs: [], actifs: [], alertes: [], manquants: ["Aucun mail ni fichier relié à ce client dans la démo : seule la fiche logiciel a été lue."] };
       if (AI !== "on" && !CR.err && hasSrc) CR.err = "";
     }
     clearInterval(tick);
     S.results[c.id] = res; CR.phase = "done"; CR.step = 4; save();
-    if (route().name === "collecte") render();
+    if (collecteView()) render();
   }
   function collectePrompt(c) {
     const fiche = { client: c.civ + " " + fullName(c), naissance: c.naissance, adresse: c.adresse + ", " + c.cp + " " + c.ville, situation: c.situation, enfants: c.enfants, profession: c.profession, revenus_annuels: c.revenus, profil_investisseur: c.profil, patrimoine: c.actifs.map((a) => ({ type: a.type, libelle: a.libelle, etablissement: a.etab, montant: a.montant })) };
@@ -991,7 +1016,6 @@
     },
     "tab": (b) => { const cid = (route().arg || "").split("-")[0]; location.hash = "#client-" + cid + (b.dataset.v === "synthese" ? "" : "-" + b.dataset.v); },
     "skip": () => { const m = $("#page"); if (m) m.focus(); },
-    "cf": (b) => { CF = b.dataset.v; render(); },
     "mf": (b) => { MF = b.dataset.v; render(); },
     "sel": (b) => { b.checked ? SEL.add(b.dataset.c) : SEL.delete(b.dataset.c); render(); },
     "sel-all": (b) => { $$('[data-a="sel"]').forEach((x) => (b.checked ? SEL.add(x.dataset.c) : SEL.delete(x.dataset.c))); render(); },
@@ -1000,7 +1024,7 @@
       const c = S.clients.find((x) => x.id === b.dataset.c); const d = docStatus(c, b.dataset.d);
       const gen = ["der", "lm", "recueil", "profil", "esg", "lcb"].includes(d.key);
       openDlg(d.label, '<div class="spread"><b>' + esc(fullName(c)) + "</b>" + stTag(d.st, d.txt) + '</div><div class="facts"><div class="fact"><div class="k">Signé ou reçu le</div><div class="v">' + (d.date ? fdate(d.date) : "Jamais") + '</div></div><div class="fact"><div class="k">Valable jusqu\'au</div><div class="v">' + (d.exp ? fdate(d.exp) : "Sans objet") + '</div></div><div class="fact"><div class="k">Conseiller</div><div class="v">' + esc(consName(c.conseiller)) + '</div></div></div><p class="muted" style="font-size:14px">' + esc(rule(d.key).aide) + "</p>",
-        '<a class="btn" href="#client-' + c.id + '" data-a="dlg-close">Ouvrir la fiche</a>' + (c.docs[d.key].signe ? '<button class="btn pri" data-a="classer-doc" data-c="' + c.id + '" data-d="' + d.key + '">Classer</button>' : gen ? '<button class="btn pri" data-a="generer" data-c="' + c.id + '" data-d="' + d.key + '">' + ic("file-text") + "Générer et envoyer</button>" : '<button class="btn" data-a="recu" data-c="' + c.id + '" data-d="' + d.key + '">Marquer comme reçu</button><button class="btn pri" data-a="send-one" data-c="' + c.id + '" data-d="' + d.key + '">Demander au client</button>'));
+        '<a class="btn" href="#client-' + c.id + '" data-a="dlg-close">Ouvrir la fiche</a>' + (c.docs[d.key].signe ? '<button class="btn pri" data-a="classer-doc" data-c="' + c.id + '" data-d="' + d.key + '">Classer</button>' : gen ? '<button class="btn pri" data-a="generer" data-c="' + c.id + '" data-d="' + d.key + '">' + ic("file-text") + "Générer et envoyer</button>" : '<button class="btn" data-a="recu" data-c="' + c.id + '" data-d="' + d.key + '">Marquer reçu</button><button class="btn pri" data-a="send-one" data-c="' + c.id + '" data-d="' + d.key + '">Envoyer au client</button>'));
     },
     "generer": (b) => dlgGenerer(b.dataset.c, b.dataset.d),
     "send-one": (b) => { sendOne(b.dataset.c, [b.dataset.d]); closeDlg(); commit("Envoyé au client pour signature"); },
@@ -1010,7 +1034,7 @@
       const c = S.clients.find((x) => x.id === b.dataset.c);
       const ds = docsOf(c).filter((d) => d.st === "bad" || d.st === "warn");
       if (!ds.length) { openDlg("Dossier à jour", "<p>Aucun document de " + esc(fullName(c)) + " n'est à renouveler pour le moment.</p>"); return; }
-      openDlg("Mettre à jour le dossier", "<p>Patrimia va préparer " + plural(ds.length, "document") + " pré-rempli" + (ds.length > 1 ? "s" : "") + " et envoyer à " + esc(fullName(c)) + " un mail avec son lien sécurisé :</p>" + ds.map((d) => '<div class="spread"><span>' + esc(d.label) + "</span>" + stTag(d.st, d.txt) + "</div>").join("") + '<pre class="mail-body">' + esc(templateMail(c, ds.map((d) => d.key), "cordial").corps) + "</pre>", '<button class="btn" data-a="dlg-close">Annuler</button><button class="btn pri" data-a="maj-ok" data-c="' + c.id + '">' + ic("paper-plane-tilt") + "Envoyer</button>");
+      openDlg("Envoyer au client", "<p>" + plural(ds.length, "document pré-rempli", "documents pré-remplis") + ", envoyé" + (ds.length > 1 ? "s" : "") + " à " + esc(fullName(c)) + " avec un lien sécurisé pour signer :</p>" + ds.map((d) => '<div class="spread"><span>' + esc(d.label) + "</span>" + stTag(d.st, d.txt) + "</div>").join("") + '<pre class="mail-body">' + esc(templateMail(c, ds.map((d) => d.key), "cordial").corps) + "</pre>", '<button class="btn" data-a="dlg-close">Annuler</button><button class="btn pri" data-a="maj-ok" data-c="' + c.id + '">' + ic("paper-plane-tilt") + "Envoyer</button>");
     },
     "maj-ok": (b) => { const c = S.clients.find((x) => x.id === b.dataset.c); sendOne(c.id, docsOf(c).filter((d) => d.st === "bad" || d.st === "warn").map((d) => d.key)); closeDlg(); commit("Demande envoyée à " + fullName(c)); },
     "mail": (b) => { const c = S.clients.find((x) => x.id === b.dataset.c); const m = c.mails.find((x) => x.id === b.dataset.m); openDlg(m.objet, '<div class="muted" style="font-size:13.5px">De ' + esc(m.de) + ", le " + fdate(m.date) + "</div>" + (m.pj.length ? '<div class="src">' + ic("paperclip") + esc(m.pj.join(", ")) + "</div>" : "") + '<div class="mail-body">' + esc(m.corps) + "</div>"); },
@@ -1040,6 +1064,13 @@
     "w-tpl": () => { candidates().filter((x) => W.sel[x.c.id]).forEach((x) => (W.drafts[x.c.id] = templateMail(x.c, x.keys, W.ton === "formel" ? "formel" : "cordial"))); W.err = ""; render(); },
     "w-launch": () => launchCampaign(),
     "cr-run": () => runCollecte(),
+    "cr-here": (b) => { CR = Object.assign({}, CR, { cid: b.dataset.c, err: "", acc: {}, accA: {} }); runCollecte(true); },
+    "classer-client": (b) => {
+      const c = S.clients.find((x) => x.id === b.dataset.c); let n = 0;
+      Object.keys(c.docs).forEach((k) => { const d = c.docs[k]; if (d.signe) { d.date = TODAY; if (k === "cni") d.exp = iso(addMonths(T, 120)); delete d.signe; delete d.attente; n++; } });
+      S.campagnes.forEach((k) => k.items.forEach((it) => { if (it.cid === c.id && it.statut === "signe") { it.statut = "classe"; it.classe = TODAY; } }));
+      log("Documents classés", c.id, plural(n, "document ajouté", "documents ajoutés") + " au dossier, échéances recalculées"); commit(plural(n, "document classé", "documents classés"));
+    },
     "acc": (b) => { CR.acc[b.dataset.i] = b.checked; render(); },
     "accA": (b) => { CR.accA[b.dataset.i] = b.checked; render(); },
     "cr-apply": () => applyCollecte(),
@@ -1073,17 +1104,18 @@
   /* ================= Routage et rendu ================= */
   function route() {
     const h = (location.hash || "#tableau").slice(1);
-    const m = h.match(/^(client|campagne|collecte|espace|conformite)-(.+)$/);
+    const m = h.match(/^(clients|client|campagne|collecte|espace|conformite)-(.+)$/);
     if (m) return { name: m[1], arg: m[2] };
     return { name: h || "tableau", arg: null };
   }
   let lastRoute = "";
   function render() {
     const r = route();
-    if (r.name === "client" && r.arg) { const parts = r.arg.split("-"); r.arg = parts[0]; TAB = parts[1] || "synthese"; }
+    if (r.name === "client" && r.arg) { const parts = r.arg.split("-"); r.arg = parts[0]; TAB = { echanges: "activite", historique: "activite" }[parts[1]] || parts[1] || "synthese"; }
+    // Un filtre passé dans l'adresse (depuis le tableau de bord) s'applique une fois, puis les boutons reprennent la main
+    if ((r.name === "conformite" || r.name === "clients") && r.arg) { if (FILTERS.some((f) => f[0] === r.arg)) MF = r.arg; r.arg = null; try { history.replaceState(null, "", "#" + r.name); } catch (e) { } }
     const key = r.name + "-" + (r.arg || "");
     let html = "";
-    if (r.name === "conformite" && r.arg && ["bad", "warn", "wait"].includes(r.arg)) MF = r.arg;
     if (r.name === "campagne" && r.arg === "nouvelle" && !W) resetW();
     switch (r.name) {
       case "tableau": html = pageTableau(); break;
@@ -1175,7 +1207,7 @@
   load();
   // Rechargement à chaud : on garde l'écran en cours (assistant, collecte, espace client)
   const hot = window.claude && window.claude.hot;
-  if (hot && hot.snapshot) hot.snapshot(() => ({ W, EP: Object.assign({}, EP, { signed: false }), MF, CF, TAB }));
-  const boot = (d) => { if (d) { if (d.W) W = d.W; if (d.EP) EP = d.EP; if (d.MF) MF = d.MF; if (d.CF) CF = d.CF; if (d.TAB) TAB = d.TAB; } save(); render(); };
+  if (hot && hot.snapshot) hot.snapshot(() => ({ W, EP: Object.assign({}, EP, { signed: false }), MF, TAB }));
+  const boot = (d) => { if (d) { if (d.W) W = d.W; if (d.EP) EP = d.EP; if (d.MF) MF = d.MF; if (d.TAB) TAB = d.TAB; } save(); render(); };
   if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 }
