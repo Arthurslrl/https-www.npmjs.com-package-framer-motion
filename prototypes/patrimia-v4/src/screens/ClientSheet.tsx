@@ -19,6 +19,7 @@ import {
   House,
   PiggyBank,
   Receipt,
+  Sparkle,
   Umbrella,
   type IconProps,
 } from "@phosphor-icons/react";
@@ -26,6 +27,7 @@ import { actionLabel, change12, clientById, conseillerName, docValidityDays, FAM
 import { eur, eurParts, eurShort, fdate, pct, relative } from "../lib/format";
 import { href } from "../lib/router";
 import { useStore } from "../lib/store";
+import { useAssistant } from "../lib/assistant/useAssistant";
 import { EASE, Reveal } from "../lib/motion";
 import { SectionHead } from "../components/layout/Shell";
 import { Avatar, BigMoney, Card, Delta, Eyebrow, SimTag, StatusPill, STATUT_ICON } from "../components/ui/primitives";
@@ -61,6 +63,7 @@ export function ClientSheet({ id }: { id: string }) {
 
 function Sheet({ c }: { c: Client }) {
   const { handled, handle } = useStore();
+  const { openAssistant } = useAssistant();
   const [range, setRange] = useState<"12" | "24">("24");
   const [activeFam, setActiveFam] = useState<string | null>(null);
 
@@ -90,6 +93,12 @@ function Sheet({ c }: { c: Client }) {
           <div className="flex items-center gap-4">
             <Avatar initials={c.initiales} size={60} tone={STATUTS[c.statut].tone} />
             <StatusPill statut={c.statut} />
+            {/* Sur mobile, le bouton « Demander » de l'en-tête fait la même chose. */}
+            <span className="ml-auto hidden lg:block">
+              <Button size="sm" variant="quiet" icon={Sparkle} aria-label={"Demander à Patrimia à propos de " + c.nom} onClick={() => openAssistant({ foyerId: c.id })}>
+                Demander
+              </Button>
+            </span>
           </div>
           <h1 id="page-title" tabIndex={-1} className="mt-7 text-[34px] leading-[1.05] font-light tracking-[-0.035em] text-ink outline-none sm:text-[42px]">
             {c.nom}

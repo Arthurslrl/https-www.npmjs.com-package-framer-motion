@@ -11,6 +11,7 @@ import { signaux } from "./data/model";
 import { BottomNav, MobileHeader, Sidebar } from "./components/layout/Shell";
 import { Toast } from "./components/ui/Overlay";
 import { MoreSheet } from "./screens/More";
+import { AssistantPanel } from "./components/assistant/AssistantPanel";
 import { Today } from "./screens/Today";
 import { Clients } from "./screens/Clients";
 import { ClientSheet } from "./screens/ClientSheet";
@@ -92,6 +93,7 @@ export function App() {
       </div>
       <BottomNav active={section(route)} lateDot={lateDot} />
       <MoreSheet />
+      <AssistantPanel />
       <Toast />
     </MotionConfig>
   );

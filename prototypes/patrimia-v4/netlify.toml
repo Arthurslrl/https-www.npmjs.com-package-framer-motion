@@ -1,5 +1,11 @@
-# Déploiement Netlify : glisser le dossier, ou relier le dépôt avec ce dossier comme base.
+# Déploiement Netlify : relier le dépôt GitHub avec ce dossier comme base.
+# (Le glisser-déposer publie le site, mais pas la fonction de l'assistant.)
 [build]
   base = "prototypes/patrimia-v4"
   command = "npm run build"
   publish = "dist"
+
+# Fonction serveur de l'assistant (/api/chat → Mistral AI).
+# Variables à renseigner dans Netlify : MISTRAL_API_KEY (obligatoire), MISTRAL_MODEL (facultatif).
+[functions]
+  directory = "netlify/functions"

@@ -4,12 +4,14 @@
    en verre dépoli (seul élément flouté, car fixe). */
 import { motion } from "framer-motion";
 import type { ComponentType, ReactNode } from "react";
-import { ChartPieSlice, DotsThreeCircle, Lightbulb, ShieldCheck, SunHorizon, UsersThree, type IconProps } from "@phosphor-icons/react";
+import { ChartPieSlice, DotsThreeCircle, Lightbulb, ShieldCheck, Sparkle, SunHorizon, UsersThree, type IconProps } from "@phosphor-icons/react";
 import { href } from "../../lib/router";
 import { EASE } from "../../lib/motion";
 import { cabinet, utilisateur } from "../../data/model";
 import { Avatar, cx } from "../ui/primitives";
 import { useStore } from "../../lib/store";
+import { shortcutLabel, useAssistant } from "../../lib/assistant/useAssistant";
+import { SparkBadge } from "../assistant/AssistantPanel";
 
 type NavItem = { key: string; label: string; short?: string; icon: ComponentType<IconProps>; href?: string };
 
@@ -32,6 +34,29 @@ export function Logo({ compact }: { compact?: boolean }) {
       </span>
       {!compact && <span className="text-[16px] font-medium tracking-[-0.015em] text-ink">Patrimia</span>}
     </a>
+  );
+}
+
+/** Accès à l'assistant dans la barre latérale : visible sans être criard. */
+function AskButton() {
+  const { openAssistant } = useAssistant();
+  return (
+    <button
+      type="button"
+      onClick={() => openAssistant()}
+      aria-haspopup="dialog"
+      aria-keyshortcuts="Control+K Meta+K"
+      className="group flex w-full items-center gap-3 rounded-2xl bg-white/[0.02] py-2.5 pr-3 pl-2.5 text-left shadow-[inset_0_0_0_1px_rgb(201_168_108/0.16)] transition-[background-color,box-shadow] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-white/[0.045] hover:shadow-[inset_0_0_0_1px_rgb(201_168_108/0.34)]"
+    >
+      <SparkBadge size={34} />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[13.5px] text-ink">Demander à Patrimia</span>
+        <span className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-ink-3">
+          Assistant IA
+          <kbd className="rounded-[5px] px-1 font-sans text-[10.5px] leading-4 text-ink-3 hairline">{shortcutLabel()}</kbd>
+        </span>
+      </span>
+    </button>
   );
 }
 
@@ -73,6 +98,10 @@ export function Sidebar({ active, lateDot }: { active: string; lateDot: boolean 
           })}
         </ul>
       </nav>
+
+      <div className="mt-8">
+        <AskButton />
+      </div>
 
       <div className="mt-auto">
         <div className="flex items-center gap-3 rounded-2xl px-3 py-3 hairline bg-white/[0.015]">
@@ -132,10 +161,20 @@ export function BottomNav({ active, lateDot }: { active: string; lateDot: boolea
 }
 
 export function MobileHeader() {
+  const { openAssistant } = useAssistant();
   return (
     <header className="flex items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))] lg:hidden">
       <Logo />
-      <span className="flex items-center gap-2 text-[12px] text-ink-3">
+      <span className="flex items-center gap-2.5 text-[12px] text-ink-3">
+        <button
+          type="button"
+          onClick={() => openAssistant()}
+          aria-haspopup="dialog"
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-white/[0.03] pr-4 pl-3 text-[13.5px] text-ink shadow-[inset_0_0_0_1px_rgb(201_168_108/0.22)] active:scale-[0.97]"
+        >
+          <Sparkle size={16} weight="fill" className="text-gold" aria-hidden="true" />
+          Demander
+        </button>
         <Avatar initials={utilisateur.initiales} size={34} />
       </span>
     </header>

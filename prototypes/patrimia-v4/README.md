@@ -1,8 +1,9 @@
 # Patrimia v4
 
-Prototype d'application pour cabinets de gestion de patrimoine (CGP) : suivi des
-foyers, de leur patrimoine et de la conformité des dossiers. Mode sombre
-uniquement, mobile et ordinateur.
+Application pour cabinets de gestion de patrimoine (CGP) : suivi des foyers,
+de leur patrimoine et de la conformité des dossiers, avec un assistant IA
+(« Demander à Patrimia ») qui répond à partir des données du cabinet.
+Mode sombre uniquement, mobile et ordinateur.
 
 La v3 (`../patrimia-v3`) reste intacte et garde les fonctions avancées
 (palette de commandes, journal, réglages). La v4 est une refonte visuelle
@@ -32,7 +33,9 @@ complète, construite à part.
 | 24 foyers, actifs, pièces, échéances, signaux | Données fictives reprises de la v3 (`npm run data`) |
 | Courbes d'évolution (encours, patrimoine, foyers) | **Historique simulé**, signalé sur chaque graphique ; la courbe finit sur le chiffre réel du jeu de données |
 | Boutons d'action (« Envoyer au client », « Planifier le bilan »…) | **Simulés** : ils marquent la priorité comme traitée dans ce navigateur (`localStorage`), rien n'est envoyé |
-| Connexion, serveur, envoi d'e-mails | Absents. Aucun faux back-end |
+| Assistant IA « Demander à Patrimia » | **Réel** : vraies réponses d'un modèle (Mistral AI sur le site, Claude dans l'artefact claude.ai), calculées sur les données affichées |
+| Mails rédigés par l'assistant | Brouillons à copier : l'assistant n'envoie rien et ne modifie aucune donnée |
+| Connexion des utilisateurs, envoi d'e-mails | Absents. Aucun faux back-end |
 
 « Réinitialiser la démo » (menu Plus) efface les actions simulées.
 
@@ -47,6 +50,53 @@ complète, construite à part.
 | `#conformite` | Conformité : taux, échéances par mois, état par pièce, liste par criticité |
 | `#insights` | Insights : constats chiffrés et signaux regroupés par thème |
 | Plus | Panneau : opérations en cours, équipe, à propos, réinitialisation |
+| Ctrl K / ⌘ K | Assistant « Demander à Patrimia » (aussi : barre latérale, bouton « Demander » de l'en-tête mobile et de la fiche client) |
+
+## Assistant IA « Demander à Patrimia »
+
+Un panneau de conversation (à droite sur ordinateur, en feuille sur mobile).
+On pose une question en français ; l'assistant consulte les données du cabinet
+et répond court, avec des liens vers les fiches citées.
+
+- **Exemples** : « Qui dois-je relancer en priorité cette semaine ? »,
+  « Résume le dossier de Thierry avant le rendez-vous », « Rédige le mail de
+  relance des pièces manquantes », « Quels foyers ont beaucoup de liquidités ? ».
+- **Ouvert depuis une fiche client**, il sait de quel foyer on parle (étiquette
+  « À propos de … », que l'on peut retirer).
+- **Il ne devine pas les chiffres** : il appelle des outils qui lisent les
+  données (synthèse du cabinet, recherche de foyers, fiche complète, échéances
+  des pièces, signaux, opérations, agenda). Pendant la réponse, le panneau
+  affiche ce qu'il consulte ; ensuite, une ligne « Consulté : … » le rappelle.
+- **Il ne fait rien à ta place** : pas d'envoi, pas de modification. Les mails
+  sont des brouillons, avec un bouton « Copier ».
+- Les priorités marquées comme traitées ne lui sont plus proposées.
+- La conversation reste ouverte pendant la navigation et s'efface au
+  rechargement de la page : rien n'est stocké.
+
+### Comment ça marche
+
+```
+Navigateur (données du cabinet)            Netlify                    Mistral AI
+  question ─────────────────────────────▶  /api/chat  ─── clé ───▶  modèle
+  ◀── « appelle l'outil fiche_foyer » ───                ◀────────
+  exécute l'outil sur les données
+  résultat ─────────────────────────────▶  /api/chat  ──────────▶  modèle
+  ◀── réponse finale ────────────────────                ◀────────
+```
+
+- La **clé Mistral** reste sur le serveur (variable d'environnement Netlify),
+  jamais dans le navigateur.
+- Le serveur fixe le modèle, les consignes et la liste des outils ; il vérifie
+  chaque requête (taille, nombre de messages, outils connus, origine du site).
+- Chaque appel au serveur est court (une seule réponse du modèle), pour rester
+  sous la limite de 10 secondes des fonctions Netlify.
+- Dans l'artefact claude.ai, la même conversation passe par Claude (capacité
+  « sample » de la page), sans serveur ni clé.
+
+Fichiers : `src/lib/assistant/` (spec.ts : consignes et outils partagés ;
+tools.ts : lecture des données ; engine.ts : boucle et fournisseurs ;
+useAssistant.tsx : état), `src/components/assistant/` (panneau, affichage des
+réponses), `netlify/functions/chat.mts` (serveur).
 
 ## Structure
 
@@ -63,6 +113,9 @@ src/
     layout/Shell.tsx      Barre latérale, barre d'onglets mobile, en-têtes
     KpiCard, ClientRow, PriorityCard, DocStrip, Timeline
   screens/                Un fichier par écran
+  lib/assistant/           Assistant IA : consignes, outils, boucle, état
+  components/assistant/   Panneau de conversation, affichage des réponses
+netlify/functions/chat.mts  Serveur de l'assistant (/api/chat → Mistral AI)
 scripts/export-data.mjs   Régénère snapshot.json depuis la v3
 ```
 
@@ -86,7 +139,8 @@ npm run build
 npm run build:single
 ```
 
-- `dev` : serveur local avec rechargement.
+- `dev` : serveur local avec rechargement (sans l'assistant, qui a besoin de la
+  fonction Netlify ; pour l'avoir en local : `netlify dev` avec la CLI Netlify).
 - `build` : version de production dans `dist/` (typecheck compris).
 - `build:single` : un seul fichier HTML autonome dans `dist-single/index.html`,
   qui s'ouvre sans connexion par double clic.
@@ -95,9 +149,49 @@ npm run build:single
 ## Déploiement Netlify
 
 `netlify.toml` est prêt : base `prototypes/patrimia-v4`, commande
-`npm run build`, dossier publié `dist`. Le routage se fait par ancre simple
-(`#clients`), aucune règle de redirection n'est nécessaire. Les anciennes
-adresses `#/clients/c16` restent reconnues.
+`npm run build`, dossier publié `dist`, fonctions dans `netlify/functions`.
+Le routage se fait par ancre simple (`#clients`), aucune règle de redirection
+n'est nécessaire. Les anciennes adresses `#/clients/c16` restent reconnues.
+
+**Le site doit être relié au dépôt GitHub** (pas déposé par glisser-déposer) :
+c'est ce qui installe la fonction de l'assistant.
+
+### Activer l'assistant (gratuit)
+
+1. Créer un compte sur **console.mistral.ai** et choisir l'offre gratuite
+   (« Experiment » / mode gratuit : vérification par téléphone, sans carte).
+2. Dans **Admin › Privacy**, désactiver l'option qui autorise Mistral à utiliser
+   les échanges pour entraîner ses modèles (activée par défaut sur l'offre
+   gratuite).
+3. Dans **API Keys**, créer une clé et la copier.
+4. Dans Netlify : **Site configuration › Environment variables › Add a
+   variable** : nom `MISTRAL_API_KEY`, valeur = la clé. Ne jamais la mettre dans
+   le code ni dans un message.
+5. Relancer un déploiement (**Deploys › Trigger deploy**).
+
+L'en-tête du panneau affiche alors « Avec Mistral AI ». Sans clé, il affiche
+« Pas encore activé » et l'explique.
+
+Variables facultatives :
+
+| Variable | Rôle |
+| --- | --- |
+| `MISTRAL_MODEL` | Modèle utilisé (par défaut `mistral-medium-latest` ; `mistral-small-latest` est plus rapide, `mistral-large-latest` plus fin) |
+| `ALLOWED_ORIGINS` | Autres adresses autorisées à appeler `/api/chat`, séparées par des virgules (par défaut : le site lui-même) |
+
+### Avant d'y mettre de vrais clients
+
+- **Données personnelles** : les questions et les données consultées pour y
+  répondre partent chez Mistral AI (société française).
+  Le panneau le dit. Avec de vrais clients, il faut le prévoir dans le registre
+  RGPD et l'information des clients, et passer à une offre payante de Mistral
+  pour des garanties contractuelles (pas d'entraînement, conservation limitée).
+- **Connexion** : l'application n'a pas encore de comptes utilisateurs. Avec de
+  vraies données, il faut une connexion avant toute mise en ligne publique.
+- **Quota** : l'offre gratuite de Mistral est limitée (limites non publiées ;
+  de l'ordre d'une requête par seconde selon les retours d'utilisateurs). Une
+  question en fait 2 ou 3. En cas de dépassement, l'assistant
+  réessaie seul puis affiche « très sollicité ».
 
 ## Vérifications faites
 
@@ -109,6 +203,13 @@ adresses `#/clients/c16` restent reconnues.
   changement de page, panneau qui garde le focus et se ferme avec Échap,
   action puis annulation, filtres, recherche vide, retour navigateur, page 404.
 - Palette des graphiques vérifiée pour le daltonisme sur fond sombre.
+- Assistant : 28 contrôles de la fonction serveur (faux Mistral : clé côté
+  serveur, refus des requêtes invalides, erreurs 429 / 401 / 500, origine) ;
+  47 contrôles du parcours complet dans Chromium avec la vraie fonction et un
+  faux Mistral (outils exécutés sur les données, liens vers les fiches, texte du
+  modèle jamais interprété comme HTML, arrêt, nouvel essai, limite de débit,
+  boucle d'outils bornée, mobile, site sans clé) ; 12 contrôles de la voie
+  Claude (artefact simulé) ; axe-core : 0 violation sur le panneau.
 
 ## Limites connues
 
@@ -116,3 +217,6 @@ adresses `#/clients/c16` restent reconnues.
 - Le fichier JavaScript pèse environ 300 Ko compressé (Recharts surtout).
   Acceptable pour une démo, à découper si l'app grandit.
 - Les fonctions avancées de la v3 ne sont pas reprises ici.
+- Assistant : pas encore testé avec une vraie clé Mistral (seulement avec un
+  faux Mistral qui imite son format de réponse). Les limites exactes de
+  l'offre gratuite ne sont pas publiées.
