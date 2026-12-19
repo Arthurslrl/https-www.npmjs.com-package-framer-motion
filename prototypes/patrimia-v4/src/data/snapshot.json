@@ -1,0 +1,7079 @@
+{
+ "genereLe": "2026-12-19",
+ "aujourdhui": "2026-12-19",
+ "cabinet": {
+  "nom": "Valmonde Patrimoine",
+  "ville": "Strasbourg"
+ },
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Robin",
+  "role": "Assistante conformité",
+  "initiales": "CR"
+ },
+ "conseillers": [
+  {
+   "id": "a1",
+   "nom": "Hélène Marchetti",
+   "initiales": "HM"
+  },
+  {
+   "id": "a2",
+   "nom": "Thomas Arnaud",
+   "initiales": "TA"
+  },
+  {
+   "id": "a3",
+   "nom": "Inès Bouaziz",
+   "initiales": "IB"
+  },
+  {
+   "id": "a4",
+   "nom": "Julien Ferrand",
+   "initiales": "JF"
+  }
+ ],
+ "documents": [
+  {
+   "key": "der",
+   "label": "DER",
+   "labelLong": "Document d'entrée en relation",
+   "validiteMois": 24
+  },
+  {
+   "key": "lm",
+   "label": "Lettre de mission",
+   "labelLong": "Lettre de mission",
+   "validiteMois": 24
+  },
+  {
+   "key": "recueil",
+   "label": "Recueil",
+   "labelLong": "Recueil d'informations patrimoniales",
+   "validiteMois": 24
+  },
+  {
+   "key": "profil",
+   "label": "Profil investisseur",
+   "labelLong": "Profil investisseur (MIF2 / DDA)",
+   "validiteMois": 24
+  },
+  {
+   "key": "esg",
+   "label": "Durabilité",
+   "labelLong": "Préférences de durabilité",
+   "validiteMois": 24
+  },
+  {
+   "key": "cni",
+   "label": "Pièce d'identité",
+   "labelLong": "Pièce d'identité",
+   "validiteMois": 0
+  },
+  {
+   "key": "domicile",
+   "label": "Domicile",
+   "labelLong": "Justificatif de domicile",
+   "validiteMois": 12
+  },
+  {
+   "key": "lcb",
+   "label": "Origine des fonds",
+   "labelLong": "Questionnaire origine des fonds (LCB-FT)",
+   "validiteMois": 24
+  }
+ ],
+ "clients": [
+  {
+   "id": "c01",
+   "nom": "Élodie Vasseur",
+   "prenom": "Élodie",
+   "initiales": "ÉV",
+   "age": 55,
+   "situation": "55 ans, Mariée à Laurent, 2 enfants",
+   "profession": "Pharmacienne titulaire",
+   "ville": "Strasbourg",
+   "conseiller": "a1",
+   "clientDepuis": "2022-11-19",
+   "net": 2329100,
+   "brut": 2329100,
+   "encours": 985500,
+   "liquidites": 15000,
+   "revenus": 102000,
+   "profil": "Équilibré",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 1082600
+    },
+    {
+     "famille": "Financier",
+     "montant": 825500
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 15000
+    },
+    {
+     "famille": "Professionnel",
+     "montant": 406000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 689600,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 233000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Horizon Vie",
+     "etab": "Horizon Vie",
+     "montant": 345400,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Altéa Assurances Patrimoine",
+     "etab": "Altéa Assurances",
+     "montant": 123200,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Prévoyance Ouest",
+     "etab": "Prévoyance Ouest",
+     "montant": 108000,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Banque Saint-Aubin",
+     "etab": "Banque Saint-Aubin",
+     "montant": 140000,
+     "famille": "Financier"
+    },
+    {
+     "type": "cto",
+     "libelle": "Compte-titres Ried Capital",
+     "etab": "Ried Capital",
+     "montant": 108900,
+     "famille": "Financier"
+    },
+    {
+     "type": "scpi",
+     "libelle": "SCPI Santé Immo",
+     "etab": "Santé Immo",
+     "montant": 160000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Crédit du Ried",
+     "montant": 15000,
+     "famille": "Liquidités"
+    },
+    {
+     "type": "pro",
+     "libelle": "Parts de société",
+     "etab": "",
+     "montant": 406000,
+     "famille": "Professionnel"
+    }
+   ],
+   "statut": "ajour",
+   "statutTexte": "À jour",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-01-27",
+     "expiration": "2028-01-27",
+     "joursRestants": 404
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-04-15",
+     "expiration": "2028-04-15",
+     "joursRestants": 483
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-12-18",
+     "expiration": "2028-12-18",
+     "joursRestants": 730
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-03-16",
+     "expiration": "2028-03-16",
+     "joursRestants": 453
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-12-18",
+     "expiration": "2028-12-18",
+     "joursRestants": 730
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-12-18",
+     "expiration": "2036-10-19",
+     "joursRestants": 3592
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-10-29",
+     "expiration": "2027-10-29",
+     "joursRestants": 314
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-12-18",
+     "expiration": "2028-12-18",
+     "joursRestants": 730
+    }
+   ],
+   "dernierContact": "2026-11-19",
+   "prochainRdv": {
+    "date": "2026-12-28",
+    "objet": "Point officine et retraite"
+   },
+   "enfants": 2,
+   "situationFamiliale": "Mariée (communauté)",
+   "evenements": [
+    {
+     "date": "2026-12-18",
+     "kind": "conformite",
+     "title": "Documents classés",
+     "detail": "Ajoutés au dossier client, échéances recalculées"
+    },
+    {
+     "date": "2026-12-14",
+     "kind": "operation",
+     "title": "Opération en signature",
+     "detail": "Versement programmé sur le PER"
+    },
+    {
+     "date": "2026-12-12",
+     "kind": "conformite",
+     "title": "Signature électronique",
+     "detail": "4 documents signés"
+    },
+    {
+     "date": "2026-12-08",
+     "kind": "operation",
+     "title": "Opération proposée",
+     "detail": "Versement programmé sur le PER"
+    },
+    {
+     "date": "2026-12-06",
+     "kind": "note",
+     "title": "Espace client consulté",
+     "detail": "Le client a ouvert son lien sécurisé"
+    },
+    {
+     "date": "2026-12-03",
+     "kind": "operation",
+     "title": "Opération ouverte",
+     "detail": "Versement programmé sur le PER : 12 000 €"
+    },
+    {
+     "date": "2026-12-01",
+     "kind": "mail",
+     "title": "Mail envoyé",
+     "detail": "Demande de mise à jour (4 documents)"
+    },
+    {
+     "date": "2026-11-19",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan annuel. Aucun changement de situation. Réfléchit à céder l'officine vers 2030."
+    },
+    {
+     "date": "2026-10-29",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-04-15",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2026-03-16",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2026-01-27",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2022-11-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Hélène Marchetti"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "nom": "Bernard Kieffer",
+   "prenom": "Bernard",
+   "initiales": "BK",
+   "age": 74,
+   "situation": "74 ans, Veuf, 3 enfants",
+   "profession": "Retraité (ancien notaire)",
+   "ville": "Strasbourg",
+   "conseiller": "a2",
+   "clientDepuis": "2024-08-19",
+   "net": 1250500,
+   "brut": 1250500,
+   "encours": 392900,
+   "liquidites": 51000,
+   "revenus": 114000,
+   "profil": "Prudent",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 814600
+    },
+    {
+     "famille": "Financier",
+     "montant": 384900
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 51000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 513600,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 237000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Altéa Assurances",
+     "etab": "Altéa Assurances",
+     "montant": 94600,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Mutuelle Rhénane Patrimoine",
+     "etab": "Mutuelle Rhénane",
+     "montant": 81400,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Banque Saint-Aubin",
+     "etab": "Banque Saint-Aubin",
+     "montant": 56000,
+     "famille": "Financier"
+    },
+    {
+     "type": "cto",
+     "libelle": "Compte-titres Arvel Gestion",
+     "etab": "Arvel Gestion",
+     "montant": 152900,
+     "famille": "Financier"
+    },
+    {
+     "type": "scpi",
+     "libelle": "SCPI Pierre Rendement",
+     "etab": "Pierre Rendement",
+     "montant": 64000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Arvel",
+     "montant": 51000,
+     "famille": "Liquidités"
+    }
+   ],
+   "statut": "ajour",
+   "statutTexte": "À jour",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-11-02",
+     "expiration": "2027-11-02",
+     "joursRestants": 318
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-10-24",
+     "expiration": "2027-10-24",
+     "joursRestants": 309
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-12-17",
+     "expiration": "2028-12-17",
+     "joursRestants": 729
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-03-07",
+     "expiration": "2027-03-07",
+     "joursRestants": 78
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-04-01",
+     "expiration": "2027-04-01",
+     "joursRestants": 103
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-12-17",
+     "expiration": "2036-10-19",
+     "joursRestants": 3592
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-12-17",
+     "expiration": "2027-12-17",
+     "joursRestants": 363
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-12-17",
+     "expiration": "2028-12-17",
+     "joursRestants": 729
+    }
+   ],
+   "dernierContact": "2026-04-17",
+   "prochainRdv": null,
+   "enfants": 3,
+   "situationFamiliale": "Veuf",
+   "evenements": [
+    {
+     "date": "2026-12-17",
+     "kind": "conformite",
+     "title": "Documents classés",
+     "detail": "Ajoutés au dossier client, échéances recalculées"
+    },
+    {
+     "date": "2026-12-11",
+     "kind": "conformite",
+     "title": "Signature électronique",
+     "detail": "4 documents signés"
+    },
+    {
+     "date": "2026-12-06",
+     "kind": "note",
+     "title": "Espace client consulté",
+     "detail": "Le client a ouvert son lien sécurisé"
+    },
+    {
+     "date": "2026-12-01",
+     "kind": "mail",
+     "title": "Mail envoyé",
+     "detail": "Demande de mise à jour (4 documents)"
+    },
+    {
+     "date": "2026-04-17",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Thomas Arnaud"
+    },
+    {
+     "date": "2025-11-02",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2025-10-24",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2025-04-01",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2025-03-07",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2024-08-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Thomas Arnaud"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "nom": "Nathalie Courtois",
+   "prenom": "Nathalie",
+   "initiales": "NC",
+   "age": 47,
+   "situation": "47 ans, Pacsée à Julien, 1 enfant",
+   "profession": "Responsable comptable",
+   "ville": "Strasbourg",
+   "conseiller": "a1",
+   "clientDepuis": "2018-05-19",
+   "net": 560000,
+   "brut": 716000,
+   "encours": 227000,
+   "liquidites": 30000,
+   "revenus": 62000,
+   "profil": "Équilibré",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 479000
+    },
+    {
+     "famille": "Financier",
+     "montant": 207000
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 30000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 459000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Horizon Vie",
+     "etab": "Horizon Vie",
+     "montant": 104000,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Prévoyance Ouest Patrimoine",
+     "etab": "Prévoyance Ouest",
+     "montant": 90000,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Mutuelle Rhénane",
+     "etab": "Mutuelle Rhénane",
+     "montant": 13000,
+     "famille": "Financier"
+    },
+    {
+     "type": "scpi",
+     "libelle": "SCPI Santé Immo",
+     "etab": "Santé Immo",
+     "montant": 20000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Arvel",
+     "montant": 30000,
+     "famille": "Liquidités"
+    },
+    {
+     "type": "credit",
+     "libelle": "Prêt résidence principale",
+     "etab": "Banque Arvel",
+     "montant": -156000,
+     "famille": "Passif"
+    }
+   ],
+   "statut": "regulariser",
+   "statutTexte": "6 à régulariser",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2024-11-07",
+     "expiration": "2026-11-07",
+     "joursRestants": -42
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2024-05-24",
+     "expiration": "2026-05-24",
+     "joursRestants": -209
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "renouveler",
+     "texte": "À renouveler",
+     "date": "2025-01-09",
+     "expiration": "2027-01-09",
+     "joursRestants": 21
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "regulariser",
+     "texte": "Manquant",
+     "date": null,
+     "expiration": null,
+     "joursRestants": null
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2024-08-22",
+     "expiration": "2026-08-22",
+     "joursRestants": -119
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2016-10-19",
+     "expiration": "2026-10-16",
+     "joursRestants": -64
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2025-09-19",
+     "expiration": "2026-09-19",
+     "joursRestants": -91
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-09-14",
+     "expiration": "2027-09-14",
+     "joursRestants": 269
+    }
+   ],
+   "dernierContact": "2025-11-12",
+   "prochainRdv": null,
+   "enfants": 1,
+   "situationFamiliale": "Pacsée",
+   "evenements": [
+    {
+     "date": "2026-11-30",
+     "kind": "mail",
+     "title": "Mail reçu",
+     "detail": "Re: Point épargne de précaution"
+    },
+    {
+     "date": "2026-10-28",
+     "kind": "mail",
+     "title": "Mail reçu",
+     "detail": "Avis d'imposition comme convenu"
+    },
+    {
+     "date": "2026-10-09",
+     "kind": "mail",
+     "title": "Mail reçu",
+     "detail": "Changement d'adresse"
+    },
+    {
+     "date": "2025-11-12",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Hélène Marchetti"
+    },
+    {
+     "date": "2025-09-19",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2025-09-14",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2025-01-09",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2024-11-07",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2024-08-22",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2024-05-24",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2018-05-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Hélène Marchetti"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "nom": "Antoine Lefebvre",
+   "prenom": "Antoine",
+   "initiales": "AL",
+   "age": 40,
+   "situation": "40 ans, Marié à Claire, 2 enfants",
+   "profession": "Médecin anesthésiste",
+   "ville": "Strasbourg",
+   "conseiller": "a4",
+   "clientDepuis": "2023-10-19",
+   "net": 442000,
+   "brut": 611000,
+   "encours": 228000,
+   "liquidites": 28000,
+   "revenus": 54000,
+   "profil": "Dynamique",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 317000
+    },
+    {
+     "famille": "Financier",
+     "montant": 266000
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 28000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 317000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Mutuelle Rhénane",
+     "etab": "Mutuelle Rhénane",
+     "montant": 144000,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Altéa Assurances Patrimoine",
+     "etab": "Altéa Assurances",
+     "montant": 60000,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Horizon Vie",
+     "etab": "Horizon Vie",
+     "montant": 24000,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Banque Saint-Aubin",
+     "etab": "Banque Saint-Aubin",
+     "montant": 38000,
+     "famille": "Financier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Saint-Aubin",
+     "montant": 28000,
+     "famille": "Liquidités"
+    },
+    {
+     "type": "credit",
+     "libelle": "Prêt résidence principale",
+     "etab": "Crédit du Ried",
+     "montant": -169000,
+     "famille": "Passif"
+    }
+   ],
+   "statut": "client",
+   "statutTexte": "3 signés à classer",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-08-07",
+     "expiration": "2028-08-07",
+     "joursRestants": 597
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-07-05",
+     "expiration": "2027-07-05",
+     "joursRestants": 198
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "client",
+     "texte": "Signé, à classer",
+     "date": "2025-02-11",
+     "expiration": "2027-02-11",
+     "joursRestants": 54
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "client",
+     "texte": "Signé, à classer",
+     "date": "2025-01-11",
+     "expiration": "2027-01-11",
+     "joursRestants": 23
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-02-21",
+     "expiration": "2028-02-21",
+     "joursRestants": 429
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2021-01-19",
+     "expiration": "2032-06-26",
+     "joursRestants": 2016
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-06-18",
+     "expiration": "2027-06-18",
+     "joursRestants": 181
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "client",
+     "texte": "Signé, à classer",
+     "date": "2024-08-15",
+     "expiration": "2026-08-15",
+     "joursRestants": -126
+    }
+   ],
+   "dernierContact": "2026-02-19",
+   "prochainRdv": null,
+   "enfants": 2,
+   "situationFamiliale": "Marié (séparation de biens)",
+   "evenements": [
+    {
+     "date": "2026-12-10",
+     "kind": "conformite",
+     "title": "Signature électronique",
+     "detail": "3 documents signés"
+    },
+    {
+     "date": "2026-12-06",
+     "kind": "note",
+     "title": "Espace client consulté",
+     "detail": "Le client a ouvert son lien sécurisé"
+    },
+    {
+     "date": "2026-12-01",
+     "kind": "mail",
+     "title": "Mail envoyé",
+     "detail": "Demande de mise à jour (3 documents)"
+    },
+    {
+     "date": "2026-08-07",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2026-06-18",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-02-21",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2026-02-19",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Julien Ferrand"
+    },
+    {
+     "date": "2025-07-05",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2025-02-11",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2025-01-11",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2024-08-15",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2023-10-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Julien Ferrand"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "nom": "Sophie Muller",
+   "prenom": "Sophie",
+   "initiales": "SM",
+   "age": 58,
+   "situation": "58 ans, Divorcée, 2 enfants",
+   "profession": "Avocate associée",
+   "ville": "Strasbourg",
+   "conseiller": "a3",
+   "clientDepuis": "2020-05-19",
+   "net": 1612600,
+   "brut": 1686600,
+   "encours": 645400,
+   "liquidites": 43000,
+   "revenus": 60000,
+   "profil": "Équilibré",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 938000
+    },
+    {
+     "famille": "Financier",
+     "montant": 705600
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 43000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 728000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 210000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Horizon Vie",
+     "etab": "Horizon Vie",
+     "montant": 213400,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Prévoyance Ouest Patrimoine",
+     "etab": "Prévoyance Ouest",
+     "montant": 112200,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Horizon Vie",
+     "etab": "Horizon Vie",
+     "montant": 102000,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Banque Arvel",
+     "etab": "Banque Arvel",
+     "montant": 60200,
+     "famille": "Financier"
+    },
+    {
+     "type": "cto",
+     "libelle": "Compte-titres Arvel Gestion",
+     "etab": "Arvel Gestion",
+     "montant": 217800,
+     "famille": "Financier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Arvel",
+     "montant": 43000,
+     "famille": "Liquidités"
+    },
+    {
+     "type": "credit",
+     "libelle": "Prêt résidence principale",
+     "etab": "Crédit du Ried",
+     "montant": -74000,
+     "famille": "Passif"
+    }
+   ],
+   "statut": "client",
+   "statutTexte": "5 signés à classer",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-03-14",
+     "expiration": "2028-03-14",
+     "joursRestants": 451
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-09-20",
+     "expiration": "2027-09-20",
+     "joursRestants": 275
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "client",
+     "texte": "Signé, à classer",
+     "date": "2025-01-19",
+     "expiration": "2027-01-19",
+     "joursRestants": 31
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "client",
+     "texte": "Signé, à classer",
+     "date": "2025-02-06",
+     "expiration": "2027-02-06",
+     "joursRestants": 49
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "client",
+     "texte": "Signé, à classer",
+     "date": null,
+     "expiration": null,
+     "joursRestants": null
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "client",
+     "texte": "Signé, à classer",
+     "date": null,
+     "expiration": null,
+     "joursRestants": null
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "client",
+     "texte": "Signé, à classer",
+     "date": "2026-01-25",
+     "expiration": "2027-01-25",
+     "joursRestants": 37
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-09-13",
+     "expiration": "2027-09-13",
+     "joursRestants": 268
+    }
+   ],
+   "dernierContact": "2026-07-02",
+   "prochainRdv": {
+    "date": "2026-12-23",
+    "objet": "Bilan annuel"
+   },
+   "enfants": 2,
+   "situationFamiliale": "Divorcée",
+   "evenements": [
+    {
+     "date": "2026-12-15",
+     "kind": "conformite",
+     "title": "Signature électronique",
+     "detail": "5 documents signés"
+    },
+    {
+     "date": "2026-12-06",
+     "kind": "note",
+     "title": "Espace client consulté",
+     "detail": "Le client a ouvert son lien sécurisé"
+    },
+    {
+     "date": "2026-12-02",
+     "kind": "operation",
+     "title": "Opération exécutée",
+     "detail": "Rachat partiel sur assurance-vie"
+    },
+    {
+     "date": "2026-12-01",
+     "kind": "mail",
+     "title": "Mail envoyé",
+     "detail": "Demande de mise à jour (5 documents)"
+    },
+    {
+     "date": "2026-11-29",
+     "kind": "operation",
+     "title": "Opération en signature",
+     "detail": "Rachat partiel sur assurance-vie"
+    },
+    {
+     "date": "2026-11-25",
+     "kind": "operation",
+     "title": "Opération proposée",
+     "detail": "Rachat partiel sur assurance-vie"
+    },
+    {
+     "date": "2026-11-22",
+     "kind": "operation",
+     "title": "Opération ouverte",
+     "detail": "Rachat partiel sur assurance-vie : 35 000 €"
+    },
+    {
+     "date": "2026-07-02",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Inès Bouaziz"
+    },
+    {
+     "date": "2026-03-14",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2026-01-25",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2025-09-20",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2025-09-13",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2025-02-06",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2025-01-19",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2020-05-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Inès Bouaziz"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "nom": "Jean-Paul Schmitt",
+   "prenom": "Jean-Paul",
+   "initiales": "JS",
+   "age": 68,
+   "situation": "68 ans, Marié à Monique, 4 enfants",
+   "profession": "Chef d'entreprise (BTP)",
+   "ville": "Obernai",
+   "conseiller": "a2",
+   "clientDepuis": "2019-05-19",
+   "net": 2549600,
+   "brut": 2549600,
+   "encours": 1391000,
+   "liquidites": 64000,
+   "revenus": 96000,
+   "profil": "Équilibré",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 957000
+    },
+    {
+     "famille": "Financier",
+     "montant": 1305600
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 64000
+    },
+    {
+     "famille": "Professionnel",
+     "montant": 223000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 624000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 193000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Mutuelle Rhénane",
+     "etab": "Mutuelle Rhénane",
+     "montant": 715500,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Horizon Vie Patrimoine",
+     "etab": "Horizon Vie",
+     "montant": 355500,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Crédit du Ried",
+     "etab": "Crédit du Ried",
+     "montant": 54600,
+     "famille": "Financier"
+    },
+    {
+     "type": "cto",
+     "libelle": "Compte-titres Ried Capital",
+     "etab": "Ried Capital",
+     "montant": 180000,
+     "famille": "Financier"
+    },
+    {
+     "type": "scpi",
+     "libelle": "SCPI Pierre Rendement",
+     "etab": "Pierre Rendement",
+     "montant": 140000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Saint-Aubin",
+     "montant": 64000,
+     "famille": "Liquidités"
+    },
+    {
+     "type": "pro",
+     "libelle": "Parts de société",
+     "etab": "",
+     "montant": 223000,
+     "famille": "Professionnel"
+    }
+   ],
+   "statut": "client",
+   "statutTexte": "Chez le client",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-08-30",
+     "expiration": "2027-08-30",
+     "joursRestants": 254
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-07-06",
+     "expiration": "2028-07-06",
+     "joursRestants": 565
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-10-10",
+     "expiration": "2028-10-10",
+     "joursRestants": 661
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "client",
+     "texte": "Chez le client",
+     "date": "2025-01-25",
+     "expiration": "2027-01-25",
+     "joursRestants": 37
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-09-17",
+     "expiration": "2028-09-17",
+     "joursRestants": 638
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "client",
+     "texte": "Chez le client",
+     "date": "2016-07-19",
+     "expiration": "2026-01-27",
+     "joursRestants": -326
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-07-13",
+     "expiration": "2027-07-13",
+     "joursRestants": 206
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-06-26",
+     "expiration": "2028-06-26",
+     "joursRestants": 555
+    }
+   ],
+   "dernierContact": "2026-07-17",
+   "prochainRdv": null,
+   "enfants": 4,
+   "situationFamiliale": "Marié (communauté)",
+   "evenements": [
+    {
+     "date": "2026-12-06",
+     "kind": "note",
+     "title": "Espace client consulté",
+     "detail": "Le client a ouvert son lien sécurisé"
+    },
+    {
+     "date": "2026-12-01",
+     "kind": "mail",
+     "title": "Mail envoyé",
+     "detail": "Demande de mise à jour (2 documents)"
+    },
+    {
+     "date": "2026-10-10",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2026-09-17",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2026-07-17",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Évoque la transmission de l'entreprise à son fils aîné d'ici trois à cinq ans."
+    },
+    {
+     "date": "2026-07-13",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-07-06",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2026-06-26",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2025-08-30",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2025-01-25",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2019-05-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Thomas Arnaud"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "nom": "Marc Delaunay",
+   "prenom": "Marc",
+   "initiales": "MD",
+   "age": 66,
+   "situation": "66 ans, Marié à Sophie, 2 enfants",
+   "profession": "Ingénieur",
+   "ville": "Entzheim",
+   "conseiller": "a2",
+   "clientDepuis": "2020-03-19",
+   "net": 1689900,
+   "brut": 1689900,
+   "encours": 714300,
+   "liquidites": 64000,
+   "revenus": 78000,
+   "profil": "Prudent",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 1059600
+    },
+    {
+     "famille": "Financier",
+     "montant": 566300
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 64000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 753600,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 158000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Horizon Vie",
+     "etab": "Horizon Vie",
+     "montant": 171600,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Mutuelle Rhénane Patrimoine",
+     "etab": "Mutuelle Rhénane",
+     "montant": 224400,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Crédit du Ried",
+     "etab": "Crédit du Ried",
+     "montant": 112000,
+     "famille": "Financier"
+    },
+    {
+     "type": "cto",
+     "libelle": "Compte-titres Saint-Aubin AM",
+     "etab": "Saint-Aubin AM",
+     "montant": 58300,
+     "famille": "Financier"
+    },
+    {
+     "type": "scpi",
+     "libelle": "SCPI Rhin Bureaux",
+     "etab": "Rhin Bureaux",
+     "montant": 148000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Arvel",
+     "montant": 64000,
+     "famille": "Liquidités"
+    }
+   ],
+   "statut": "regulariser",
+   "statutTexte": "2 à régulariser",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-10-28",
+     "expiration": "2027-10-28",
+     "joursRestants": 313
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-03-07",
+     "expiration": "2027-03-07",
+     "joursRestants": 78
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2024-11-09",
+     "expiration": "2026-11-09",
+     "joursRestants": -40
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2024-11-09",
+     "expiration": "2026-11-09",
+     "joursRestants": -40
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-04-01",
+     "expiration": "2028-04-01",
+     "joursRestants": 469
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2020-04-19",
+     "expiration": "2033-07-19",
+     "joursRestants": 2404
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-05-10",
+     "expiration": "2027-05-10",
+     "joursRestants": 142
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-05-22",
+     "expiration": "2027-05-22",
+     "joursRestants": 154
+    }
+   ],
+   "dernierContact": "2026-11-29",
+   "prochainRdv": {
+    "date": "2026-12-21",
+    "objet": "Point retraite"
+   },
+   "enfants": 2,
+   "situationFamiliale": "Marié (communauté)",
+   "evenements": [
+    {
+     "date": "2026-12-16",
+     "kind": "operation",
+     "title": "Opération ouverte",
+     "detail": "Révision du profil investisseur"
+    },
+    {
+     "date": "2026-12-07",
+     "kind": "mail",
+     "title": "Mail reçu",
+     "detail": "Famille"
+    },
+    {
+     "date": "2026-11-29",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Thomas Arnaud"
+    },
+    {
+     "date": "2026-11-29",
+     "kind": "appel",
+     "title": "Appel",
+     "detail": "M. Delaunay confirme son départ à la retraite au 1er septembre. Souhaite rester prudent."
+    },
+    {
+     "date": "2026-11-05",
+     "kind": "mail",
+     "title": "Mail reçu",
+     "detail": "Relevé assurance-vie + PER"
+    },
+    {
+     "date": "2026-09-14",
+     "kind": "mail",
+     "title": "Mail reçu",
+     "detail": "Retraite"
+    },
+    {
+     "date": "2026-05-10",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-04-01",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2025-10-28",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2025-05-22",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2025-03-07",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2024-11-09",
+     "kind": "conformite",
+     "title": "2 documents signés",
+     "detail": "Recueil, Profil investisseur"
+    },
+    {
+     "date": "2020-03-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Thomas Arnaud"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "nom": "Camille Garnier",
+   "prenom": "Camille",
+   "initiales": "CG",
+   "age": 35,
+   "situation": "35 ans, Célibataire, sans enfant",
+   "profession": "Cadre marketing",
+   "ville": "Strasbourg",
+   "conseiller": "a3",
+   "clientDepuis": "2018-01-19",
+   "net": -10650,
+   "brut": 196350,
+   "encours": 67200,
+   "liquidites": 14000,
+   "revenus": 30000,
+   "profil": "Dynamique",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 112000
+    },
+    {
+     "famille": "Financier",
+     "montant": 70350
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 14000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 102900,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Mutuelle Rhénane",
+     "etab": "Mutuelle Rhénane",
+     "montant": 40250,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Horizon Vie",
+     "etab": "Horizon Vie",
+     "montant": 17850,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Crédit du Ried",
+     "etab": "Crédit du Ried",
+     "montant": 12250,
+     "famille": "Financier"
+    },
+    {
+     "type": "scpi",
+     "libelle": "SCPI Rhin Bureaux",
+     "etab": "Rhin Bureaux",
+     "montant": 9100,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Arvel",
+     "montant": 14000,
+     "famille": "Liquidités"
+    },
+    {
+     "type": "credit",
+     "libelle": "Prêt résidence principale",
+     "etab": "Banque Saint-Aubin",
+     "montant": -207000,
+     "famille": "Passif"
+    }
+   ],
+   "statut": "client",
+   "statutTexte": "Chez le client",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-07-03",
+     "expiration": "2027-07-03",
+     "joursRestants": 196
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-04-28",
+     "expiration": "2028-04-28",
+     "joursRestants": 496
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "client",
+     "texte": "Chez le client",
+     "date": "2024-08-09",
+     "expiration": "2026-08-09",
+     "joursRestants": -132
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "client",
+     "texte": "Chez le client",
+     "date": "2025-01-13",
+     "expiration": "2027-01-13",
+     "joursRestants": 25
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-01-01",
+     "expiration": "2028-01-01",
+     "joursRestants": 378
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "client",
+     "texte": "Chez le client",
+     "date": "2016-07-19",
+     "expiration": "2026-02-12",
+     "joursRestants": -310
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "client",
+     "texte": "Chez le client",
+     "date": "2026-01-21",
+     "expiration": "2027-01-21",
+     "joursRestants": 33
+    }
+   ],
+   "dernierContact": "2026-07-08",
+   "prochainRdv": null,
+   "enfants": 0,
+   "situationFamiliale": "Célibataire",
+   "evenements": [
+    {
+     "date": "2026-12-08",
+     "kind": "mail",
+     "title": "Relance automatique",
+     "detail": "Relance par mail"
+    },
+    {
+     "date": "2026-12-04",
+     "kind": "mail",
+     "title": "Relance automatique",
+     "detail": "Relance par mail"
+    },
+    {
+     "date": "2026-12-01",
+     "kind": "mail",
+     "title": "Mail envoyé",
+     "detail": "Demande de mise à jour (4 documents)"
+    },
+    {
+     "date": "2026-07-12",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2026-07-08",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Inès Bouaziz"
+    },
+    {
+     "date": "2026-04-28",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2026-01-21",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-01-01",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2025-07-03",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2025-01-13",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2024-08-09",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2018-01-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Inès Bouaziz"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "nom": "Laurent Roth",
+   "prenom": "Laurent",
+   "initiales": "LR",
+   "age": 51,
+   "situation": "51 ans, Marié à Anne, 3 enfants",
+   "profession": "Kinésithérapeute libéral",
+   "ville": "Molsheim",
+   "conseiller": "a4",
+   "clientDepuis": "2024-02-19",
+   "net": 791000,
+   "brut": 884000,
+   "encours": 352000,
+   "liquidites": 44000,
+   "revenus": 114000,
+   "profil": "Équilibré",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 532000
+    },
+    {
+     "famille": "Financier",
+     "montant": 308000
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 44000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 307000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 181000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Altéa Assurances",
+     "etab": "Altéa Assurances",
+     "montant": 148000,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Mutuelle Rhénane Patrimoine",
+     "etab": "Mutuelle Rhénane",
+     "montant": 32000,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Mutuelle Rhénane",
+     "etab": "Mutuelle Rhénane",
+     "montant": 34000,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Banque Saint-Aubin",
+     "etab": "Banque Saint-Aubin",
+     "montant": 94000,
+     "famille": "Financier"
+    },
+    {
+     "type": "scpi",
+     "libelle": "SCPI Rhin Bureaux",
+     "etab": "Rhin Bureaux",
+     "montant": 44000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Saint-Aubin",
+     "montant": 44000,
+     "famille": "Liquidités"
+    },
+    {
+     "type": "credit",
+     "libelle": "Prêt résidence principale",
+     "etab": "Banque Saint-Aubin",
+     "montant": -93000,
+     "famille": "Passif"
+    }
+   ],
+   "statut": "ajour",
+   "statutTexte": "À jour",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-02-05",
+     "expiration": "2028-02-05",
+     "joursRestants": 413
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-04-26",
+     "expiration": "2028-04-26",
+     "joursRestants": 494
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-03-05",
+     "expiration": "2028-03-05",
+     "joursRestants": 442
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-07-18",
+     "expiration": "2028-07-18",
+     "joursRestants": 577
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-11-12",
+     "expiration": "2027-11-12",
+     "joursRestants": 328
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2022-10-19",
+     "expiration": "2033-06-10",
+     "joursRestants": 2365
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-05-22",
+     "expiration": "2027-05-22",
+     "joursRestants": 154
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-06-15",
+     "expiration": "2028-06-15",
+     "joursRestants": 544
+    }
+   ],
+   "dernierContact": "2026-11-07",
+   "prochainRdv": {
+    "date": "2027-01-04",
+    "objet": "Arbitrage contrat de capitalisation"
+   },
+   "enfants": 3,
+   "situationFamiliale": "Marié (communauté)",
+   "evenements": [
+    {
+     "date": "2026-12-12",
+     "kind": "operation",
+     "title": "Opération en signature",
+     "detail": "Ouverture d'un contrat de capitalisation"
+    },
+    {
+     "date": "2026-12-05",
+     "kind": "operation",
+     "title": "Opération proposée",
+     "detail": "Ouverture d'un contrat de capitalisation"
+    },
+    {
+     "date": "2026-11-28",
+     "kind": "operation",
+     "title": "Opération ouverte",
+     "detail": "Ouverture d'un contrat de capitalisation : 50 000 €"
+    },
+    {
+     "date": "2026-11-07",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Julien Ferrand"
+    },
+    {
+     "date": "2026-07-18",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2026-06-15",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2026-05-22",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-04-26",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2026-03-05",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2026-02-05",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2025-11-12",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2024-02-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Julien Ferrand"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "nom": "Martine Hoffmann",
+   "prenom": "Martine",
+   "initiales": "MH",
+   "age": 77,
+   "situation": "77 ans, Mariée à Gérard, 2 enfants",
+   "profession": "Retraitée (enseignante)",
+   "ville": "Mundolsheim",
+   "conseiller": "a1",
+   "clientDepuis": "2024-04-19",
+   "net": 921000,
+   "brut": 921000,
+   "encours": 243000,
+   "liquidites": 35000,
+   "revenus": 48000,
+   "profil": "Prudent",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 719000
+    },
+    {
+     "famille": "Financier",
+     "montant": 167000
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 35000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 386000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 257000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Prévoyance Ouest",
+     "etab": "Prévoyance Ouest",
+     "montant": 82000,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Mutuelle Rhénane Patrimoine",
+     "etab": "Mutuelle Rhénane",
+     "montant": 56000,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Crédit du Ried",
+     "etab": "Crédit du Ried",
+     "montant": 29000,
+     "famille": "Financier"
+    },
+    {
+     "type": "scpi",
+     "libelle": "SCPI Pierre Rendement",
+     "etab": "Pierre Rendement",
+     "montant": 76000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Arvel",
+     "montant": 35000,
+     "famille": "Liquidités"
+    }
+   ],
+   "statut": "client",
+   "statutTexte": "Chez le client",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-01-23",
+     "expiration": "2028-01-23",
+     "joursRestants": 400
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-10-14",
+     "expiration": "2028-10-14",
+     "joursRestants": 665
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-05-02",
+     "expiration": "2027-05-02",
+     "joursRestants": 134
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-08-14",
+     "expiration": "2027-08-14",
+     "joursRestants": 238
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-05-15",
+     "expiration": "2027-05-15",
+     "joursRestants": 147
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2023-06-19",
+     "expiration": "2029-05-02",
+     "joursRestants": 865
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "client",
+     "texte": "Chez le client",
+     "date": null,
+     "expiration": null,
+     "joursRestants": null
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-04-25",
+     "expiration": "2027-04-25",
+     "joursRestants": 127
+    }
+   ],
+   "dernierContact": "2026-08-24",
+   "prochainRdv": null,
+   "enfants": 2,
+   "situationFamiliale": "Mariée (communauté)",
+   "evenements": [
+    {
+     "date": "2026-12-15",
+     "kind": "mail",
+     "title": "Relance automatique",
+     "detail": "Relance par mail"
+    },
+    {
+     "date": "2026-12-08",
+     "kind": "mail",
+     "title": "Relance automatique",
+     "detail": "Relance par mail"
+    },
+    {
+     "date": "2026-12-04",
+     "kind": "mail",
+     "title": "Relance automatique",
+     "detail": "Relance par mail"
+    },
+    {
+     "date": "2026-12-01",
+     "kind": "mail",
+     "title": "Mail envoyé",
+     "detail": "Demande de mise à jour (1 documents)"
+    },
+    {
+     "date": "2026-10-14",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2026-08-24",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Hélène Marchetti"
+    },
+    {
+     "date": "2026-01-23",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2025-08-14",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2025-05-15",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2025-05-02",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2025-04-25",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2024-04-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Hélène Marchetti"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "nom": "Olivier Bertrand",
+   "prenom": "Olivier",
+   "initiales": "OB",
+   "age": 44,
+   "situation": "44 ans, Pacsé à Mathieu, 1 enfant",
+   "profession": "Développeur indépendant",
+   "ville": "Strasbourg",
+   "conseiller": "a3",
+   "clientDepuis": "2022-07-19",
+   "net": 208700,
+   "brut": 401700,
+   "encours": 24500,
+   "liquidites": 43000,
+   "revenus": 48000,
+   "profil": "Dynamique",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 334200
+    },
+    {
+     "famille": "Financier",
+     "montant": 24500
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 43000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 95200,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 239000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Mutuelle Rhénane",
+     "etab": "Mutuelle Rhénane",
+     "montant": 14350,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Altéa Assurances",
+     "etab": "Altéa Assurances",
+     "montant": 10150,
+     "famille": "Financier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Crédit du Ried",
+     "montant": 43000,
+     "famille": "Liquidités"
+    },
+    {
+     "type": "credit",
+     "libelle": "Prêt résidence principale",
+     "etab": "Banque Arvel",
+     "montant": -193000,
+     "famille": "Passif"
+    }
+   ],
+   "statut": "ajour",
+   "statutTexte": "À jour",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-03-06",
+     "expiration": "2027-03-06",
+     "joursRestants": 77
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-04-24",
+     "expiration": "2027-04-24",
+     "joursRestants": 126
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-09-09",
+     "expiration": "2028-09-09",
+     "joursRestants": 630
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-08-19",
+     "expiration": "2028-08-19",
+     "joursRestants": 609
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-02-07",
+     "expiration": "2028-02-07",
+     "joursRestants": 415
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-08-19",
+     "expiration": "2031-09-18",
+     "joursRestants": 1734
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-08-10",
+     "expiration": "2027-08-10",
+     "joursRestants": 234
+    }
+   ],
+   "dernierContact": "2026-10-18",
+   "prochainRdv": null,
+   "enfants": 1,
+   "situationFamiliale": "Pacsé",
+   "evenements": [
+    {
+     "date": "2026-10-18",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Inès Bouaziz"
+    },
+    {
+     "date": "2026-09-09",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2026-08-19",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2026-08-10",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-02-07",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2025-08-05",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2025-04-24",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2025-03-06",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2022-07-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Inès Bouaziz"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "nom": "Karim Benali",
+   "prenom": "Karim",
+   "initiales": "KB",
+   "age": 49,
+   "situation": "49 ans, Marié à Leïla, 3 enfants",
+   "profession": "Chirurgien-dentiste libéral",
+   "ville": "Strasbourg",
+   "conseiller": "a3",
+   "clientDepuis": "2022-07-19",
+   "net": 1359100,
+   "brut": 1506100,
+   "encours": 393900,
+   "liquidites": 46000,
+   "revenus": 36000,
+   "profil": "Équilibré",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 1028400
+    },
+    {
+     "famille": "Financier",
+     "montant": 431700
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 46000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 830400,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 198000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Mutuelle Rhénane",
+     "etab": "Mutuelle Rhénane",
+     "montant": 162800,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Horizon Vie Patrimoine",
+     "etab": "Horizon Vie",
+     "montant": 143000,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Horizon Vie",
+     "etab": "Horizon Vie",
+     "montant": 32000,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Crédit du Ried",
+     "etab": "Crédit du Ried",
+     "montant": 37800,
+     "famille": "Financier"
+    },
+    {
+     "type": "cto",
+     "libelle": "Compte-titres Saint-Aubin AM",
+     "etab": "Saint-Aubin AM",
+     "montant": 56100,
+     "famille": "Financier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Arvel",
+     "montant": 46000,
+     "famille": "Liquidités"
+    },
+    {
+     "type": "credit",
+     "libelle": "Prêt résidence principale",
+     "etab": "Crédit du Ried",
+     "montant": -147000,
+     "famille": "Passif"
+    }
+   ],
+   "statut": "regulariser",
+   "statutTexte": "2 à régulariser",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-08-05",
+     "expiration": "2028-08-05",
+     "joursRestants": 595
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-04-04",
+     "expiration": "2027-04-04",
+     "joursRestants": 106
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-08-26",
+     "expiration": "2027-08-26",
+     "joursRestants": 250
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-10-31",
+     "expiration": "2027-10-31",
+     "joursRestants": 316
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-03-15",
+     "expiration": "2028-03-15",
+     "joursRestants": 452
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2016-06-19",
+     "expiration": "2026-05-23",
+     "joursRestants": -210
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-07-08",
+     "expiration": "2027-07-08",
+     "joursRestants": 201
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "regulariser",
+     "texte": "Manquant",
+     "date": null,
+     "expiration": null,
+     "joursRestants": null
+    }
+   ],
+   "dernierContact": "2026-11-19",
+   "prochainRdv": {
+    "date": "2026-12-28",
+    "objet": "Placement du produit de cession"
+   },
+   "enfants": 3,
+   "situationFamiliale": "Marié (séparation de biens)",
+   "evenements": [
+    {
+     "date": "2026-12-13",
+     "kind": "operation",
+     "title": "Opération proposée",
+     "detail": "Placement du produit de cession"
+    },
+    {
+     "date": "2026-12-07",
+     "kind": "operation",
+     "title": "Opération ouverte",
+     "detail": "Placement du produit de cession : 420 000 €"
+    },
+    {
+     "date": "2026-11-22",
+     "kind": "mail",
+     "title": "Mail reçu",
+     "detail": "Souscription SCPI"
+    },
+    {
+     "date": "2026-11-19",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Cession du cabinet en cours. Veut sécuriser une partie et viser des revenus réguliers."
+    },
+    {
+     "date": "2026-10-22",
+     "kind": "mail",
+     "title": "Mail reçu",
+     "detail": "Cession du cabinet"
+    },
+    {
+     "date": "2026-08-05",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2026-07-08",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-03-15",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2025-10-31",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2025-08-26",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2025-04-04",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2022-07-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Inès Bouaziz"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "nom": "Claire Weber",
+   "prenom": "Claire",
+   "initiales": "CW",
+   "age": 60,
+   "situation": "60 ans, Mariée à Philippe, 2 enfants",
+   "profession": "Directrice d'école",
+   "ville": "Lingolsheim",
+   "conseiller": "a1",
+   "clientDepuis": "2017-03-19",
+   "net": 601000,
+   "brut": 829000,
+   "encours": 270000,
+   "liquidites": 50000,
+   "revenus": 108000,
+   "profil": "Prudent",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 581000
+    },
+    {
+     "famille": "Financier",
+     "montant": 198000
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 50000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 360000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 149000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Prévoyance Ouest",
+     "etab": "Prévoyance Ouest",
+     "montant": 54000,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Horizon Vie Patrimoine",
+     "etab": "Horizon Vie",
+     "montant": 101000,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Mutuelle Rhénane",
+     "etab": "Mutuelle Rhénane",
+     "montant": 43000,
+     "famille": "Financier"
+    },
+    {
+     "type": "scpi",
+     "libelle": "SCPI Rhin Bureaux",
+     "etab": "Rhin Bureaux",
+     "montant": 72000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Arvel",
+     "montant": 50000,
+     "famille": "Liquidités"
+    },
+    {
+     "type": "credit",
+     "libelle": "Prêt résidence principale",
+     "etab": "Crédit du Ried",
+     "montant": -228000,
+     "famille": "Passif"
+    }
+   ],
+   "statut": "renouveler",
+   "statutTexte": "1 à renouveler",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-05-08",
+     "expiration": "2027-05-08",
+     "joursRestants": 140
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-10-20",
+     "expiration": "2028-10-20",
+     "joursRestants": 671
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-10-15",
+     "expiration": "2028-10-15",
+     "joursRestants": 666
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-03-02",
+     "expiration": "2028-03-02",
+     "joursRestants": 439
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-06-07",
+     "expiration": "2028-06-07",
+     "joursRestants": 536
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "renouveler",
+     "texte": "À renouveler",
+     "date": "2017-06-19",
+     "expiration": "2026-12-30",
+     "joursRestants": 11
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-05-05",
+     "expiration": "2027-05-05",
+     "joursRestants": 137
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-01-16",
+     "expiration": "2028-01-16",
+     "joursRestants": 393
+    }
+   ],
+   "dernierContact": "2025-12-19",
+   "prochainRdv": null,
+   "enfants": 2,
+   "situationFamiliale": "Mariée (communauté)",
+   "evenements": [
+    {
+     "date": "2026-10-20",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2026-10-15",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2026-06-07",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2026-05-05",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-03-02",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2026-01-16",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2025-12-19",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Hélène Marchetti"
+    },
+    {
+     "date": "2025-05-08",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2017-03-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Hélène Marchetti"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "nom": "François Meyer",
+   "prenom": "François",
+   "initiales": "FM",
+   "age": 71,
+   "situation": "71 ans, Marié à Danielle, 2 enfants",
+   "profession": "Retraité (cadre bancaire)",
+   "ville": "Strasbourg",
+   "conseiller": "a2",
+   "clientDepuis": "2019-02-19",
+   "net": 1081700,
+   "brut": 1081700,
+   "encours": 383900,
+   "liquidites": 15000,
+   "revenus": 72000,
+   "profil": "Prudent",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 584800
+    },
+    {
+     "famille": "Financier",
+     "montant": 481900
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 15000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 444800,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 140000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Prévoyance Ouest",
+     "etab": "Prévoyance Ouest",
+     "montant": 90200,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Horizon Vie Patrimoine",
+     "etab": "Horizon Vie",
+     "montant": 167200,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Banque Saint-Aubin",
+     "etab": "Banque Saint-Aubin",
+     "montant": 98000,
+     "famille": "Financier"
+    },
+    {
+     "type": "cto",
+     "libelle": "Compte-titres Arvel Gestion",
+     "etab": "Arvel Gestion",
+     "montant": 126500,
+     "famille": "Financier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Arvel",
+     "montant": 15000,
+     "famille": "Liquidités"
+    }
+   ],
+   "statut": "regulariser",
+   "statutTexte": "3 à régulariser",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-07-29",
+     "expiration": "2027-07-29",
+     "joursRestants": 222
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-08-30",
+     "expiration": "2027-08-30",
+     "joursRestants": 254
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "renouveler",
+     "texte": "À renouveler",
+     "date": "2025-01-17",
+     "expiration": "2027-01-17",
+     "joursRestants": 29
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-12-06",
+     "expiration": "2027-12-06",
+     "joursRestants": 352
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-07-28",
+     "expiration": "2027-07-28",
+     "joursRestants": 221
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2016-07-19",
+     "expiration": "2026-01-25",
+     "joursRestants": -328
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2025-10-11",
+     "expiration": "2026-10-11",
+     "joursRestants": -69
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2024-08-02",
+     "expiration": "2026-08-02",
+     "joursRestants": -139
+    }
+   ],
+   "dernierContact": "2026-07-19",
+   "prochainRdv": null,
+   "enfants": 2,
+   "situationFamiliale": "Marié (communauté)",
+   "evenements": [
+    {
+     "date": "2026-07-19",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Thomas Arnaud"
+    },
+    {
+     "date": "2025-12-06",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2025-10-11",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2025-08-30",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2025-07-29",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2025-07-28",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2025-01-17",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2024-08-02",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2019-02-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Thomas Arnaud"
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "nom": "Aurélie Fischer",
+   "prenom": "Aurélie",
+   "initiales": "AF",
+   "age": 42,
+   "situation": "42 ans, Mariée à Romain, 2 enfants",
+   "profession": "Architecte",
+   "ville": "Strasbourg",
+   "conseiller": "a4",
+   "clientDepuis": "2016-10-19",
+   "net": 626000,
+   "brut": 626000,
+   "encours": 327000,
+   "liquidites": 31000,
+   "revenus": 48000,
+   "profil": "Équilibré",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 309000
+    },
+    {
+     "famille": "Financier",
+     "montant": 286000
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 31000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 268000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Horizon Vie",
+     "etab": "Horizon Vie",
+     "montant": 69000,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Altéa Assurances Patrimoine",
+     "etab": "Altéa Assurances",
+     "montant": 110000,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Altéa Assurances",
+     "etab": "Altéa Assurances",
+     "montant": 29000,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Banque Saint-Aubin",
+     "etab": "Banque Saint-Aubin",
+     "montant": 78000,
+     "famille": "Financier"
+    },
+    {
+     "type": "scpi",
+     "libelle": "SCPI Rhin Bureaux",
+     "etab": "Rhin Bureaux",
+     "montant": 41000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Arvel",
+     "montant": 31000,
+     "famille": "Liquidités"
+    }
+   ],
+   "statut": "ajour",
+   "statutTexte": "À jour",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-12-24",
+     "expiration": "2027-12-24",
+     "joursRestants": 370
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-05-13",
+     "expiration": "2028-05-13",
+     "joursRestants": 511
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-02-23",
+     "expiration": "2028-02-23",
+     "joursRestants": 431
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-04-25",
+     "expiration": "2028-04-25",
+     "joursRestants": 493
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-06-18",
+     "expiration": "2027-06-18",
+     "joursRestants": 181
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-05-19",
+     "expiration": "2031-08-22",
+     "joursRestants": 1707
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-08-18",
+     "expiration": "2027-08-18",
+     "joursRestants": 242
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-09-12",
+     "expiration": "2027-09-12",
+     "joursRestants": 267
+    }
+   ],
+   "dernierContact": "2026-03-18",
+   "prochainRdv": {
+    "date": "2027-01-11",
+    "objet": "Bilan annuel"
+   },
+   "enfants": 2,
+   "situationFamiliale": "Mariée (communauté)",
+   "evenements": [
+    {
+     "date": "2026-08-18",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-05-13",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2026-04-25",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2026-03-18",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Julien Ferrand"
+    },
+    {
+     "date": "2026-02-23",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2025-12-24",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2025-09-12",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2025-06-18",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2016-10-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Julien Ferrand"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "nom": "Thierry Klein",
+   "prenom": "Thierry",
+   "initiales": "TK",
+   "age": 63,
+   "situation": "63 ans, Divorcé, 1 enfant",
+   "profession": "Dirigeant PME (négoce)",
+   "ville": "Illkirch-Graffenstaden",
+   "conseiller": "a2",
+   "clientDepuis": "2022-08-19",
+   "net": 3067700,
+   "brut": 3067700,
+   "encours": 1284500,
+   "liquidites": 52000,
+   "revenus": 60000,
+   "profil": "Dynamique",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 977000
+    },
+    {
+     "famille": "Financier",
+     "montant": 1158700
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 52000
+    },
+    {
+     "famille": "Professionnel",
+     "montant": 880000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 608000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 211000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Horizon Vie",
+     "etab": "Horizon Vie",
+     "montant": 441000,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Mutuelle Rhénane Patrimoine",
+     "etab": "Mutuelle Rhénane",
+     "montant": 490500,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Mutuelle Rhénane",
+     "etab": "Mutuelle Rhénane",
+     "montant": 60000,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Banque Saint-Aubin",
+     "etab": "Banque Saint-Aubin",
+     "montant": 32200,
+     "famille": "Financier"
+    },
+    {
+     "type": "cto",
+     "libelle": "Compte-titres Ried Capital",
+     "etab": "Ried Capital",
+     "montant": 135000,
+     "famille": "Financier"
+    },
+    {
+     "type": "scpi",
+     "libelle": "SCPI Pierre Rendement",
+     "etab": "Pierre Rendement",
+     "montant": 158000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Arvel",
+     "montant": 52000,
+     "famille": "Liquidités"
+    },
+    {
+     "type": "pro",
+     "libelle": "Parts de société",
+     "etab": "",
+     "montant": 880000,
+     "famille": "Professionnel"
+    }
+   ],
+   "statut": "regulariser",
+   "statutTexte": "3 à régulariser",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2024-10-09",
+     "expiration": "2026-10-09",
+     "joursRestants": -71
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-04-18",
+     "expiration": "2027-04-18",
+     "joursRestants": 120
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "renouveler",
+     "texte": "À renouveler",
+     "date": "2025-01-05",
+     "expiration": "2027-01-05",
+     "joursRestants": 17
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "renouveler",
+     "texte": "À renouveler",
+     "date": "2025-01-03",
+     "expiration": "2027-01-03",
+     "joursRestants": 15
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-06-09",
+     "expiration": "2027-06-09",
+     "joursRestants": 172
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2016-07-19",
+     "expiration": "2026-08-19",
+     "joursRestants": -122
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2025-04-24",
+     "expiration": "2026-04-24",
+     "joursRestants": -239
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-07-21",
+     "expiration": "2027-07-21",
+     "joursRestants": 214
+    }
+   ],
+   "dernierContact": "2025-11-27",
+   "prochainRdv": null,
+   "enfants": 1,
+   "situationFamiliale": "Divorcé",
+   "evenements": [
+    {
+     "date": "2026-12-01",
+     "kind": "operation",
+     "title": "Opération exécutée",
+     "detail": "Souscription de SCPI"
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "operation",
+     "title": "Opération en signature",
+     "detail": "Souscription de SCPI"
+    },
+    {
+     "date": "2026-11-14",
+     "kind": "operation",
+     "title": "Opération proposée",
+     "detail": "Souscription de SCPI"
+    },
+    {
+     "date": "2026-11-05",
+     "kind": "operation",
+     "title": "Opération ouverte",
+     "detail": "Souscription de SCPI : 80 000 €"
+    },
+    {
+     "date": "2025-11-27",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan annuel. Cession de la PME envisagée, calendrier non fixé."
+    },
+    {
+     "date": "2025-07-21",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2025-06-09",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2025-04-24",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2025-04-18",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2025-01-05",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2025-01-03",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2024-10-09",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2022-08-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Thomas Arnaud"
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "nom": "Isabelle Wagner",
+   "prenom": "Isabelle",
+   "initiales": "IW",
+   "age": 54,
+   "situation": "54 ans, Mariée à Olivier, 3 enfants",
+   "profession": "Vétérinaire",
+   "ville": "Obernai",
+   "conseiller": "a3",
+   "clientDepuis": "2018-12-19",
+   "net": 390000,
+   "brut": 564000,
+   "encours": 249000,
+   "liquidites": 50000,
+   "revenus": 102000,
+   "profil": "Équilibré",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 265000
+    },
+    {
+     "famille": "Financier",
+     "montant": 249000
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 50000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 265000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Mutuelle Rhénane",
+     "etab": "Mutuelle Rhénane",
+     "montant": 53000,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Horizon Vie Patrimoine",
+     "etab": "Horizon Vie",
+     "montant": 90000,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Prévoyance Ouest",
+     "etab": "Prévoyance Ouest",
+     "montant": 23000,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Crédit du Ried",
+     "etab": "Crédit du Ried",
+     "montant": 83000,
+     "famille": "Financier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Crédit du Ried",
+     "montant": 50000,
+     "famille": "Liquidités"
+    },
+    {
+     "type": "credit",
+     "libelle": "Prêt résidence principale",
+     "etab": "Crédit du Ried",
+     "montant": -174000,
+     "famille": "Passif"
+    }
+   ],
+   "statut": "renouveler",
+   "statutTexte": "1 à renouveler",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-05-24",
+     "expiration": "2027-05-24",
+     "joursRestants": 156
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-10-29",
+     "expiration": "2028-10-29",
+     "joursRestants": 680
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-09-17",
+     "expiration": "2027-09-17",
+     "joursRestants": 272
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-10-08",
+     "expiration": "2027-10-08",
+     "joursRestants": 293
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "renouveler",
+     "texte": "À renouveler",
+     "date": "2024-12-27",
+     "expiration": "2026-12-27",
+     "joursRestants": 8
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2023-05-19",
+     "expiration": "2029-12-23",
+     "joursRestants": 1100
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-11-03",
+     "expiration": "2027-11-03",
+     "joursRestants": 319
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-06-03",
+     "expiration": "2028-06-03",
+     "joursRestants": 532
+    }
+   ],
+   "dernierContact": "2026-05-06",
+   "prochainRdv": null,
+   "enfants": 3,
+   "situationFamiliale": "Mariée (communauté)",
+   "evenements": [
+    {
+     "date": "2026-11-03",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-10-29",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2026-06-03",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2026-05-06",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Inès Bouaziz"
+    },
+    {
+     "date": "2025-10-08",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2025-09-17",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2025-05-24",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2024-12-27",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2018-12-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Inès Bouaziz"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "nom": "Patrick Zimmermann",
+   "prenom": "Patrick",
+   "initiales": "PZ",
+   "age": 76,
+   "situation": "76 ans, Marié à Hélène, 2 enfants",
+   "profession": "Retraité (pharmacien)",
+   "ville": "Strasbourg",
+   "conseiller": "a1",
+   "clientDepuis": "2022-08-19",
+   "net": 1959800,
+   "brut": 1959800,
+   "encours": 1289000,
+   "liquidites": 40000,
+   "revenus": 132000,
+   "profil": "Prudent",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 668800
+    },
+    {
+     "famille": "Financier",
+     "montant": 1251000
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 40000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 428800,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 202000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Horizon Vie",
+     "etab": "Horizon Vie",
+     "montant": 481500,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Prévoyance Ouest Patrimoine",
+     "etab": "Prévoyance Ouest",
+     "montant": 355500,
+     "famille": "Financier"
+    },
+    {
+     "type": "cto",
+     "libelle": "Compte-titres Ried Capital",
+     "etab": "Ried Capital",
+     "montant": 414000,
+     "famille": "Financier"
+    },
+    {
+     "type": "scpi",
+     "libelle": "SCPI Rhin Bureaux",
+     "etab": "Rhin Bureaux",
+     "montant": 38000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Crédit du Ried",
+     "montant": 40000,
+     "famille": "Liquidités"
+    }
+   ],
+   "statut": "renouveler",
+   "statutTexte": "1 à renouveler",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-07-09",
+     "expiration": "2028-07-09",
+     "joursRestants": 568
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-01-13",
+     "expiration": "2028-01-13",
+     "joursRestants": 390
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "renouveler",
+     "texte": "À renouveler",
+     "date": "2025-01-12",
+     "expiration": "2027-01-12",
+     "joursRestants": 24
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-08-22",
+     "expiration": "2027-08-22",
+     "joursRestants": 246
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-10-09",
+     "expiration": "2028-10-09",
+     "joursRestants": 660
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2023-05-19",
+     "expiration": "2029-06-20",
+     "joursRestants": 914
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-08-30",
+     "expiration": "2027-08-30",
+     "joursRestants": 254
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-11-01",
+     "expiration": "2027-11-01",
+     "joursRestants": 317
+    }
+   ],
+   "dernierContact": "2026-11-08",
+   "prochainRdv": {
+    "date": "2026-12-30",
+    "objet": "Donation-partage avec le notaire"
+   },
+   "enfants": 2,
+   "situationFamiliale": "Marié (communauté)",
+   "evenements": [
+    {
+     "date": "2026-11-30",
+     "kind": "operation",
+     "title": "Opération proposée",
+     "detail": "Donation-partage aux enfants"
+    },
+    {
+     "date": "2026-11-11",
+     "kind": "operation",
+     "title": "Opération ouverte",
+     "detail": "Donation-partage aux enfants : 300 000 €"
+    },
+    {
+     "date": "2026-11-08",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Projet de donation-partage aux deux enfants, rendez-vous notaire à caler."
+    },
+    {
+     "date": "2026-10-09",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2026-08-30",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-07-09",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2026-01-13",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2025-11-01",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2025-08-22",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2025-01-12",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2022-08-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Hélène Marchetti"
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "nom": "Julie Lambert",
+   "prenom": "Julie",
+   "initiales": "JL",
+   "age": 37,
+   "situation": "37 ans, Pacsée à Thomas, 1 enfant",
+   "profession": "Ingénieure R&D",
+   "ville": "Strasbourg",
+   "conseiller": "a4",
+   "clientDepuis": "2018-07-19",
+   "net": 175300,
+   "brut": 175300,
+   "encours": 40250,
+   "liquidites": 29000,
+   "revenus": 36000,
+   "profil": "Dynamique",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 106050
+    },
+    {
+     "famille": "Financier",
+     "montant": 40250
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 29000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 106050,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Altéa Assurances",
+     "etab": "Altéa Assurances",
+     "montant": 33600,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Prévoyance Ouest",
+     "etab": "Prévoyance Ouest",
+     "montant": 6650,
+     "famille": "Financier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Crédit du Ried",
+     "montant": 29000,
+     "famille": "Liquidités"
+    }
+   ],
+   "statut": "regulariser",
+   "statutTexte": "3 à régulariser",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "renouveler",
+     "texte": "À renouveler",
+     "date": "2025-02-07",
+     "expiration": "2027-02-07",
+     "joursRestants": 50
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2024-10-30",
+     "expiration": "2026-10-30",
+     "joursRestants": -50
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-01-20",
+     "expiration": "2028-01-20",
+     "joursRestants": 397
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "regulariser",
+     "texte": "Manquant",
+     "date": null,
+     "expiration": null,
+     "joursRestants": null
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-09-14",
+     "expiration": "2027-09-14",
+     "joursRestants": 269
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-09-19",
+     "expiration": "2031-07-17",
+     "joursRestants": 1671
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2025-06-01",
+     "expiration": "2026-06-01",
+     "joursRestants": -201
+    }
+   ],
+   "dernierContact": "2026-10-04",
+   "prochainRdv": null,
+   "enfants": 1,
+   "situationFamiliale": "Pacsée",
+   "evenements": [
+    {
+     "date": "2026-10-04",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Julien Ferrand"
+    },
+    {
+     "date": "2026-01-20",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2025-09-14",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2025-06-01",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2025-02-07",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2024-12-02",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2024-10-30",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2018-07-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Julien Ferrand"
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "nom": "Nicolas Gauthier",
+   "prenom": "Nicolas",
+   "initiales": "NG",
+   "age": 48,
+   "situation": "48 ans, Marié à Aurélie, 2 enfants",
+   "profession": "Commercial grands comptes",
+   "ville": "Lingolsheim",
+   "conseiller": "a4",
+   "clientDepuis": "2024-02-19",
+   "net": 514300,
+   "brut": 514300,
+   "encours": 69300,
+   "liquidites": 69000,
+   "revenus": 96000,
+   "profil": "Équilibré",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 383000
+    },
+    {
+     "famille": "Financier",
+     "montant": 62300
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 69000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 126000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 250000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Altéa Assurances",
+     "etab": "Altéa Assurances",
+     "montant": 41300,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Horizon Vie",
+     "etab": "Horizon Vie",
+     "montant": 21000,
+     "famille": "Financier"
+    },
+    {
+     "type": "scpi",
+     "libelle": "SCPI Santé Immo",
+     "etab": "Santé Immo",
+     "montant": 7000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Arvel",
+     "montant": 69000,
+     "famille": "Liquidités"
+    }
+   ],
+   "statut": "regulariser",
+   "statutTexte": "1 à régulariser",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2024-05-19",
+     "expiration": "2026-05-19",
+     "joursRestants": -214
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-03-21",
+     "expiration": "2028-03-21",
+     "joursRestants": 458
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-02-05",
+     "expiration": "2028-02-05",
+     "joursRestants": 413
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-06-03",
+     "expiration": "2027-06-03",
+     "joursRestants": 166
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-09-12",
+     "expiration": "2027-09-12",
+     "joursRestants": 267
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2023-02-19",
+     "expiration": "2029-05-23",
+     "joursRestants": 886
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-03-31",
+     "expiration": "2027-03-31",
+     "joursRestants": 102
+    }
+   ],
+   "dernierContact": "2026-03-31",
+   "prochainRdv": null,
+   "enfants": 2,
+   "situationFamiliale": "Marié (communauté)",
+   "evenements": [
+    {
+     "date": "2026-03-31",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-03-31",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Julien Ferrand"
+    },
+    {
+     "date": "2026-03-21",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2026-02-05",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2025-09-12",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2025-06-03",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2024-05-19",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2024-02-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Julien Ferrand"
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "nom": "Valérie Becker",
+   "prenom": "Valérie",
+   "initiales": "VB",
+   "age": 65,
+   "situation": "65 ans, Divorcée, 2 enfants",
+   "profession": "Médecin généraliste",
+   "ville": "Obernai",
+   "conseiller": "a1",
+   "clientDepuis": "2019-08-19",
+   "net": 1592200,
+   "brut": 1592200,
+   "encours": 642000,
+   "liquidites": 13000,
+   "revenus": 90000,
+   "profil": "Équilibré",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 1095200
+    },
+    {
+     "famille": "Financier",
+     "montant": 484000
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 13000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 763200,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 174000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Mutuelle Rhénane",
+     "etab": "Mutuelle Rhénane",
+     "montant": 110000,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Altéa Assurances Patrimoine",
+     "etab": "Altéa Assurances",
+     "montant": 253000,
+     "famille": "Financier"
+    },
+    {
+     "type": "cto",
+     "libelle": "Compte-titres Ried Capital",
+     "etab": "Ried Capital",
+     "montant": 121000,
+     "famille": "Financier"
+    },
+    {
+     "type": "scpi",
+     "libelle": "SCPI Rhin Bureaux",
+     "etab": "Rhin Bureaux",
+     "montant": 158000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Arvel",
+     "montant": 13000,
+     "famille": "Liquidités"
+    }
+   ],
+   "statut": "regulariser",
+   "statutTexte": "2 à régulariser",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-02-11",
+     "expiration": "2028-02-11",
+     "joursRestants": 419
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-02-05",
+     "expiration": "2028-02-05",
+     "joursRestants": 413
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-03-11",
+     "expiration": "2027-03-11",
+     "joursRestants": 82
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-05-21",
+     "expiration": "2028-05-21",
+     "joursRestants": 519
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2024-10-03",
+     "expiration": "2026-10-03",
+     "joursRestants": -77
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "regulariser",
+     "texte": "Manquant",
+     "date": null,
+     "expiration": null,
+     "joursRestants": null
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-05-23",
+     "expiration": "2027-05-23",
+     "joursRestants": 155
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-09-30",
+     "expiration": "2027-09-30",
+     "joursRestants": 285
+    }
+   ],
+   "dernierContact": "2026-08-10",
+   "prochainRdv": null,
+   "enfants": 2,
+   "situationFamiliale": "Divorcée",
+   "evenements": [
+    {
+     "date": "2026-08-10",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Hélène Marchetti"
+    },
+    {
+     "date": "2026-05-23",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-05-21",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2026-02-11",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2026-02-05",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2025-09-30",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2025-03-11",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2024-10-03",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2019-08-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Hélène Marchetti"
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "nom": "Stéphane Huber",
+   "prenom": "Stéphane",
+   "initiales": "SH",
+   "age": 56,
+   "situation": "56 ans, Marié à Sandrine, 2 enfants",
+   "profession": "Expert-comptable",
+   "ville": "Strasbourg",
+   "conseiller": "a3",
+   "clientDepuis": "2025-03-19",
+   "net": 1795800,
+   "brut": 1950800,
+   "encours": 685200,
+   "liquidites": 65000,
+   "revenus": 30000,
+   "profil": "Équilibré",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 738600
+    },
+    {
+     "famille": "Financier",
+     "montant": 685200
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 65000
+    },
+    {
+     "famille": "Professionnel",
+     "montant": 462000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 537600,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "locatif",
+     "libelle": "Appartement T2 locatif",
+     "etab": "",
+     "montant": 201000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Mutuelle Rhénane",
+     "etab": "Mutuelle Rhénane",
+     "montant": 169400,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Horizon Vie Patrimoine",
+     "etab": "Horizon Vie",
+     "montant": 253000,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Altéa Assurances",
+     "etab": "Altéa Assurances",
+     "montant": 100000,
+     "famille": "Financier"
+    },
+    {
+     "type": "cto",
+     "libelle": "Compte-titres Arvel Gestion",
+     "etab": "Arvel Gestion",
+     "montant": 162800,
+     "famille": "Financier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Crédit du Ried",
+     "montant": 65000,
+     "famille": "Liquidités"
+    },
+    {
+     "type": "pro",
+     "libelle": "Parts de société",
+     "etab": "",
+     "montant": 462000,
+     "famille": "Professionnel"
+    },
+    {
+     "type": "credit",
+     "libelle": "Prêt résidence principale",
+     "etab": "Banque Saint-Aubin",
+     "montant": -155000,
+     "famille": "Passif"
+    }
+   ],
+   "statut": "renouveler",
+   "statutTexte": "1 à renouveler",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-05-07",
+     "expiration": "2028-05-07",
+     "joursRestants": 505
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-05-23",
+     "expiration": "2028-05-23",
+     "joursRestants": 521
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-03-03",
+     "expiration": "2028-03-03",
+     "joursRestants": 440
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "renouveler",
+     "texte": "À renouveler",
+     "date": "2025-01-31",
+     "expiration": "2027-01-31",
+     "joursRestants": 43
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-05-01",
+     "expiration": "2027-05-01",
+     "joursRestants": 133
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-01-19",
+     "expiration": "2032-03-26",
+     "joursRestants": 1924
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-05-02",
+     "expiration": "2027-05-02",
+     "joursRestants": 134
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-04-07",
+     "expiration": "2027-04-07",
+     "joursRestants": 109
+    }
+   ],
+   "dernierContact": "2026-05-03",
+   "prochainRdv": {
+    "date": "2027-01-15",
+    "objet": "Bilan annuel"
+   },
+   "enfants": 2,
+   "situationFamiliale": "Marié (séparation de biens)",
+   "evenements": [
+    {
+     "date": "2026-05-23",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2026-05-07",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2026-05-03",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Inès Bouaziz"
+    },
+    {
+     "date": "2026-05-02",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-03-03",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2025-05-01",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2025-04-07",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2025-03-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Inès Bouaziz"
+    },
+    {
+     "date": "2025-01-31",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "nom": "Monique Keller",
+   "prenom": "Monique",
+   "initiales": "MK",
+   "age": 80,
+   "situation": "80 ans, Veuve, 3 enfants",
+   "profession": "Retraitée (commerçante)",
+   "ville": "Molsheim",
+   "conseiller": "a2",
+   "clientDepuis": "2016-01-19",
+   "net": 653000,
+   "brut": 653000,
+   "encours": 301000,
+   "liquidites": 28000,
+   "revenus": 84000,
+   "profil": "Prudent",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 324000
+    },
+    {
+     "famille": "Financier",
+     "montant": 301000
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 28000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 324000,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Horizon Vie",
+     "etab": "Horizon Vie",
+     "montant": 156000,
+     "famille": "Financier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Prévoyance Ouest Patrimoine",
+     "etab": "Prévoyance Ouest",
+     "montant": 112000,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Banque Arvel",
+     "etab": "Banque Arvel",
+     "montant": 33000,
+     "famille": "Financier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Arvel",
+     "montant": 28000,
+     "famille": "Liquidités"
+    }
+   ],
+   "statut": "regulariser",
+   "statutTexte": "2 à régulariser",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-06-12",
+     "expiration": "2027-06-12",
+     "joursRestants": 175
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-07-23",
+     "expiration": "2027-07-23",
+     "joursRestants": 216
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-07-26",
+     "expiration": "2028-07-26",
+     "joursRestants": 585
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-10-02",
+     "expiration": "2027-10-02",
+     "joursRestants": 287
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-09-27",
+     "expiration": "2027-09-27",
+     "joursRestants": 282
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2016-07-19",
+     "expiration": "2026-11-19",
+     "joursRestants": -30
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "renouveler",
+     "texte": "À renouveler",
+     "date": "2026-01-31",
+     "expiration": "2027-01-31",
+     "joursRestants": 43
+    },
+    {
+     "key": "lcb",
+     "label": "Origine des fonds",
+     "statut": "regulariser",
+     "texte": "Expiré",
+     "date": "2024-05-08",
+     "expiration": "2026-05-08",
+     "joursRestants": -225
+    }
+   ],
+   "dernierContact": "2026-10-18",
+   "prochainRdv": null,
+   "enfants": 3,
+   "situationFamiliale": "Veuve",
+   "evenements": [
+    {
+     "date": "2026-10-18",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Thomas Arnaud"
+    },
+    {
+     "date": "2026-07-26",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2026-01-31",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2025-10-02",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2025-09-27",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Durabilité"
+    },
+    {
+     "date": "2025-07-23",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2025-06-12",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2024-05-08",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Origine des fonds"
+    },
+    {
+     "date": "2016-01-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Thomas Arnaud"
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "nom": "Romain Petit",
+   "prenom": "Romain",
+   "initiales": "RP",
+   "age": 33,
+   "situation": "33 ans, Célibataire, sans enfant",
+   "profession": "Consultant",
+   "ville": "Strasbourg",
+   "conseiller": "a4",
+   "clientDepuis": "2023-12-19",
+   "net": 312200,
+   "brut": 312200,
+   "encours": 78050,
+   "liquidites": 28000,
+   "revenus": 78000,
+   "profil": "Dynamique",
+   "familles": [
+    {
+     "famille": "Immobilier",
+     "montant": 192150
+    },
+    {
+     "famille": "Financier",
+     "montant": 92050
+    },
+    {
+     "famille": "Liquidités",
+     "montant": 28000
+    }
+   ],
+   "actifs": [
+    {
+     "type": "rp",
+     "libelle": "Résidence principale",
+     "etab": "",
+     "montant": 169400,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "av",
+     "libelle": "Contrat Prévoyance Ouest",
+     "etab": "Prévoyance Ouest",
+     "montant": 35700,
+     "famille": "Financier"
+    },
+    {
+     "type": "per",
+     "libelle": "PER Mutuelle Rhénane",
+     "etab": "Mutuelle Rhénane",
+     "montant": 19600,
+     "famille": "Financier"
+    },
+    {
+     "type": "pea",
+     "libelle": "PEA Banque Saint-Aubin",
+     "etab": "Banque Saint-Aubin",
+     "montant": 36750,
+     "famille": "Financier"
+    },
+    {
+     "type": "scpi",
+     "libelle": "SCPI Rhin Bureaux",
+     "etab": "Rhin Bureaux",
+     "montant": 22750,
+     "famille": "Immobilier"
+    },
+    {
+     "type": "liq",
+     "libelle": "Livrets et comptes courants",
+     "etab": "Banque Saint-Aubin",
+     "montant": 28000,
+     "famille": "Liquidités"
+    }
+   ],
+   "statut": "regulariser",
+   "statutTexte": "2 à régulariser",
+   "docs": [
+    {
+     "key": "der",
+     "label": "DER",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-05-17",
+     "expiration": "2028-05-17",
+     "joursRestants": 515
+    },
+    {
+     "key": "lm",
+     "label": "Lettre de mission",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2025-12-09",
+     "expiration": "2027-12-09",
+     "joursRestants": 355
+    },
+    {
+     "key": "recueil",
+     "label": "Recueil",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-01-22",
+     "expiration": "2028-01-22",
+     "joursRestants": 399
+    },
+    {
+     "key": "profil",
+     "label": "Profil investisseur",
+     "statut": "ajour",
+     "texte": "À jour",
+     "date": "2026-08-21",
+     "expiration": "2028-08-21",
+     "joursRestants": 611
+    },
+    {
+     "key": "esg",
+     "label": "Durabilité",
+     "statut": "regulariser",
+     "texte": "Manquant",
+     "date": null,
+     "expiration": null,
+     "joursRestants": null
+    },
+    {
+     "key": "cni",
+     "label": "Pièce d'identité",
+     "statut": "regulariser",
+     "texte": "Manquant",
+     "date": null,
+     "expiration": null,
+     "joursRestants": null
+    },
+    {
+     "key": "domicile",
+     "label": "Domicile",
+     "statut": "renouveler",
+     "texte": "À renouveler",
+     "date": "2026-01-26",
+     "expiration": "2027-01-26",
+     "joursRestants": 38
+    }
+   ],
+   "dernierContact": "2026-02-23",
+   "prochainRdv": null,
+   "enfants": 0,
+   "situationFamiliale": "Célibataire",
+   "evenements": [
+    {
+     "date": "2026-08-21",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Profil investisseur"
+    },
+    {
+     "date": "2026-05-17",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "DER"
+    },
+    {
+     "date": "2026-02-23",
+     "kind": "rdv",
+     "title": "Rendez-vous",
+     "detail": "Bilan avec Julien Ferrand"
+    },
+    {
+     "date": "2026-01-26",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Domicile"
+    },
+    {
+     "date": "2026-01-22",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Recueil"
+    },
+    {
+     "date": "2025-12-09",
+     "kind": "conformite",
+     "title": "Document signé",
+     "detail": "Lettre de mission"
+    },
+    {
+     "date": "2023-12-19",
+     "kind": "entree",
+     "title": "Entrée en relation",
+     "detail": "Avec Julien Ferrand"
+    }
+   ]
+  }
+ ],
+ "signaux": [
+  {
+   "id": "doc-c14",
+   "clientId": "c14",
+   "type": "echeance",
+   "horizon": "retard",
+   "titre": "Dossier à régulariser",
+   "detail": "Expiré : Pièce d'identité, Domicile, Origine des fonds. À renouveler : Recueil.",
+   "echeance": "2026-01-25",
+   "action": "Envoyer au client",
+   "pourquoi": [
+    "3 documents expirés ou manquants, 1 autre à renouveler.",
+    "Les durées de validité se règlent dans Réglages."
+   ]
+  },
+  {
+   "id": "doc-c16",
+   "clientId": "c16",
+   "type": "echeance",
+   "horizon": "retard",
+   "titre": "Dossier à régulariser",
+   "detail": "Expiré : DER, Pièce d'identité, Domicile. À renouveler : Recueil, Profil investisseur.",
+   "echeance": "2026-04-24",
+   "action": "Envoyer au client",
+   "pourquoi": [
+    "3 documents expirés ou manquants, 2 autres à renouveler.",
+    "Les durées de validité se règlent dans Réglages."
+   ]
+  },
+  {
+   "id": "doc-c23",
+   "clientId": "c23",
+   "type": "echeance",
+   "horizon": "retard",
+   "titre": "Dossier à régulariser",
+   "detail": "Expiré : Pièce d'identité, Origine des fonds. À renouveler : Domicile.",
+   "echeance": "2026-05-08",
+   "action": "Envoyer au client",
+   "pourquoi": [
+    "2 documents expirés ou manquants, 1 autre à renouveler.",
+    "Les durées de validité se règlent dans Réglages."
+   ]
+  },
+  {
+   "id": "doc-c20",
+   "clientId": "c20",
+   "type": "echeance",
+   "horizon": "retard",
+   "titre": "Dossier à régulariser",
+   "detail": "Expiré : DER.",
+   "echeance": "2026-05-19",
+   "action": "Envoyer au client",
+   "pourquoi": [
+    "1 document expiré ou manquant.",
+    "Les durées de validité se règlent dans Réglages."
+   ]
+  },
+  {
+   "id": "doc-c12",
+   "clientId": "c12",
+   "type": "echeance",
+   "horizon": "retard",
+   "titre": "Dossier à régulariser",
+   "detail": "Expiré : Pièce d'identité. Manquant : Origine des fonds.",
+   "echeance": "2026-05-23",
+   "action": "Envoyer au client",
+   "pourquoi": [
+    "2 documents expirés ou manquants.",
+    "Les durées de validité se règlent dans Réglages."
+   ]
+  },
+  {
+   "id": "doc-c03",
+   "clientId": "c03",
+   "type": "echeance",
+   "horizon": "retard",
+   "titre": "Dossier à régulariser",
+   "detail": "Expiré : DER, Lettre de mission, Durabilité, Pièce d'identité, Domicile. Manquant : Profil investisseur. À renouveler : Recueil.",
+   "echeance": "2026-05-24",
+   "action": "Envoyer au client",
+   "pourquoi": [
+    "6 documents expirés ou manquants, 1 autre à renouveler.",
+    "Les durées de validité se règlent dans Réglages."
+   ]
+  },
+  {
+   "id": "doc-c19",
+   "clientId": "c19",
+   "type": "echeance",
+   "horizon": "retard",
+   "titre": "Dossier à régulariser",
+   "detail": "Expiré : Lettre de mission, Domicile. Manquant : Profil investisseur. À renouveler : DER.",
+   "echeance": "2026-06-01",
+   "action": "Envoyer au client",
+   "pourquoi": [
+    "3 documents expirés ou manquants, 1 autre à renouveler.",
+    "Les durées de validité se règlent dans Réglages."
+   ]
+  },
+  {
+   "id": "doc-c21",
+   "clientId": "c21",
+   "type": "echeance",
+   "horizon": "retard",
+   "titre": "Dossier à régulariser",
+   "detail": "Expiré : Durabilité. Manquant : Pièce d'identité.",
+   "echeance": "2026-10-03",
+   "action": "Envoyer au client",
+   "pourquoi": [
+    "2 documents expirés ou manquants.",
+    "Les durées de validité se règlent dans Réglages."
+   ]
+  },
+  {
+   "id": "doc-c07",
+   "clientId": "c07",
+   "type": "echeance",
+   "horizon": "retard",
+   "titre": "Dossier à régulariser",
+   "detail": "Expiré : Recueil, Profil investisseur.",
+   "echeance": "2026-11-09",
+   "action": "Envoyer au client",
+   "pourquoi": [
+    "2 documents expirés ou manquants.",
+    "Les durées de validité se règlent dans Réglages."
+   ]
+  },
+  {
+   "id": "bilan-c03",
+   "clientId": "c03",
+   "type": "evenement",
+   "horizon": "retard",
+   "titre": "Bilan annuel dépassé",
+   "detail": "Dernier rendez-vous le 12 nov. 2025, il y a 13 mois.",
+   "echeance": "2026-11-12",
+   "action": "Planifier le bilan",
+   "pourquoi": [
+    "Seuil : un rendez-vous au moins tous les 365 jours."
+   ]
+  },
+  {
+   "id": "bilan-c16",
+   "clientId": "c16",
+   "type": "evenement",
+   "horizon": "retard",
+   "titre": "Bilan annuel dépassé",
+   "detail": "Dernier rendez-vous le 27 nov. 2025, il y a 13 mois.",
+   "echeance": "2026-11-27",
+   "action": "Planifier le bilan",
+   "pourquoi": [
+    "Seuil : un rendez-vous au moins tous les 365 jours."
+   ]
+  },
+  {
+   "id": "doc-c24",
+   "clientId": "c24",
+   "type": "echeance",
+   "horizon": "retard",
+   "titre": "Dossier à régulariser",
+   "detail": "Manquant : Durabilité, Pièce d'identité. À renouveler : Domicile.",
+   "echeance": null,
+   "action": "Envoyer au client",
+   "pourquoi": [
+    "2 documents expirés ou manquants, 1 autre à renouveler.",
+    "Les durées de validité se règlent dans Réglages."
+   ]
+  },
+  {
+   "id": "appel-c10",
+   "clientId": "c10",
+   "type": "echeance",
+   "horizon": "retard",
+   "titre": "Appeler le client",
+   "detail": "3 relances sans signature depuis l'envoi du 1 déc. 06 47 67 21 13.",
+   "echeance": "2026-12-15",
+   "action": "Noter l'appel",
+   "pourquoi": [
+    "Après la dernière relance automatique, l'appel du conseiller prend le relais."
+   ]
+  },
+  {
+   "id": "classer-2026-12-19",
+   "clientId": null,
+   "type": "echeance",
+   "horizon": "semaine",
+   "titre": "2 dossiers signés à classer",
+   "detail": "Antoine Lefebvre, Sophie Muller.",
+   "echeance": "2026-12-19",
+   "action": "Tout classer",
+   "pourquoi": [
+    "Classer recalcule les échéances de chaque document."
+   ]
+  },
+  {
+   "id": "bilan-c13",
+   "clientId": "c13",
+   "type": "evenement",
+   "horizon": "semaine",
+   "titre": "Bilan annuel dépassé",
+   "detail": "Dernier rendez-vous le 19 déc. 2025, il y a 12 mois.",
+   "echeance": "2026-12-19",
+   "action": "Planifier le bilan",
+   "pourquoi": [
+    "Seuil : un rendez-vous au moins tous les 365 jours."
+   ]
+  },
+  {
+   "id": "rel-2026-12-19",
+   "clientId": null,
+   "type": "echeance",
+   "horizon": "semaine",
+   "titre": "2 relances à envoyer",
+   "detail": "Jean-Paul Schmitt, Camille Garnier.",
+   "echeance": "2026-12-19",
+   "action": "Envoyer les relances",
+   "pourquoi": [
+    "Cadence : J+3, J+7, J+14 après l'envoi, tant que rien n'est signé."
+   ]
+  },
+  {
+   "id": "ia-c03",
+   "clientId": "c03",
+   "type": "evenement",
+   "horizon": "semaine",
+   "titre": "Informations nouvelles dans les mails",
+   "detail": "Nouvelle adresse à Illkirch, poste de directrice financière, pièce d'identité renouvelée.",
+   "echeance": "2026-12-19",
+   "action": "Lire avec l'IA",
+   "pourquoi": [
+    "3 mails reliés et 2 fichiers depuis la dernière mise à jour du dossier.",
+    "Rien n'est modifié sans votre validation."
+   ]
+  },
+  {
+   "id": "ia-c07",
+   "clientId": "c07",
+   "type": "evenement",
+   "horizon": "semaine",
+   "titre": "Informations nouvelles dans les mails",
+   "detail": "Départ à la retraite, nouveau PER de 20 000 €, trois enfants et non deux.",
+   "echeance": "2026-12-19",
+   "action": "Lire avec l'IA",
+   "pourquoi": [
+    "3 mails reliés et 1 fichier depuis la dernière mise à jour du dossier.",
+    "Rien n'est modifié sans votre validation."
+   ]
+  },
+  {
+   "id": "ia-c12",
+   "clientId": "c12",
+   "type": "evenement",
+   "horizon": "semaine",
+   "titre": "Informations nouvelles dans les mails",
+   "detail": "Cession du cabinet dentaire pour 420 000 €, passeport valide, nouvelle souscription de SCPI.",
+   "echeance": "2026-12-19",
+   "action": "Lire avec l'IA",
+   "pourquoi": [
+    "2 mails reliés et 1 fichier depuis la dernière mise à jour du dossier.",
+    "Rien n'est modifié sans votre validation."
+   ]
+  },
+  {
+   "id": "rdv-c07-2026-12-21",
+   "clientId": "c07",
+   "type": "evenement",
+   "horizon": "semaine",
+   "titre": "Rendez-vous dans 2 j",
+   "detail": "Point retraite, lundi 21 décembre.",
+   "echeance": "2026-12-21",
+   "action": "Préparer le rendez-vous",
+   "pourquoi": [
+    "La fiche de préparation rassemble chiffres, documents à faire signer et sujets ouverts."
+   ]
+  },
+  {
+   "id": "rdv-c05-2026-12-23",
+   "clientId": "c05",
+   "type": "evenement",
+   "horizon": "semaine",
+   "titre": "Rendez-vous dans 4 j",
+   "detail": "Bilan annuel, mercredi 23 décembre.",
+   "echeance": "2026-12-23",
+   "action": "Préparer le rendez-vous",
+   "pourquoi": [
+    "La fiche de préparation rassemble chiffres, documents à faire signer et sujets ouverts."
+   ]
+  },
+  {
+   "id": "op-op3-2",
+   "clientId": "c01",
+   "type": "echeance",
+   "horizon": "mois",
+   "titre": "Versement programmé sur le PER",
+   "detail": "Étape : en signature, 12 000 €.",
+   "echeance": "2026-12-27",
+   "action": "Marquer exécutée",
+   "pourquoi": [
+    "Échéance fixée le 27 déc. 2026 à l'ouverture de l'opération."
+   ]
+  },
+  {
+   "id": "doc-c17",
+   "clientId": "c17",
+   "type": "echeance",
+   "horizon": "mois",
+   "titre": "Durabilité à renouveler",
+   "detail": "Durabilité valable jusqu'au 27 déc.",
+   "echeance": "2026-12-27",
+   "action": "Envoyer au client",
+   "pourquoi": [
+    "Alerte déclenchée 60 jours avant l'échéance (Réglages)."
+   ]
+  },
+  {
+   "id": "op-op6-2",
+   "clientId": "c09",
+   "type": "echeance",
+   "horizon": "mois",
+   "titre": "Ouverture d'un contrat de capitalisation",
+   "detail": "Étape : en signature, 50 000 €.",
+   "echeance": "2026-12-29",
+   "action": "Marquer exécutée",
+   "pourquoi": [
+    "Échéance fixée le 29 déc. 2026 à l'ouverture de l'opération."
+   ]
+  },
+  {
+   "id": "doc-c13",
+   "clientId": "c13",
+   "type": "echeance",
+   "horizon": "mois",
+   "titre": "Pièce d'identité à renouveler",
+   "detail": "Pièce d'identité valable jusqu'au 30 déc.",
+   "echeance": "2026-12-30",
+   "action": "Envoyer au client",
+   "pourquoi": [
+    "Alerte déclenchée 60 jours avant l'échéance (Réglages)."
+   ]
+  },
+  {
+   "id": "doc-c18",
+   "clientId": "c18",
+   "type": "echeance",
+   "horizon": "mois",
+   "titre": "Recueil à renouveler",
+   "detail": "Recueil valable jusqu'au 12 janv.",
+   "echeance": "2027-01-12",
+   "action": "Envoyer au client",
+   "pourquoi": [
+    "Alerte déclenchée 60 jours avant l'échéance (Réglages)."
+   ]
+  },
+  {
+   "id": "doc-c22",
+   "clientId": "c22",
+   "type": "echeance",
+   "horizon": "tard",
+   "titre": "Profil investisseur à renouveler",
+   "detail": "Profil investisseur valable jusqu'au 31 janv.",
+   "echeance": "2027-01-31",
+   "action": "Envoyer au client",
+   "pourquoi": [
+    "Alerte déclenchée 60 jours avant l'échéance (Réglages)."
+   ]
+  },
+  {
+   "id": "a70-c06",
+   "clientId": "c06",
+   "type": "evenement",
+   "horizon": "tard",
+   "titre": "70 ans le 30 avr. 2028",
+   "detail": "Les versements en assurance-vie faits avant cette date restent sous le régime de l'article 990 I.",
+   "echeance": "2027-10-30",
+   "action": "Préparer un versement",
+   "pourquoi": [
+    "Avant 70 ans : abattement de 152 500 € par bénéficiaire (article 990 I).",
+    "Après 70 ans : abattement global de 30 500 € sur les primes (article 757 B)."
+   ]
+  },
+  {
+   "id": "trans-c16",
+   "clientId": "c16",
+   "type": "opportunite",
+   "horizon": "examiner",
+   "titre": "Transmission à préparer",
+   "detail": "Patrimoine net de 3,07 M€, 1 enfant.",
+   "echeance": null,
+   "action": "Préparer une donation",
+   "pourquoi": [
+    "Abattement de 100 000 € par parent et par enfant, renouvelable tous les 15 ans.",
+    "Seuil : patrimoine net d'au moins 2,00 M€, client de 60 ans ou plus."
+   ]
+  },
+  {
+   "id": "trans-c06",
+   "clientId": "c06",
+   "type": "opportunite",
+   "horizon": "examiner",
+   "titre": "Transmission à préparer",
+   "detail": "Patrimoine net de 2,55 M€, 4 enfants.",
+   "echeance": null,
+   "action": "Préparer une donation",
+   "pourquoi": [
+    "Abattement de 100 000 € par parent et par enfant, renouvelable tous les 15 ans.",
+    "Seuil : patrimoine net d'au moins 2,00 M€, client de 60 ans ou plus."
+   ]
+  },
+  {
+   "id": "clause-c16",
+   "clientId": "c16",
+   "type": "risque",
+   "horizon": "examiner",
+   "titre": "Clause bénéficiaire à relire",
+   "detail": "Situation : divorcé. 2 contrats d'assurance-vie, 931 500 €.",
+   "echeance": null,
+   "action": "Marquer vérifiée",
+   "pourquoi": [
+    "Une clause standard « mon conjoint » ne désigne plus la bonne personne après un divorce ou un décès."
+   ]
+  },
+  {
+   "id": "conc-c06",
+   "clientId": "c06",
+   "type": "risque",
+   "horizon": "examiner",
+   "titre": "Concentration chez Mutuelle Rhénane",
+   "detail": "49 % des avoirs financiers (715 500 €) chez un seul établissement.",
+   "echeance": null,
+   "action": "Préparer un arbitrage",
+   "pourquoi": [
+    "Seuil : plus de 40 % des avoirs financiers et plus de 300 k€ sur un même établissement.",
+    "La garantie des assurances de personnes est plafonnée à 70 000 € par assuré et par assureur."
+   ]
+  },
+  {
+   "id": "conc-c16",
+   "clientId": "c16",
+   "type": "risque",
+   "horizon": "examiner",
+   "titre": "Concentration chez Mutuelle Rhénane",
+   "detail": "42 % des avoirs financiers (550 500 €) chez un seul établissement.",
+   "echeance": null,
+   "action": "Préparer un arbitrage",
+   "pourquoi": [
+    "Seuil : plus de 40 % des avoirs financiers et plus de 300 k€ sur un même établissement.",
+    "La garantie des assurances de personnes est plafonnée à 70 000 € par assuré et par assureur."
+   ]
+  },
+  {
+   "id": "clause-c21",
+   "clientId": "c21",
+   "type": "risque",
+   "horizon": "examiner",
+   "titre": "Clause bénéficiaire à relire",
+   "detail": "Situation : divorcée. 2 contrats d'assurance-vie, 363 000 €.",
+   "echeance": null,
+   "action": "Marquer vérifiée",
+   "pourquoi": [
+    "Une clause standard « mon conjoint » ne désigne plus la bonne personne après un divorce ou un décès."
+   ]
+  },
+  {
+   "id": "clause-c05",
+   "clientId": "c05",
+   "type": "risque",
+   "horizon": "examiner",
+   "titre": "Clause bénéficiaire à relire",
+   "detail": "Situation : divorcée. 2 contrats d'assurance-vie, 325 600 €.",
+   "echeance": null,
+   "action": "Marquer vérifiée",
+   "pourquoi": [
+    "Une clause standard « mon conjoint » ne désigne plus la bonne personne après un divorce ou un décès."
+   ]
+  },
+  {
+   "id": "conc-c05",
+   "clientId": "c05",
+   "type": "risque",
+   "horizon": "examiner",
+   "titre": "Concentration chez Horizon Vie",
+   "detail": "45 % des avoirs financiers (315 400 €) chez un seul établissement.",
+   "echeance": null,
+   "action": "Préparer un arbitrage",
+   "pourquoi": [
+    "Seuil : plus de 40 % des avoirs financiers et plus de 300 k€ sur un même établissement.",
+    "La garantie des assurances de personnes est plafonnée à 70 000 € par assuré et par assureur."
+   ]
+  },
+  {
+   "id": "clause-c23",
+   "clientId": "c23",
+   "type": "risque",
+   "horizon": "examiner",
+   "titre": "Clause bénéficiaire à relire",
+   "detail": "Situation : veuve. 2 contrats d'assurance-vie, 268 000 €.",
+   "echeance": null,
+   "action": "Marquer vérifiée",
+   "pourquoi": [
+    "Une clause standard « mon conjoint » ne désigne plus la bonne personne après un divorce ou un décès."
+   ]
+  },
+  {
+   "id": "clause-c02",
+   "clientId": "c02",
+   "type": "risque",
+   "horizon": "examiner",
+   "titre": "Clause bénéficiaire à relire",
+   "detail": "Situation : veuf. 2 contrats d'assurance-vie, 176 000 €.",
+   "echeance": null,
+   "action": "Marquer vérifiée",
+   "pourquoi": [
+    "Une clause standard « mon conjoint » ne désigne plus la bonne personne après un divorce ou un décès."
+   ]
+  },
+  {
+   "id": "liq-c22",
+   "clientId": "c22",
+   "type": "opportunite",
+   "horizon": "examiner",
+   "titre": "Liquidités au-delà de l'épargne de précaution",
+   "detail": "65 000 € sur livrets et comptes, soit 26 mois de revenus.",
+   "echeance": null,
+   "action": "Préparer un placement",
+   "pourquoi": [
+    "Seuil : plus de 9 mois de revenus et au moins 50 k€.",
+    "En gardant 6 mois de revenus (15 000 €), 50 000 € pourraient être placés."
+   ]
+  },
+  {
+   "id": "liq-c07",
+   "clientId": "c07",
+   "type": "opportunite",
+   "horizon": "examiner",
+   "titre": "Liquidités au-delà de l'épargne de précaution",
+   "detail": "64 000 € sur livrets et comptes, soit 10 mois de revenus.",
+   "echeance": null,
+   "action": "Préparer un placement",
+   "pourquoi": [
+    "Seuil : plus de 9 mois de revenus et au moins 50 k€.",
+    "En gardant 6 mois de revenus (39 000 €), 25 000 € pourraient être placés."
+   ]
+  },
+  {
+   "id": "liq-c16",
+   "clientId": "c16",
+   "type": "opportunite",
+   "horizon": "examiner",
+   "titre": "Liquidités au-delà de l'épargne de précaution",
+   "detail": "52 000 € sur livrets et comptes, soit 10 mois de revenus.",
+   "echeance": null,
+   "action": "Préparer un placement",
+   "pourquoi": [
+    "Seuil : plus de 9 mois de revenus et au moins 50 k€.",
+    "En gardant 6 mois de revenus (30 000 €), 22 000 € pourraient être placés."
+   ]
+  }
+ ],
+ "operations": [
+  {
+   "id": "op1",
+   "clientId": "c12",
+   "type": "Placement de trésorerie",
+   "libelle": "Placement du produit de cession",
+   "montant": 420000,
+   "etape": 1,
+   "etapeLabel": "Proposée",
+   "echeance": "2027-01-08"
+  },
+  {
+   "id": "op2",
+   "clientId": "c07",
+   "type": "Révision du profil",
+   "libelle": "Révision du profil investisseur",
+   "montant": 0,
+   "etape": 0,
+   "etapeLabel": "À préparer",
+   "echeance": "2026-12-31"
+  },
+  {
+   "id": "op3",
+   "clientId": "c01",
+   "type": "Versement",
+   "libelle": "Versement programmé sur le PER",
+   "montant": 12000,
+   "etape": 2,
+   "etapeLabel": "En signature",
+   "echeance": "2026-12-27"
+  },
+  {
+   "id": "op4",
+   "clientId": "c18",
+   "type": "Donation",
+   "libelle": "Donation-partage aux enfants",
+   "montant": 300000,
+   "etape": 1,
+   "etapeLabel": "Proposée",
+   "echeance": "2027-02-02"
+  },
+  {
+   "id": "op5",
+   "clientId": "c16",
+   "type": "Souscription",
+   "libelle": "Souscription de SCPI",
+   "montant": 80000,
+   "etape": 3,
+   "etapeLabel": "Exécutée",
+   "echeance": "2026-12-10"
+  },
+  {
+   "id": "op6",
+   "clientId": "c09",
+   "type": "Souscription",
+   "libelle": "Ouverture d'un contrat de capitalisation",
+   "montant": 50000,
+   "etape": 2,
+   "etapeLabel": "En signature",
+   "echeance": "2026-12-29"
+  },
+  {
+   "id": "op7",
+   "clientId": "c05",
+   "type": "Rachat partiel",
+   "libelle": "Rachat partiel sur assurance-vie",
+   "montant": 35000,
+   "etape": 3,
+   "etapeLabel": "Exécutée",
+   "echeance": "2026-12-05"
+  }
+ ],
+ "echeances": [
+  {
+   "clientId": "c03",
+   "doc": "Profil investisseur",
+   "docKey": "profil",
+   "statut": "regulariser",
+   "date": null,
+   "enRetard": true
+  },
+  {
+   "clientId": "c12",
+   "doc": "Origine des fonds",
+   "docKey": "lcb",
+   "statut": "regulariser",
+   "date": null,
+   "enRetard": true
+  },
+  {
+   "clientId": "c19",
+   "doc": "Profil investisseur",
+   "docKey": "profil",
+   "statut": "regulariser",
+   "date": null,
+   "enRetard": true
+  },
+  {
+   "clientId": "c21",
+   "doc": "Pièce d'identité",
+   "docKey": "cni",
+   "statut": "regulariser",
+   "date": null,
+   "enRetard": true
+  },
+  {
+   "clientId": "c24",
+   "doc": "Durabilité",
+   "docKey": "esg",
+   "statut": "regulariser",
+   "date": null,
+   "enRetard": true
+  },
+  {
+   "clientId": "c24",
+   "doc": "Pièce d'identité",
+   "docKey": "cni",
+   "statut": "regulariser",
+   "date": null,
+   "enRetard": true
+  },
+  {
+   "clientId": "c14",
+   "doc": "Pièce d'identité",
+   "docKey": "cni",
+   "statut": "regulariser",
+   "date": "2026-01-25",
+   "enRetard": true
+  },
+  {
+   "clientId": "c16",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "regulariser",
+   "date": "2026-04-24",
+   "enRetard": true
+  },
+  {
+   "clientId": "c23",
+   "doc": "Origine des fonds",
+   "docKey": "lcb",
+   "statut": "regulariser",
+   "date": "2026-05-08",
+   "enRetard": true
+  },
+  {
+   "clientId": "c20",
+   "doc": "DER",
+   "docKey": "der",
+   "statut": "regulariser",
+   "date": "2026-05-19",
+   "enRetard": true
+  },
+  {
+   "clientId": "c12",
+   "doc": "Pièce d'identité",
+   "docKey": "cni",
+   "statut": "regulariser",
+   "date": "2026-05-23",
+   "enRetard": true
+  },
+  {
+   "clientId": "c03",
+   "doc": "Lettre de mission",
+   "docKey": "lm",
+   "statut": "regulariser",
+   "date": "2026-05-24",
+   "enRetard": true
+  },
+  {
+   "clientId": "c19",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "regulariser",
+   "date": "2026-06-01",
+   "enRetard": true
+  },
+  {
+   "clientId": "c14",
+   "doc": "Origine des fonds",
+   "docKey": "lcb",
+   "statut": "regulariser",
+   "date": "2026-08-02",
+   "enRetard": true
+  },
+  {
+   "clientId": "c16",
+   "doc": "Pièce d'identité",
+   "docKey": "cni",
+   "statut": "regulariser",
+   "date": "2026-08-19",
+   "enRetard": true
+  },
+  {
+   "clientId": "c03",
+   "doc": "Durabilité",
+   "docKey": "esg",
+   "statut": "regulariser",
+   "date": "2026-08-22",
+   "enRetard": true
+  },
+  {
+   "clientId": "c03",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "regulariser",
+   "date": "2026-09-19",
+   "enRetard": true
+  },
+  {
+   "clientId": "c21",
+   "doc": "Durabilité",
+   "docKey": "esg",
+   "statut": "regulariser",
+   "date": "2026-10-03",
+   "enRetard": true
+  },
+  {
+   "clientId": "c16",
+   "doc": "DER",
+   "docKey": "der",
+   "statut": "regulariser",
+   "date": "2026-10-09",
+   "enRetard": true
+  },
+  {
+   "clientId": "c14",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "regulariser",
+   "date": "2026-10-11",
+   "enRetard": true
+  },
+  {
+   "clientId": "c03",
+   "doc": "Pièce d'identité",
+   "docKey": "cni",
+   "statut": "regulariser",
+   "date": "2026-10-16",
+   "enRetard": true
+  },
+  {
+   "clientId": "c19",
+   "doc": "Lettre de mission",
+   "docKey": "lm",
+   "statut": "regulariser",
+   "date": "2026-10-30",
+   "enRetard": true
+  },
+  {
+   "clientId": "c03",
+   "doc": "DER",
+   "docKey": "der",
+   "statut": "regulariser",
+   "date": "2026-11-07",
+   "enRetard": true
+  },
+  {
+   "clientId": "c07",
+   "doc": "Recueil",
+   "docKey": "recueil",
+   "statut": "regulariser",
+   "date": "2026-11-09",
+   "enRetard": true
+  },
+  {
+   "clientId": "c07",
+   "doc": "Profil investisseur",
+   "docKey": "profil",
+   "statut": "regulariser",
+   "date": "2026-11-09",
+   "enRetard": true
+  },
+  {
+   "clientId": "c23",
+   "doc": "Pièce d'identité",
+   "docKey": "cni",
+   "statut": "regulariser",
+   "date": "2026-11-19",
+   "enRetard": true
+  },
+  {
+   "clientId": "c17",
+   "doc": "Durabilité",
+   "docKey": "esg",
+   "statut": "renouveler",
+   "date": "2026-12-27",
+   "enRetard": false
+  },
+  {
+   "clientId": "c13",
+   "doc": "Pièce d'identité",
+   "docKey": "cni",
+   "statut": "renouveler",
+   "date": "2026-12-30",
+   "enRetard": false
+  },
+  {
+   "clientId": "c16",
+   "doc": "Profil investisseur",
+   "docKey": "profil",
+   "statut": "renouveler",
+   "date": "2027-01-03",
+   "enRetard": false
+  },
+  {
+   "clientId": "c16",
+   "doc": "Recueil",
+   "docKey": "recueil",
+   "statut": "renouveler",
+   "date": "2027-01-05",
+   "enRetard": false
+  },
+  {
+   "clientId": "c03",
+   "doc": "Recueil",
+   "docKey": "recueil",
+   "statut": "renouveler",
+   "date": "2027-01-09",
+   "enRetard": false
+  },
+  {
+   "clientId": "c18",
+   "doc": "Recueil",
+   "docKey": "recueil",
+   "statut": "renouveler",
+   "date": "2027-01-12",
+   "enRetard": false
+  },
+  {
+   "clientId": "c14",
+   "doc": "Recueil",
+   "docKey": "recueil",
+   "statut": "renouveler",
+   "date": "2027-01-17",
+   "enRetard": false
+  },
+  {
+   "clientId": "c24",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "renouveler",
+   "date": "2027-01-26",
+   "enRetard": false
+  },
+  {
+   "clientId": "c22",
+   "doc": "Profil investisseur",
+   "docKey": "profil",
+   "statut": "renouveler",
+   "date": "2027-01-31",
+   "enRetard": false
+  },
+  {
+   "clientId": "c23",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "renouveler",
+   "date": "2027-01-31",
+   "enRetard": false
+  },
+  {
+   "clientId": "c19",
+   "doc": "DER",
+   "docKey": "der",
+   "statut": "renouveler",
+   "date": "2027-02-07",
+   "enRetard": false
+  },
+  {
+   "clientId": "c11",
+   "doc": "DER",
+   "docKey": "der",
+   "statut": "ajour",
+   "date": "2027-03-06",
+   "enRetard": false
+  },
+  {
+   "clientId": "c02",
+   "doc": "Profil investisseur",
+   "docKey": "profil",
+   "statut": "ajour",
+   "date": "2027-03-07",
+   "enRetard": false
+  },
+  {
+   "clientId": "c07",
+   "doc": "Lettre de mission",
+   "docKey": "lm",
+   "statut": "ajour",
+   "date": "2027-03-07",
+   "enRetard": false
+  },
+  {
+   "clientId": "c21",
+   "doc": "Recueil",
+   "docKey": "recueil",
+   "statut": "ajour",
+   "date": "2027-03-11",
+   "enRetard": false
+  },
+  {
+   "clientId": "c20",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "ajour",
+   "date": "2027-03-31",
+   "enRetard": false
+  },
+  {
+   "clientId": "c02",
+   "doc": "Durabilité",
+   "docKey": "esg",
+   "statut": "ajour",
+   "date": "2027-04-01",
+   "enRetard": false
+  },
+  {
+   "clientId": "c12",
+   "doc": "Lettre de mission",
+   "docKey": "lm",
+   "statut": "ajour",
+   "date": "2027-04-04",
+   "enRetard": false
+  },
+  {
+   "clientId": "c22",
+   "doc": "Origine des fonds",
+   "docKey": "lcb",
+   "statut": "ajour",
+   "date": "2027-04-07",
+   "enRetard": false
+  },
+  {
+   "clientId": "c16",
+   "doc": "Lettre de mission",
+   "docKey": "lm",
+   "statut": "ajour",
+   "date": "2027-04-18",
+   "enRetard": false
+  },
+  {
+   "clientId": "c11",
+   "doc": "Lettre de mission",
+   "docKey": "lm",
+   "statut": "ajour",
+   "date": "2027-04-24",
+   "enRetard": false
+  },
+  {
+   "clientId": "c10",
+   "doc": "Origine des fonds",
+   "docKey": "lcb",
+   "statut": "ajour",
+   "date": "2027-04-25",
+   "enRetard": false
+  },
+  {
+   "clientId": "c22",
+   "doc": "Durabilité",
+   "docKey": "esg",
+   "statut": "ajour",
+   "date": "2027-05-01",
+   "enRetard": false
+  },
+  {
+   "clientId": "c10",
+   "doc": "Recueil",
+   "docKey": "recueil",
+   "statut": "ajour",
+   "date": "2027-05-02",
+   "enRetard": false
+  },
+  {
+   "clientId": "c22",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "ajour",
+   "date": "2027-05-02",
+   "enRetard": false
+  },
+  {
+   "clientId": "c13",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "ajour",
+   "date": "2027-05-05",
+   "enRetard": false
+  },
+  {
+   "clientId": "c13",
+   "doc": "DER",
+   "docKey": "der",
+   "statut": "ajour",
+   "date": "2027-05-08",
+   "enRetard": false
+  },
+  {
+   "clientId": "c07",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "ajour",
+   "date": "2027-05-10",
+   "enRetard": false
+  },
+  {
+   "clientId": "c10",
+   "doc": "Durabilité",
+   "docKey": "esg",
+   "statut": "ajour",
+   "date": "2027-05-15",
+   "enRetard": false
+  },
+  {
+   "clientId": "c07",
+   "doc": "Origine des fonds",
+   "docKey": "lcb",
+   "statut": "ajour",
+   "date": "2027-05-22",
+   "enRetard": false
+  },
+  {
+   "clientId": "c09",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "ajour",
+   "date": "2027-05-22",
+   "enRetard": false
+  },
+  {
+   "clientId": "c21",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "ajour",
+   "date": "2027-05-23",
+   "enRetard": false
+  },
+  {
+   "clientId": "c17",
+   "doc": "DER",
+   "docKey": "der",
+   "statut": "ajour",
+   "date": "2027-05-24",
+   "enRetard": false
+  },
+  {
+   "clientId": "c20",
+   "doc": "Profil investisseur",
+   "docKey": "profil",
+   "statut": "ajour",
+   "date": "2027-06-03",
+   "enRetard": false
+  },
+  {
+   "clientId": "c16",
+   "doc": "Durabilité",
+   "docKey": "esg",
+   "statut": "ajour",
+   "date": "2027-06-09",
+   "enRetard": false
+  },
+  {
+   "clientId": "c23",
+   "doc": "DER",
+   "docKey": "der",
+   "statut": "ajour",
+   "date": "2027-06-12",
+   "enRetard": false
+  },
+  {
+   "clientId": "c04",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "ajour",
+   "date": "2027-06-18",
+   "enRetard": false
+  },
+  {
+   "clientId": "c15",
+   "doc": "Durabilité",
+   "docKey": "esg",
+   "statut": "ajour",
+   "date": "2027-06-18",
+   "enRetard": false
+  },
+  {
+   "clientId": "c08",
+   "doc": "DER",
+   "docKey": "der",
+   "statut": "ajour",
+   "date": "2027-07-03",
+   "enRetard": false
+  },
+  {
+   "clientId": "c04",
+   "doc": "Lettre de mission",
+   "docKey": "lm",
+   "statut": "ajour",
+   "date": "2027-07-05",
+   "enRetard": false
+  },
+  {
+   "clientId": "c12",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "ajour",
+   "date": "2027-07-08",
+   "enRetard": false
+  },
+  {
+   "clientId": "c06",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "ajour",
+   "date": "2027-07-13",
+   "enRetard": false
+  },
+  {
+   "clientId": "c16",
+   "doc": "Origine des fonds",
+   "docKey": "lcb",
+   "statut": "ajour",
+   "date": "2027-07-21",
+   "enRetard": false
+  },
+  {
+   "clientId": "c23",
+   "doc": "Lettre de mission",
+   "docKey": "lm",
+   "statut": "ajour",
+   "date": "2027-07-23",
+   "enRetard": false
+  },
+  {
+   "clientId": "c14",
+   "doc": "Durabilité",
+   "docKey": "esg",
+   "statut": "ajour",
+   "date": "2027-07-28",
+   "enRetard": false
+  },
+  {
+   "clientId": "c14",
+   "doc": "DER",
+   "docKey": "der",
+   "statut": "ajour",
+   "date": "2027-07-29",
+   "enRetard": false
+  },
+  {
+   "clientId": "c11",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "ajour",
+   "date": "2027-08-10",
+   "enRetard": false
+  },
+  {
+   "clientId": "c10",
+   "doc": "Profil investisseur",
+   "docKey": "profil",
+   "statut": "ajour",
+   "date": "2027-08-14",
+   "enRetard": false
+  },
+  {
+   "clientId": "c15",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "ajour",
+   "date": "2027-08-18",
+   "enRetard": false
+  },
+  {
+   "clientId": "c18",
+   "doc": "Profil investisseur",
+   "docKey": "profil",
+   "statut": "ajour",
+   "date": "2027-08-22",
+   "enRetard": false
+  },
+  {
+   "clientId": "c12",
+   "doc": "Recueil",
+   "docKey": "recueil",
+   "statut": "ajour",
+   "date": "2027-08-26",
+   "enRetard": false
+  },
+  {
+   "clientId": "c06",
+   "doc": "DER",
+   "docKey": "der",
+   "statut": "ajour",
+   "date": "2027-08-30",
+   "enRetard": false
+  },
+  {
+   "clientId": "c14",
+   "doc": "Lettre de mission",
+   "docKey": "lm",
+   "statut": "ajour",
+   "date": "2027-08-30",
+   "enRetard": false
+  },
+  {
+   "clientId": "c18",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "ajour",
+   "date": "2027-08-30",
+   "enRetard": false
+  },
+  {
+   "clientId": "c15",
+   "doc": "Origine des fonds",
+   "docKey": "lcb",
+   "statut": "ajour",
+   "date": "2027-09-12",
+   "enRetard": false
+  },
+  {
+   "clientId": "c20",
+   "doc": "Durabilité",
+   "docKey": "esg",
+   "statut": "ajour",
+   "date": "2027-09-12",
+   "enRetard": false
+  },
+  {
+   "clientId": "c05",
+   "doc": "Origine des fonds",
+   "docKey": "lcb",
+   "statut": "ajour",
+   "date": "2027-09-13",
+   "enRetard": false
+  },
+  {
+   "clientId": "c03",
+   "doc": "Origine des fonds",
+   "docKey": "lcb",
+   "statut": "ajour",
+   "date": "2027-09-14",
+   "enRetard": false
+  },
+  {
+   "clientId": "c19",
+   "doc": "Durabilité",
+   "docKey": "esg",
+   "statut": "ajour",
+   "date": "2027-09-14",
+   "enRetard": false
+  },
+  {
+   "clientId": "c17",
+   "doc": "Recueil",
+   "docKey": "recueil",
+   "statut": "ajour",
+   "date": "2027-09-17",
+   "enRetard": false
+  },
+  {
+   "clientId": "c05",
+   "doc": "Lettre de mission",
+   "docKey": "lm",
+   "statut": "ajour",
+   "date": "2027-09-20",
+   "enRetard": false
+  },
+  {
+   "clientId": "c23",
+   "doc": "Durabilité",
+   "docKey": "esg",
+   "statut": "ajour",
+   "date": "2027-09-27",
+   "enRetard": false
+  },
+  {
+   "clientId": "c21",
+   "doc": "Origine des fonds",
+   "docKey": "lcb",
+   "statut": "ajour",
+   "date": "2027-09-30",
+   "enRetard": false
+  },
+  {
+   "clientId": "c23",
+   "doc": "Profil investisseur",
+   "docKey": "profil",
+   "statut": "ajour",
+   "date": "2027-10-02",
+   "enRetard": false
+  },
+  {
+   "clientId": "c17",
+   "doc": "Profil investisseur",
+   "docKey": "profil",
+   "statut": "ajour",
+   "date": "2027-10-08",
+   "enRetard": false
+  },
+  {
+   "clientId": "c02",
+   "doc": "Lettre de mission",
+   "docKey": "lm",
+   "statut": "ajour",
+   "date": "2027-10-24",
+   "enRetard": false
+  },
+  {
+   "clientId": "c07",
+   "doc": "DER",
+   "docKey": "der",
+   "statut": "ajour",
+   "date": "2027-10-28",
+   "enRetard": false
+  },
+  {
+   "clientId": "c01",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "ajour",
+   "date": "2027-10-29",
+   "enRetard": false
+  },
+  {
+   "clientId": "c12",
+   "doc": "Profil investisseur",
+   "docKey": "profil",
+   "statut": "ajour",
+   "date": "2027-10-31",
+   "enRetard": false
+  },
+  {
+   "clientId": "c18",
+   "doc": "Origine des fonds",
+   "docKey": "lcb",
+   "statut": "ajour",
+   "date": "2027-11-01",
+   "enRetard": false
+  },
+  {
+   "clientId": "c02",
+   "doc": "DER",
+   "docKey": "der",
+   "statut": "ajour",
+   "date": "2027-11-02",
+   "enRetard": false
+  },
+  {
+   "clientId": "c17",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "ajour",
+   "date": "2027-11-03",
+   "enRetard": false
+  },
+  {
+   "clientId": "c09",
+   "doc": "Durabilité",
+   "docKey": "esg",
+   "statut": "ajour",
+   "date": "2027-11-12",
+   "enRetard": false
+  },
+  {
+   "clientId": "c14",
+   "doc": "Profil investisseur",
+   "docKey": "profil",
+   "statut": "ajour",
+   "date": "2027-12-06",
+   "enRetard": false
+  },
+  {
+   "clientId": "c24",
+   "doc": "Lettre de mission",
+   "docKey": "lm",
+   "statut": "ajour",
+   "date": "2027-12-09",
+   "enRetard": false
+  },
+  {
+   "clientId": "c02",
+   "doc": "Domicile",
+   "docKey": "domicile",
+   "statut": "ajour",
+   "date": "2027-12-17",
+   "enRetard": false
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+# Déploiement Netlify : glisser le dossier, ou relier le dépôt avec ce dossier comme base.
+[build]
+  base = "prototypes/patrimia-v4"
+  command = "npm run build"
+  publish = "dist"
