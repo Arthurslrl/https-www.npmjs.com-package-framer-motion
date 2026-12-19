@@ -548,7 +548,7 @@
     const cv = document.createElement("canvas"); cv.width = 900; cv.height = 1200;
     const g = cv.getContext("2d");
     g.fillStyle = "#fff"; g.fillRect(0, 0, 900, 1200);
-    const txt = (s, x, y, size, w, col) => { g.font = (w || 400) + " " + size + "px 'Schibsted Grotesk', Arial, sans-serif"; g.fillStyle = col || "#1d2026"; g.fillText(s, x, y); };
+    const txt = (s, x, y, size, w, col) => { g.font = (w || 400) + " " + size + "px Geist, Arial, sans-serif"; g.fillStyle = col || "#1d2026"; g.fillText(s, x, y); };
     const line = (y) => { g.fillStyle = "#d9dbe0"; g.fillRect(60, y, 780, 2); };
     const D = (o) => fshort(iso(addDays(T, o))).replace(/\/(\d\d)$/, "/20$1");
     if (id === "av") {
@@ -574,7 +574,7 @@
       [["ETF MSCI World", "41 260,00 €"], ["Actions européennes", "18 930,50 €"], ["Liquidités du PEA", "2 114,72 €"]].forEach((r, i) => { txt(r[0], 60, 470 + i * 44, 22); txt(r[1], 640, 470 + i * 44, 22); });
       line(610); txt("Total du portefeuille", 60, 660, 24, 600); txt("62 305,22 €", 640, 660, 24, 700); txt("Date d'ouverture du plan : 14/03/2016", 60, 715, 20, 400, "#555");
     }
-    g.save(); g.translate(450, 900); g.rotate(-0.42); g.font = "700 64px 'Schibsted Grotesk', Arial, sans-serif"; g.fillStyle = "rgba(200,40,40,0.16)"; g.textAlign = "center"; g.fillText("SPÉCIMEN", 0, 0); g.font = "600 30px 'Schibsted Grotesk', Arial, sans-serif"; g.fillText("DOCUMENT FICTIF", 0, 48); g.restore();
+    g.save(); g.translate(450, 900); g.rotate(-0.42); g.font = "700 64px Geist, Arial, sans-serif"; g.fillStyle = "rgba(200,40,40,0.16)"; g.textAlign = "center"; g.fillText("SPÉCIMEN", 0, 0); g.font = "600 30px Geist, Arial, sans-serif"; g.fillText("DOCUMENT FICTIF", 0, 48); g.restore();
     return cv;
   }
   function specimenURL(id) { if (!specCache[id]) specCache[id] = drawSpec(id).toDataURL("image/jpeg", 0.82); return specCache[id]; }

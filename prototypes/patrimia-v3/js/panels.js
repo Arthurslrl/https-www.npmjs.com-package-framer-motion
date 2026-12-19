@@ -7,9 +7,13 @@
   const { S, esc, eur, eurK, pct, plural, fdate, fday, fshort, rel, fullName, consName, TODAY } = P;
   const { ic, btn, status, glyph, stepper, kindTag } = P.UI;
 
+  /* Le foyer en une grille de données : trois montants, la conformité et l'état des pièces */
   const miniFigs = (c) => {
     const cs = P.clientState(c);
-    return '<dl class="pn-figs"><div><dt>Patrimoine net</dt><dd class="mono">' + eurK(P.actifNet(c)) + '</dd></div><div><dt>Encours</dt><dd class="mono">' + eurK(P.encours(c)) + '</dd></div><div><dt>Liquidités</dt><dd class="mono">' + eurK(P.liquidites(c)) + "</dd></div><div><dt>Conformité</dt><dd>" + status(cs.st, cs.txt) + "</dd></div></dl>";
+    const req = P.docsOf(c).filter((d) => d.req && d.st !== "none");
+    const ok = req.filter((d) => d.st === "ok" || d.st === "warn").length;
+    return '<dl class="pn-figs"><div><dt>Patrimoine net</dt><dd class="mono">' + eurK(P.actifNet(c)) + '</dd></div><div><dt>Encours</dt><dd class="mono">' + eurK(P.encours(c)) + '</dd></div><div><dt>Liquidités</dt><dd class="mono">' + eurK(P.liquidites(c)) + '</dd></div>' +
+      '<div class="span2"><dt>Conformité</dt><dd>' + status(cs.st, cs.txt) + '</dd></div><div><dt>Pièces à jour</dt><dd class="mono">' + ok + "<small>sur " + req.length + "</small></dd></div></dl>";
   };
   const sigMini = (s) => '<li><button type="button" class="pn-sig" data-a="sig-open" data-id="' + esc(s.id) + '">' + ic(P.KINDS[s.kind].icon) + "<span><b>" + esc(s.title) + "</b><small>" + esc(s.detail) + "</small></span></button></li>";
 

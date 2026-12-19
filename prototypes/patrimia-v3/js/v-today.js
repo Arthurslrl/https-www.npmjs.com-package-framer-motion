@@ -17,7 +17,7 @@
     const k = P.KINDS[s.kind];
     const late = s.h === "retard";
     const due = s.due ? '<span class="sig-d"><span class="mono' + (late ? " late" : "") + '">' + esc(fday(s.due)) + "</span><small>" + esc(rel(s.due)) + "</small></span>" : '<span class="sig-d"><small>Sans échéance</small></span>';
-    return '<li class="sig' + (late ? " is-late" : "") + '" data-sig="' + esc(s.id) + '">' +
+    return '<li class="sig k-' + esc(s.kind) + (late ? " is-late" : "") + '" data-sig="' + esc(s.id) + '">' +
       '<span class="sig-k" title="' + esc(k.label) + '">' + ic(k.icon) + '<span class="sr">' + esc(k.label) + "</span></span>" +
       '<button type="button" class="sig-m" data-a="sig-open" data-id="' + esc(s.id) + '"><span class="sig-t"><b>' + esc(c ? fullName(c) : "Cabinet") + "</b><span>" + esc(s.title) + '</span></span><span class="sig-x">' + esc(s.detail) + "</span></button>" +
       due +
@@ -31,7 +31,7 @@
     const groups = P.HORIZONS.map((h) => ({ h, items: shown.filter((s) => s.h === h.k) })).filter((g) => g.items.length);
     const LIMIT = 6;
     return '<section class="sec feed" aria-labelledby="feed-h"><div class="sec-h"><h2 id="feed-h">À traiter</h2>' +
-      '<div class="chips" role="group" aria-label="Filtrer les signaux">' + chips.map((x) => '<button type="button" class="chip" data-a="feed" data-v="' + x[0] + '" aria-pressed="' + (st.feed === x[0]) + '">' + esc(x[1]) + '<span class="mono">' + x[2] + "</span></button>").join("") + "</div></div>" +
+      '<div class="seg" role="group" aria-label="Filtrer les signaux">' + chips.map((x) => '<button type="button" data-a="feed" data-v="' + x[0] + '" aria-pressed="' + (st.feed === x[0]) + '">' + esc(x[1]) + '<span class="mono">' + x[2] + "</span></button>").join("") + "</div></div>" +
       (groups.length ? groups.map((g) => {
         const open = st.more[g.h.k] || g.items.length <= LIMIT + 1;
         const vis = open ? g.items : g.items.slice(0, LIMIT);
@@ -75,13 +75,13 @@
 
   P.V.aujourdhui = function () {
     const list = P.signals.all();
-    const n = P.signals.counts(list);
-    const late = list.filter((s) => s.h === "retard").length;
-    const week = n.urgent - late;
-    const line = n.urgent
-      ? "<em>" + plural(late, "point", "points") + "</em> en retard et <em>" + week + "</em> à traiter cette semaine."
-      : "Rien d'urgent cette semaine. " + plural(n.total, "point", "points") + " à examiner sans échéance.";
-    return '<div class="page today"><header class="hero"><p class="date">' + esc(cap(P.flong(TODAY))) + "</p><h1>" + greet() + " " + esc(PD_first()) + '.</h1><p class="lede">' + line + "</p></header>" +
+    const by = (h) => list.filter((s) => s.h === h).length;
+    const late = by("retard"), week = by("semaine"), month = by("mois"), later = by("tard") + by("examiner");
+    const kpi = (v, label, cls) => '<li class="kpi' + (cls ? " " + cls : "") + '"><b>' + v + "</b><span>" + label + "</span></li>";
+    const kpis = late || week
+      ? kpi(late, "en retard", late ? "is-late" : "") + kpi(week, "à traiter cette semaine") + (month ? kpi(month, "ce mois-ci") : "") + (later ? kpi(later, "plus tard") : "")
+      : kpi(0, "urgence cette semaine") + kpi(list.length, plural(list.length, "point", "points").replace(/^\d+\s/, "") + " à examiner");
+    return '<div class="page today"><header class="hero"><div class="hello"><h1>' + greet() + " " + esc(PD_first()) + '</h1><p class="date">' + esc(cap(P.flong(TODAY))) + '</p></div><ul class="kpis" aria-label="Points à traiter">' + kpis + "</ul></header>" +
       '<div class="cols">' + feed(list) + cabinet() + "</div></div>";
   };
   const PD_first = () => window.PD.utilisateur.prenom;

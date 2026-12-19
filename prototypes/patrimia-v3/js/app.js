@@ -19,7 +19,7 @@
   const SECTION = { client: "clients", campagne: "conformite", espace: "clients", reglages: "", aujourdhui: "aujourdhui" };
   const TITLES = { aujourdhui: "Aujourd'hui", clients: "Clients", client: "Fiche client", patrimoine: "Patrimoine", conformite: "Conformité", campagne: "Campagne", operations: "Opérations", documents: "Documents", reglages: "Réglages", espace: "Espace client" };
 
-  const MARK = '<svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M8.5 18V6h4.2a3.6 3.6 0 0 1 0 7.2H8.5" fill="none" stroke="#fbfbfa" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 18h3" stroke="#fbfbfa" stroke-width="2" stroke-linecap="round"/></svg>';
+  const MARK = '<svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="mk-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#mk-g)"/><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#ffffff" stroke-opacity=".18"/><path d="M9 17.5V6.5h3.9a3.3 3.3 0 0 1 0 6.6H9" fill="none" stroke="#03140d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function route() {
     let h = decodeURIComponent((location.hash || "#aujourdhui").slice(1));
@@ -29,14 +29,44 @@
     return { name: h, arg: null };
   }
 
+  /* Barre de l'application. Sur ordinateur (1280 px et plus) elle devient un panneau latéral
+     graphite : cabinet et périmètre, recherche, rubriques avec compteurs, vues enregistrées, compte.
+     En dessous, la même structure s'affiche en barre haute, et sur téléphone en barre d'onglets. */
+  function railData() {
+    const sigs = P.signals.all();
+    const list = P.scoped();
+    const retard = sigs.filter((s) => s.h === "retard").length;
+    const action = list.filter((c) => sigs.some((s) => s.cid === c.id && (s.h === "retard" || s.h === "semaine"))).length;
+    const contact = list.filter((c) => { const d = P.dernierContact(c); return d && P.daysBetween(d, P.TODAY) >= 365; }).length;
+    const gros = list.filter((c) => P.amountMatch(c, { champ: "net", op: ">", v: 1000000 })).length;
+    const echus = P.echeances(12).filter((x) => x.overdue).length;
+    const camp = S.campagnes.slice().reverse().find((k) => P.campStats(k).classe < P.campStats(k).total);
+    return { retard, action, contact, gros, echus, camp, ops: P.opsEnCours().length, clients: list.length };
+  }
   function top(r) {
     const sec = SECTION[r.name] !== undefined ? SECTION[r.name] : r.name;
+    const d = railData();
+    const n = (v, sr, hot) => (v ? '<span class="nav-n mono' + (hot ? " hot" : "") + '">' + v + '<span class="sr"> ' + sr + "</span></span>" : "");
+    const COUNT = { aujourdhui: n(d.retard, "en retard", true), clients: n(d.clients, "foyers"), conformite: n(d.echus, "documents échus"), operations: n(d.ops, "en cours") };
     const scopeOpts = '<option value="all"' + (S.scope === "all" ? " selected" : "") + ">Tout le cabinet</option>" + PD.conseillers.map((a) => '<option value="' + a.id + '"' + (S.scope === a.id ? " selected" : "") + ">" + esc(a.prenom + " " + a.nom) + "</option>").join("");
-    return '<div class="top-in"><a class="brand" href="#aujourdhui" aria-label="Patrimia, retour à Aujourd\'hui">' + MARK + '<span class="wm">Patrimia</span></a><span class="demo" title="Toutes les données sont inventées">Démo</span>' +
-      '<nav class="nav" aria-label="Navigation principale">' + NAV.map((n) => '<a href="#' + n[0] + '"' + (sec === n[0] ? ' aria-current="page"' : "") + ">" + n[1] + "</a>").join("") + "</nav>" +
-      '<button type="button" class="search-btn" data-a="cmdk" aria-keyshortcuts="Control+K Meta+K">' + ic("magnifying-glass") + '<span class="sb-t">Rechercher ou agir</span><kbd class="sb-k">' + (navigator.platform && /Mac/.test(navigator.platform) ? "⌘K" : "Ctrl K") + "</kbd></button>" +
-      '<label class="sr" for="scope">Périmètre</label><select id="scope" class="scope" title="Périmètre affiché">' + scopeOpts + "</select>" +
-      '<button type="button" class="me" data-a="user-menu" aria-haspopup="menu" aria-expanded="false" aria-label="' + esc(PD.utilisateur.ini) + ', menu de ' + esc(P.me) + '"><span class="av" aria-hidden="true">' + esc(PD.utilisateur.ini) + "</span></button></div>";
+    const onClients = r.name === "clients";
+    const views = [
+      { label: "Action requise", icon: "lightning", attrs: 'data-a="view" data-v="action"', n: d.action, on: onClients && st.seg === "action" && !st.amount },
+      { label: "Patrimoine net > 1 M€", icon: "stack", attrs: 'data-a="clients-filtre" data-f="net>1000000"', n: d.gros, on: onClients && st.amount && st.amount.champ === "net" && st.amount.v === 1000000 },
+      { label: "Sans contact depuis 1 an", icon: "clock-counter-clockwise", attrs: 'data-a="view" data-v="contact"', n: d.contact, on: onClients && st.seg === "contact" && !st.amount }
+    ];
+    const viewItems = views.map((v) => '<li><button type="button" class="rail-it' + (v.on ? " on" : "") + '" ' + v.attrs + (v.on ? ' aria-current="true"' : "") + ">" + ic(v.icon) + '<span class="nav-l">' + esc(v.label) + "</span>" + n(v.n, "foyers") + "</button></li>").join("") +
+      (d.camp ? '<li><a class="rail-it' + (r.name === "campagne" && r.arg === d.camp.id ? " on" : "") + '" href="#campagne-' + d.camp.id + '"' + (r.name === "campagne" && r.arg === d.camp.id ? ' aria-current="page"' : "") + ">" + ic("paper-plane-tilt") + '<span class="nav-l">' + esc(d.camp.nom) + "</span></a></li>" : "");
+    const mac = navigator.platform && /Mac/.test(navigator.platform);
+    return '<div class="top-in">' +
+      '<div class="brand-row"><a class="brand" href="#aujourdhui" aria-label="Patrimia, retour à Aujourd\'hui">' + MARK + '<span class="wm">Patrimia</span></a><span class="demo" title="Toutes les données sont inventées">Démo</span></div>' +
+      '<div class="ws"><span class="ws-k">' + esc(PD.cabinet.nom) + '</span><label class="sr" for="scope">Périmètre</label><select id="scope" class="scope" title="Périmètre affiché">' + scopeOpts + "</select></div>" +
+      '<button type="button" class="search-btn" data-a="cmdk" aria-keyshortcuts="Control+K Meta+K">' + ic("magnifying-glass") + '<span class="sb-t">Rechercher ou agir</span><kbd class="sb-k">' + (mac ? "⌘K" : "Ctrl K") + "</kbd></button>" +
+      '<nav class="nav" aria-label="Navigation principale">' + NAV.map((x) => '<a href="#' + x[0] + '"' + (sec === x[0] ? ' aria-current="page"' : "") + ">" + ic(x[2]) + '<span class="nav-l">' + x[1] + "</span>" + (COUNT[x[0]] || "") + "</a>").join("") + "</nav>" +
+      '<div class="views"><p class="rail-h" id="views-h">Vues</p><ul aria-labelledby="views-h">' + viewItems + "</ul></div>" +
+      '<div class="rail-foot"><a class="rail-it rail-set" href="#reglages"' + (r.name === "reglages" ? ' aria-current="page"' : "") + ">" + ic("gear-six") + '<span class="nav-l">Réglages</span></a>' +
+      '<button type="button" class="me" data-a="user-menu" aria-haspopup="menu" aria-expanded="false" title="Compte et réglages"><span class="av" aria-hidden="true">' + esc(PD.utilisateur.ini) + '</span><span class="me-t"><b>' + esc(P.me) + "</b><small>" + esc(PD.utilisateur.role + ", " + PD.cabinet.nom) + "</small></span></button>" +
+      '<p class="rail-kbd" aria-hidden="true"><kbd>' + (mac ? "⌘K" : "Ctrl K") + "</kbd> rechercher <kbd>?</kbd> raccourcis</p></div></div>";
   }
   function tabbar(r) {
     const sec = SECTION[r.name] !== undefined ? SECTION[r.name] : r.name;
@@ -130,6 +160,8 @@
       "-",
       { label: "Réinitialiser la démo", a: "reset", icon: "arrow-counter-clockwise" }
     ]),
+    // Vue enregistrée du panneau latéral : un segment de la liste des clients, filtres remis à zéro
+    view: (b) => { st.seg = b.dataset.v; st.amount = null; st.cq = ""; if (location.hash !== "#clients") location.hash = "#clients"; else render(); },
     "more-menu": (b) => U.openMenu(b, [
       { label: "Patrimoine", a: "goto", h: "#patrimoine", icon: "chart-bar" },
       { label: "Documents", a: "goto", h: "#documents", icon: "files" },

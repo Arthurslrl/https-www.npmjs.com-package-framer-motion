@@ -12,10 +12,12 @@
     const by = [0, 1, 2, 3].map((e) => ops.filter((o) => o.etape === e));
     const monthStart = TODAY.slice(0, 8) + "01";
     const doneRecent = by[3].filter((o) => o.hist[o.hist.length - 1].d >= P.iso(P.addDays(P.T, -60)));
+    const lists = P.ETAPES.map((l, e) => (e === 3 ? doneRecent : by[e]));
+    const sums = lists.map((list) => list.reduce((s, o) => s + o.montant, 0));
+    const maxSum = Math.max(1, ...sums);
     const strip = '<ol class="stages">' + P.ETAPES.map((l, e) => {
-      const list = e === 3 ? doneRecent : by[e];
-      const m = list.reduce((s, o) => s + o.montant, 0);
-      return '<li><span class="stg-k">' + (e + 1) + ". " + esc(l) + (e === 3 ? "<small>, 60 derniers jours</small>" : "") + '</span><span class="stg-v mono">' + list.length + '</span><span class="stg-m mono">' + (m ? eurK(m) : "") + "</span></li>";
+      const m = sums[e];
+      return '<li class="stg-' + e + '"><span class="stg-k"><span class="mono">' + (e + 1) + "</span>" + esc(l) + '</span><span class="stg-v mono">' + lists[e].length + '</span><span class="stg-m mono">' + (m ? eurK(m) : "Aucun montant") + (e === 3 ? "<small>, 60 derniers jours</small>" : "") + '</span><span class="stg-t" aria-hidden="true"><span class="stg-f" style="width:' + (m ? Math.max(2, (m / maxSum) * 100).toFixed(1) : 0) + '%"></span></span></li>';
     }).join("") + "</ol>";
     const groups = [2, 1, 0].concat(st.opsDone ? [3] : []);
     const row = (o) => {

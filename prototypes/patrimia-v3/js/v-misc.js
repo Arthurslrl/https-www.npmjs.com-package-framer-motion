@@ -76,7 +76,7 @@
     const cv = document.getElementById("sig"); if (!cv) return;
     const r = cv.getBoundingClientRect(); const dpr = window.devicePixelRatio || 1;
     cv.width = r.width * dpr; cv.height = r.height * dpr;
-    const g = cv.getContext("2d"); g.scale(dpr, dpr); g.lineWidth = 2; g.lineCap = "round"; g.strokeStyle = "#17181a";
+    const g = cv.getContext("2d"); g.scale(dpr, dpr); g.lineWidth = 2; g.lineCap = "round"; g.strokeStyle = "#fafafa";
     let down = false;
     const pt = (e) => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
     cv.onpointerdown = (e) => { down = true; cv.setPointerCapture(e.pointerId); const [x, y] = pt(e); g.beginPath(); g.moveTo(x, y); P.EP.signed = true; };
@@ -89,7 +89,7 @@
     g.clearRect(0, 0, b.width, b.height);
     const name = v.trim(); P.EP.signed = !!name;
     if (!name) return;
-    g.save(); g.fillStyle = "#17181a"; g.font = "italic 30px Georgia, 'Times New Roman', serif"; g.textBaseline = "middle"; g.fillText(name.slice(0, 40), 20, b.height / 2, b.width - 40); g.restore();
+    g.save(); g.fillStyle = "#fafafa"; g.font = "italic 30px Georgia, 'Times New Roman', serif"; g.textBaseline = "middle"; g.fillText(name.slice(0, 40), 20, b.height / 2, b.width - 40); g.restore();
   }
   P.initSig = initSig;
   P.typeSig = typeSig;

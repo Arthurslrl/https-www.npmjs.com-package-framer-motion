@@ -3,6 +3,16 @@
 Prototype d'application pour cabinets de conseil en gestion de patrimoine (CGP), family offices
 et banque privée. Toutes les données sont **inventées** : aucun client, montant ou document réel.
 
+## Apparence
+
+- **Thème sombre** (le seul thème) : fond zinc très sombre, surfaces bordées d'un filet, rayons de 6 à 8 px,
+  aucune ombre hors des fenêtres. Une seule couleur d'accent, l'émeraude, pour l'action principale et ce qui est acquis.
+  Le rouge (retard) et l'ambre (vigilance) sont des statuts, toujours accompagnés d'un texte ou d'une forme.
+- Polices : Geist pour tout le texte, chiffres en chasse fixe ; Geist Mono pour les touches et les petites étiquettes.
+- **Ordinateur (1280 px et plus)** : panneau latéral avec le cabinet, la recherche, les rubriques et leurs compteurs,
+  des vues enregistrées et le compte. **Tablette** : barre haute. **Téléphone (860 px et moins)** : barre d'onglets en bas.
+- Le gris tertiaire `#71717a` sert aux icônes ; les petits libellés utilisent `#8a8a93` pour garder un contraste suffisant.
+
 ## Ouvrir en local
 
 Aucune installation n'est nécessaire.
@@ -57,8 +67,8 @@ Il n'y a rien à compiler : ce sont des fichiers HTML, CSS et JavaScript simples
 
 ```
 index.html            page unique
-css/patrimia.css      système visuel « Registre »
-js/icons.js           icônes Phosphor (licence MIT), intégrées pour fonctionner hors ligne
+css/patrimia.css      système visuel sombre (palette zinc, accent émeraude)
+js/icons.js           icônes Phosphor « light » (licence MIT), intégrées pour fonctionner hors ligne
 js/data.js            cabinet et 24 foyers fictifs
 js/data-plus.js       conjoints, objectifs, rendez-vous, notes, opérations
 js/core.js            règles métier, état, stockage, IA (sans affichage)
@@ -67,7 +77,7 @@ js/ui.js              composants : statuts, graphiques, dialogues, panneau, pale
 js/actions.js         actions déclenchées par les boutons
 js/panels.js          contenu du panneau latéral
 js/v-*.js             écrans : Aujourd'hui, Clients, Fiche, Patrimoine, Conformité, Opérations, Documents, Réglages, Espace client
-js/app.js             barre haute, navigation, rendu, raccourcis clavier
+js/app.js             panneau latéral ou barre haute, navigation, rendu, raccourcis clavier
 ```
 
 ## Raccourcis clavier
