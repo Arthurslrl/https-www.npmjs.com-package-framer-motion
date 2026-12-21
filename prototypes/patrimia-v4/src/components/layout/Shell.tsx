@@ -12,6 +12,8 @@ import { Avatar, cx } from "../ui/primitives";
 import { useStore } from "../../lib/store";
 import { shortcutLabel, useAssistant } from "../../lib/assistant/useAssistant";
 import { SparkBadge } from "../assistant/AssistantPanel";
+import orbeLogo from "../../assets/brand/orbe-logo.svg";
+import orbeSymbol from "../../assets/brand/orbe-symbol.svg";
 
 type NavItem = { key: string; label: string; short?: string; icon: ComponentType<IconProps>; href?: string };
 
@@ -24,15 +26,16 @@ export const NAV: NavItem[] = [
   { key: "more", label: "Plus", icon: DotsThreeCircle },
 ];
 
+/** Marque ORBE : fichiers SVG du pack de marque, affichés tels quels (ratio d'origine, sans filtre ni effet).
+    Logo complet dans la barre latérale, symbole seul dans l'en-tête mobile. */
 export function Logo({ compact }: { compact?: boolean }) {
   return (
-    <a href={href.today} className="group inline-flex items-center gap-3 rounded-xl" aria-label="Patrimia, accueil">
-      <span aria-hidden="true" className="relative grid size-9 place-items-center rounded-[11px] bg-[linear-gradient(160deg,#232325,#131314)] shadow-[inset_0_0_0_1px_rgb(201_168_108/0.28),inset_0_1px_0_rgb(255_255_255/0.08)]">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M8 19.5V4.5h5.6a4.75 4.75 0 0 1 0 9.5H8" stroke="var(--color-gold)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
-      {!compact && <span className="text-[16px] font-medium tracking-[-0.015em] text-ink">Patrimia</span>}
+    <a href={href.today} className="inline-flex shrink-0 items-center rounded-lg" aria-label="ORBE, accueil">
+      {compact ? (
+        <img src={orbeSymbol} alt="" width={32} height={32} className="size-8" draggable={false} />
+      ) : (
+        <img src={orbeLogo} alt="" width={120} height={36} className="h-9 w-auto" draggable={false} />
+      )}
     </a>
   );
 }
@@ -164,7 +167,7 @@ export function MobileHeader() {
   const { openAssistant } = useAssistant();
   return (
     <header className="flex items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))] lg:hidden">
-      <Logo />
+      <Logo compact />
       <span className="flex items-center gap-2.5 text-[12px] text-ink-3">
         <button
           type="button"
