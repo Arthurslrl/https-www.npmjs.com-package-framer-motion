@@ -1,8 +1,9 @@
 /* Référencement, calculé au moment de la construction du site.
 
-   Le site a deux pages :
-   - /      la page publique, celle que Google doit indexer ;
-   - /app/  l'application, qui affiche des données fictives : "noindex", écrit dans app/index.html.
+   Le site a trois pages :
+   - /                   la page publique, celle que Google doit indexer ;
+   - /app/               l'application, qui affiche des données fictives : "noindex" ;
+   - /mentions-legales/  les coordonnées de l'éditeur : "noindex" aussi.
 
    Certaines balises exigent une adresse complète (canonical, image de partage, sitemap).
    Netlify la donne pendant le build (variable URL : l'adresse principale du site, donc le
@@ -27,14 +28,15 @@ export function seo({ url, single }: { url: string | null; single: boolean }): P
     transformIndexHtml: {
       order: "post",
       handler(html, ctx) {
-        const isApp = ctx.path.startsWith("/app/");
-        const root = isApp ? "../" : "./"; // chemin relatif vers la racine du site
+        const dir = ctx.path.replace(/^\/|[^/]*$/g, ""); // "", "app/" ou "mentions-legales/"
+        const root = dir ? "../" : "./"; // chemin relatif vers la racine du site
         const tags: HtmlTagDescriptor[] = [];
         // La police est la même pour tous les textes : la demander dès le début évite un saut de lettres.
         const font = Object.keys(ctx.bundle ?? {}).find((f) => f.endsWith(".woff2"));
         if (font && !single) tags.push({ tag: "link", attrs: { rel: "preload", as: "font", type: "font/woff2", href: root + font, crossorigin: "" }, injectTo: "head" });
-        if (url) {
-          const page = isApp ? url + "app/" : url;
+        // Rien à partager ni à indexer sur les mentions légales : pas de balises de partage.
+        if (url && dir !== "mentions-legales/") {
+          const page = url + dir;
           const image = url + "og.png";
           tags.push(
             { tag: "link", attrs: { rel: "canonical", href: page }, injectTo: "head" },
@@ -47,7 +49,7 @@ export function seo({ url, single }: { url: string | null; single: boolean }): P
           );
           // Données structurées, sur la page publique seulement, et seulement ce qui est vrai
           // et visible. Ni prix, ni avis, ni note.
-          if (!isApp) {
+          if (!dir) {
             const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? "";
             const ld = {
               "@context": "https://schema.org",

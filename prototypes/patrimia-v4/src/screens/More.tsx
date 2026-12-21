@@ -10,6 +10,9 @@ import { Sheet } from "../components/ui/Overlay";
 import { Avatar, Eyebrow } from "../components/ui/primitives";
 import { Button } from "../components/ui/Button";
 
+/* Les mentions légales sont une page du site : ni le fichier unique ni l'artefact ne l'emportent. */
+const ON_SITE = location.protocol.startsWith("http") && /\/app\/(index\.html)?$/.test(location.pathname);
+
 const STEPS = ["À préparer", "Proposée", "En signature", "Exécutée"];
 
 export function MoreSheet() {
@@ -74,6 +77,12 @@ export function MoreSheet() {
           Réinitialiser la démo
         </Button>
       </section>
+
+      {ON_SITE && (
+        <a href="../mentions-legales/" className="-mx-3 mt-5 inline-block rounded-2xl px-3 py-3 text-[13.5px] text-ink-3 transition-colors hover:bg-white/[0.04] hover:text-ink">
+          Mentions légales et données personnelles
+        </a>
+      )}
     </Sheet>
   );
 }

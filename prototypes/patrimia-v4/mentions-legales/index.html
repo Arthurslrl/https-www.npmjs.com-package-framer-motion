@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <!-- L'adresse et le téléphone de l'éditeur doivent être sur le site, pas dans les résultats de
+         Google. Ne pas bloquer la page dans robots.txt, sinon ce "noindex" ne serait jamais lu. -->
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#0c0c0d" />
+    <meta name="description" content="Mentions légales d'ORBE : éditeur, hébergeur, et données personnelles enregistrées ou transmises pendant la visite." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22orbeSymbolGreen%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237BE3B6%22%2F%3E%3Cstop%20offset%3D%220.48%22%20stop-color%3D%22%2320B985%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23087B59%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(20%2010)%22%3E%3Cpath%20d%3D%22M151%2025%20C91%2025%2042%2073%2031%20132%20C22%20179%2041%20221%2074%20250%20C61%20212%2069%20168%2093%20132%20C119%2092%20162%2067%20207%2065%20C190%2040%20173%2025%20151%2025Z%22%20fill%3D%22url(%23orbeSymbolGreen)%22%2F%3E%3Cpath%20d%3D%22M47%20246%20C92%20177%20157%20119%20273%2091%20C202%20135%20143%20191%20105%20246Z%22%20fill%3D%22%23087B59%22%2F%3E%3Cpath%20d%3D%22M278%20105%20C289%20145%20280%20191%20253%20222%20C226%20253%20187%20268%20148%20262%20C177%20249%20202%20228%20219%20202%20C241%20167%20250%20133%20278%20105Z%22%20fill%3D%22url(%23orbeSymbolGreen)%22%2F%3E%3Cpath%20d%3D%22M90%20270%20C135%20288%20190%20282%20230%20251%20C208%20284%20171%20301%20130%20298%20C112%20296%2098%20286%2090%20270Z%22%20fill%3D%22%23159D72%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Mentions légales · ORBE</title>
+    <link rel="stylesheet" href="/src/landing/landing.css" />
+  </head>
+  <body>
+    <a href="#contenu" class="skip">Aller au contenu</a>
+
+    <header class="wrap flex h-[72px] items-center justify-between gap-6">
+      <a href="../" class="shrink-0 py-2" aria-label="ORBE, accueil">
+        <img src="/src/assets/brand/orbe-logo.svg" alt="" width="120" height="36" class="-ml-1.5 h-8 w-auto sm:h-9" />
+      </a>
+      <a href="../" class="cta cta-quiet cta-sm">Retour à l’accueil</a>
+    </header>
+
+    <main id="contenu" tabindex="-1" class="outline-none">
+      <div class="wrap pt-10 sm:pt-14 lg:pt-16">
+        <h1 class="opsz-32 text-[40px] leading-[1.04] font-light tracking-[-0.035em] text-ink sm:text-[54px]">Mentions légales</h1>
+        <p class="mt-6 max-w-[60ch] text-balance text-[17px] leading-relaxed text-ink-2">
+          <span translate="no">ORBE</span> est un outil de suivi. Il ne donne ni conseil en investissement, ni conseil juridique. Les cabinets, clients et montants présentés sont fictifs.
+        </p>
+      </div>
+
+      <!-- L'éditeur vient des réglages Netlify (build/legal.ts). -->
+      <div class="wrap grid gap-5 pt-12 lg:grid-cols-[7fr_5fr] lg:pt-14">
+        <section id="editeur" class="bezel scroll-mt-6" aria-labelledby="editeur-titre">
+          <div class="core h-full p-6 sm:p-8">
+            <h2 id="editeur-titre" class="titre-fiche">Éditeur du site</h2>
+            <dl class="fiche">
+              <!--editeur-->
+            </dl>
+          </div>
+        </section>
+        <section class="bezel" aria-label="Prestataires techniques">
+          <div class="core grid h-full content-between gap-8 p-6 sm:grid-cols-2 sm:gap-x-8 sm:p-8 lg:grid-cols-1">
+            <div>
+              <h2 class="titre-fiche">Hébergeur</h2>
+              <p class="mt-5 text-[16px] leading-relaxed text-ink">
+                Netlify, Inc.<br />101&nbsp;2nd&nbsp;Street, San&nbsp;Francisco, CA&nbsp;94105, États-Unis<br /><a href="tel:+14153233482" class="lien">+1&nbsp;415&nbsp;323&nbsp;3482</a>
+              </p>
+            </div>
+            <div>
+              <h2 class="titre-fiche">Assistant IA</h2>
+              <p class="mt-5 text-[16px] leading-relaxed text-ink">Mistral&nbsp;AI, SAS<br />15&nbsp;rue des&nbsp;Halles, 75001&nbsp;Paris, France</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section id="donnees-personnelles" class="wrap section" aria-labelledby="donnees-titre">
+        <h2 id="donnees-titre" class="h2">Données personnelles</h2>
+        <p class="lead max-w-[60ch]">Le site ne demande pas de compte, ne pose aucun cookie et ne mesure pas l’audience. L’éditeur est responsable des données décrites ici.</p>
+        <div class="notice">
+          <section>
+            <h3 class="h3">Visite du site</h3>
+            <p>Netlify enregistre l’adresse IP et les pages demandées, pour faire fonctionner le site et le protéger. Ces journaux sont gardés 30&nbsp;jours, puis archivés 13&nbsp;mois au plus. Netlify est une société américaine, certifiée dans le cadre de protection des données entre l’Union européenne et les États-Unis.</p>
+          </section>
+          <section>
+            <h3 class="h3">Dans le navigateur</h3>
+            <p>L’application y note les actions marquées comme traitées et la position de lecture. Le bouton «&nbsp;Réinitialiser la démo&nbsp;», dans le menu Plus, efface les premières. La seconde disparaît à la fermeture de l’onglet.</p>
+          </section>
+          <section>
+            <h3 class="h3">Questions à l’assistant</h3>
+            <p>Les questions, et les données fictives consultées pour y répondre, sont transmises à Mistral&nbsp;AI, qui les garde 30&nbsp;jours pour détecter les abus et peut s’en servir pour améliorer ses modèles. <span translate="no">ORBE</span> n’en garde pas de copie. Ne pas y écrire de données réelles de clients.</p>
+          </section>
+          <section>
+            <h3 class="h3">Droits sur ces données</h3>
+            <p>Ces usages reposent sur l’intérêt légitime de l’éditeur à faire fonctionner le site et son assistant. Chacun peut demander à consulter, corriger ou effacer ses données, en limiter l’usage ou s’y opposer, en écrivant à l’<a href="#editeur" class="lien">éditeur</a>. Une réclamation peut aussi être adressée à la&nbsp;<a href="https://www.cnil.fr/fr/plaintes" class="lien">CNIL</a>.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap pb-14">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <img src="/src/assets/brand/orbe-logo.svg" alt="ORBE" width="120" height="36" class="-ml-1.5 h-8 w-auto self-start lg:self-auto" loading="lazy" />
+        <nav aria-label="Pied de page">
+          <ul class="-mx-4 flex flex-wrap text-[14px] text-ink-2">
+            <li><a href="../#pieces" class="nav-link">Conformité</a></li>
+            <li><a href="../#dossier" class="nav-link">Fiche client</a></li>
+            <li><a href="../#cabinet" class="nav-link">Patrimoine</a></li>
+            <li><a href="../#assistant" class="nav-link">Assistant</a></li>
+            <li><a href="../#questions" class="nav-link">Questions</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="mt-6 text-[13.5px] leading-relaxed text-ink-3">Page mise à jour le 21&nbsp;décembre&nbsp;2026.</p>
+    </footer>
+  </body>
+</html>

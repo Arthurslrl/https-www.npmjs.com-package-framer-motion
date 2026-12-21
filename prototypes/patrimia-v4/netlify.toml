@@ -7,6 +7,7 @@
 
 # Fonction serveur de l'assistant (/api/chat → Mistral AI).
 # Variables à renseigner dans Netlify : MISTRAL_API_KEY (obligatoire), MISTRAL_MODEL (facultatif).
+# Mentions légales : EDITEUR_NOM, EDITEUR_STATUT, EDITEUR_ADRESSE… (liste dans README.md, « Mentions légales »).
 [functions]
   directory = "netlify/functions"
 

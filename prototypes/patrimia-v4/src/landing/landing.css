@@ -1,10 +1,11 @@
-/* Feuille de la page publique (/). Mêmes couleurs, mêmes rayons, même police que
-   l'application : tout vient de system.css. Seules les classes écrites dans
-   index.html sont embarquées.
+/* Feuille de la page publique (/) et des mentions légales (/mentions-legales/). Mêmes
+   couleurs, mêmes rayons, même police que l'application : tout vient de system.css.
+   Seules les classes écrites dans ces deux pages sont embarquées.
 
    Règle de forme : boutons en pilule, cadres au rayon "bezel". Un seul accent, l'or. */
 @import "tailwindcss" source(none);
 @source "../../index.html";
+@source "../../mentions-legales/index.html";
 @import "../styles/system.css";
 
 /* La lueur dorée de l'application, posée une seule fois en haut de page. */
@@ -142,6 +143,41 @@
   }
   .faq p {
     @apply max-w-[62ch] pr-10 pb-6 text-[16px] leading-relaxed text-ink-2;
+  }
+
+  /* Mentions légales. Fiche de l'éditeur : une information par case, deux colonnes dès que
+     la place le permet ; une case seule sur sa ligne la prend entière. */
+  .titre-fiche {
+    @apply opsz-20 text-[20px] leading-snug font-normal tracking-[-0.015em] text-ink;
+  }
+  .fiche {
+    @apply mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2;
+  }
+  .fiche > div:last-child:nth-child(odd) {
+    @apply sm:col-span-2;
+  }
+  .fiche dt {
+    @apply text-[13.5px] leading-normal text-ink-3;
+  }
+  .fiche dd {
+    @apply mt-1 max-w-none text-[16px] leading-relaxed text-ink [overflow-wrap:anywhere];
+  }
+  .manque {
+    @apply inline-block rounded-full px-3 text-[14px] leading-6 text-gold;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-gold) 40%, transparent);
+  }
+  .fiche a,
+  .lien {
+    @apply underline decoration-white/25 underline-offset-4 transition-colors duration-300 hover:text-gold hover:decoration-gold;
+  }
+
+  /* Mêmes colonnes que les fiches du dessus : sur tablette, les textes tombent sous la
+     deuxième colonne des fiches ; sur ordinateur, sous le bord de la fiche de droite. */
+  .notice {
+    @apply mt-12 grid gap-x-8 gap-y-10 min-[720px]:grid-cols-2 lg:mt-14 lg:grid-cols-[7fr_5fr] lg:gap-x-5 lg:gap-y-14;
+  }
+  .notice p {
+    @apply mt-2 max-w-[62ch] text-[16px] leading-relaxed text-ink-2;
   }
 }
 

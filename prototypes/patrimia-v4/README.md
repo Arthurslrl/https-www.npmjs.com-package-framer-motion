@@ -13,12 +13,13 @@ La v3 (`../patrimia-v3`) reste intacte et garde les fonctions avancées
 (palette de commandes, journal, réglages). La v4 est une refonte visuelle
 complète, construite à part.
 
-## Deux pages
+## Trois pages
 
 | Adresse | Page | Dans Google |
 | --- | --- | --- |
 | `/` | Page publique : présente ORBE. Texte écrit directement dans `index.html`, sans React | Oui |
 | `/app/` | L'application (`app/index.html`) | Non (`noindex` : ses données sont fictives) |
+| `/mentions-legales/` | Mentions légales et données personnelles (`mentions-legales/index.html`), sans aucun script | Non (`noindex` : l'adresse et le téléphone de l'éditeur n'ont pas à sortir dans une recherche) |
 
 Les anciennes adresses de l'application (`/#clients`, `/#client-c16`, `/#/clients/c16`…)
 sont renvoyées vers `/app/` par `src/landing/main.ts`. Les noms d'écran
@@ -47,8 +48,35 @@ réservés : ne pas les utiliser comme ancres dans la page publique.
 - **Ce qu'elle affirme** : seulement ce que l'application fait. Ni prix, ni avis, ni
   nombre de clients. Si une fonction change, relire la page, en particulier la partie
   « Questions et réponses ».
-- **Il manque les mentions légales**, obligatoires avant l'ouverture au public (identité
-  de l'éditeur, contact, hébergeur) : elles demandent des informations personnelles.
+
+### Mentions légales
+
+Liens : bas de la page publique, et menu Plus de l'application (sur le site seulement).
+Les informations de l'éditeur ne sont **jamais dans le code** : la page les lit dans les
+réglages de Netlify au moment de la construction (`build/legal.ts`).
+
+Dans Netlify : **Site configuration › Environment variables › Add a variable**, puis
+**Deploys › Trigger deploy**.
+
+| Variable | À mettre |
+| --- | --- |
+| `EDITEUR_NOM` | Prénom et nom, ou nom de la société |
+| `EDITEUR_STATUT` | `EI` (micro-entrepreneur compris), `SAS au capital de 1 000 €`, ou `particulier` |
+| `EDITEUR_SIREN` | 9 chiffres. Inutile pour un particulier |
+| `EDITEUR_ADRESSE` | Adresse complète, sur une ligne |
+| `EDITEUR_TELEPHONE` | Numéro de téléphone |
+| `EDITEUR_EMAIL` | Adresse électronique de contact |
+| `EDITEUR_DIRECTEUR` | Société seulement : la personne qui la représente |
+| `EDITEUR_TVA` | Facultatif : numéro de TVA intracommunautaire |
+
+- **Ne pas cocher « Contains secret values »** pour ces variables : elles s'affichent sur
+  la page, et Netlify bloque une construction qui montre une valeur marquée secrète.
+- Une information absente s'affiche « À compléter » et sort en avertissement dans le
+  journal de construction. Rien n'est inventé.
+- La partie « Données personnelles » décrit ce que le site fait aujourd'hui. **La relire et
+  changer la date en bas de page** dès qu'on ajoute un compte utilisateur, un formulaire,
+  une mesure d'audience, un cookie, ou qu'on change d'hébergeur ou d'IA.
+- Ce texte est un modèle rédigé avec soin, pas un avis juridique.
 
 ## Direction visuelle
 
@@ -172,11 +200,13 @@ réponses), `netlify/functions/chat.mts` (serveur).
 ```
 index.html                Page publique (/)
 app/index.html            Application (/app/)
+mentions-legales/index.html  Mentions légales (/mentions-legales/)
 src/
   assets/brand/           Logo, symbole et variante foncée ORBE
   styles/system.css       Design system commun : couleurs, rayons, typo, utilitaires
   styles/index.css        Feuille de l'application
-  landing/                Page publique : feuille de style, anciennes adresses, captures
+  landing/                Page publique et mentions légales : feuille de style, anciennes
+                          adresses, captures
   lib/                    Formatage, séries simulées, routeur, état, animations,
                           graduations (scale.ts), titres (titles.ts), retour à la
                           position de lecture (place.ts)
@@ -193,6 +223,7 @@ src/
   components/assistant/   Panneau de conversation, affichage des réponses
 netlify/functions/chat.mts  Serveur de l'assistant (/api/chat → Mistral AI)
 build/seo.ts              Balises SEO, robots.txt et sitemap.xml écrits à la construction
+build/legal.ts            Informations de l'éditeur, lues dans les réglages Netlify
 scripts/export-data.mjs   Régénère snapshot.json depuis la v3
 scripts/captures.cjs      Refait les captures de la page publique
 brand/orbe/               Fichiers d'origine du pack de marque (référence)
@@ -221,7 +252,7 @@ npm run build:single
 
 - `dev` : serveur local avec rechargement (sans l'assistant, qui a besoin de la
   fonction Netlify ; pour l'avoir en local : `netlify dev` avec la CLI Netlify).
-- `build` : version de production des deux pages dans `dist/` (typecheck compris).
+- `build` : version de production des trois pages dans `dist/` (typecheck compris).
 - `build:single` : l'application seule, en un fichier HTML autonome
   (`dist-single/app/index.html`) qui s'ouvre sans connexion par double clic.
 - `data` : régénère les données depuis la v3.
@@ -230,7 +261,8 @@ npm run build:single
 
 `netlify.toml` est prêt : base `prototypes/patrimia-v4`, commande
 `npm run build`, dossier publié `dist`, fonctions dans `netlify/functions`.
-Netlify sert `index.html` à `/` et `app/index.html` à `/app/`. Dans l'application,
+Netlify sert `index.html` à `/`, `app/index.html` à `/app/` et
+`mentions-legales/index.html` à `/mentions-legales/`. Dans l'application,
 le routage se fait par ancre simple (`/app/#clients`) : aucune règle de redirection
 n'est nécessaire.
 
@@ -271,7 +303,7 @@ rien n'est inventé : les balises qui en ont besoin sont omises.
 | --- | --- |
 | Titre (55 caractères), description (143 caractères), texte de la page | `index.html` |
 | Titre de l'onglet par écran (« Clients · ORBE ») | `src/lib/titles.ts` |
-| Application non indexée (`noindex, follow`) | `app/index.html` |
+| Application et mentions légales non indexées (`noindex, follow`) | `app/index.html`, `mentions-legales/index.html` |
 | Adresse canonique, Open Graph, Twitter, image 1200 × 630 | `build/seo.ts`, `public/og.png` |
 | Données structurées WebSite et SoftwareApplication, sans prix ni avis | `build/seo.ts`, page publique seulement |
 | `robots.txt`, `sitemap.xml` (la page publique seulement) | générés dans `dist/` |
@@ -297,6 +329,8 @@ Après la mise en ligne : ajouter le site dans Google Search Console et y envoye
   en fait 2 ou 3), pour protéger le quota Mistral.
 - Lighthouse, page publique : 100/100 dans toutes les catégories, sur mobile (réseau
   lent simulé, contenu principal à 1,5 s, 214 Ko) comme sur ordinateur (0,3 s).
+- Lighthouse, mentions légales sur mobile : 100/100 en vitesse, accessibilité et bonnes
+  pratiques (0,8 s, 83 Ko).
 - Lighthouse, application sur mobile : entre 93 et 96/100 selon les mesures, contenu
   principal vers 2,6 s. Sa note SEO est basse exprès : elle demande à ne pas être indexée.
 
@@ -328,6 +362,9 @@ Après la mise en ligne : ajouter le site dans Google Search Console et y envoye
   2.52.6) : 25 largeurs de 320 à 1920 px, dont les largeurs d'iPad courantes en portrait,
   paysage et écran partagé. Mots éparpillés, débordements, bords alignés, cartes de même largeur, échelle
   des captures, largeur des titres. Pas d'essai sur un iPad réel.
+- Mentions légales : 300 contrôles d'alignement (page vide, entrepreneur individuel, société
+  et particulier, avec des informations inventées ; 25 largeurs ; Chromium et WebKit) et
+  52 contrôles d'accessibilité, de clavier et de liens, axe-core sans violation.
 - SEO de l'application, sécurité et graphiques : 39 contrôles (titres, plan des titres,
   404, en-têtes, affichage sans JavaScript, étiquettes de la courbe).
 - Retour en arrière : 44 contrôles (position, filtres, focus, actualisation), sur
@@ -352,7 +389,8 @@ Après la mise en ligne : ajouter le site dans Google Search Console et y envoye
 
 ## Limites connues
 
-- Pas de mentions légales ni de moyen de contact sur la page publique.
+- Mentions légales : les informations de l'éditeur sont à remplir dans Netlify avant
+  l'ouverture au public.
 - La page publique ne tutoie ni ne vouvoie ; l'application tutoie.
 - Pas testé sur un vrai téléphone (seulement en émulation).
 - La date du jour est figée avec les données fictives (19 décembre 2026).
