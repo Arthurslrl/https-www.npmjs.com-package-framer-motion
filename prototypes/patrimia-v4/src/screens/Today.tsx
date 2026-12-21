@@ -221,7 +221,7 @@ export function Today() {
                     <li key={a.client.id}>
                       <a href={href.client(a.client.id)} className="-mx-2 flex items-center gap-4 rounded-2xl px-2 py-2.5 transition-colors hover:bg-white/[0.03]">
                         <span className="grid w-11 shrink-0 text-center">
-                          <span className="num text-[20px] leading-none font-light text-ink">{d.getDate()}</span>
+                          <span className="num opsz-20 text-[20px] leading-none font-light text-ink">{d.getDate()}</span>
                           <span className="mt-1 text-[10.5px] tracking-[0.12em] text-ink-3 uppercase">{d.toLocaleDateString("fr-FR", { month: "short" }).replace(".", "")}</span>
                         </span>
                         <span className="min-w-0">
@@ -246,7 +246,7 @@ export function Today() {
                     .filter(Boolean)
                     .join(", ")
                     .replace(/, ([^,]*)$/, " et $1")}
-                  , au-delà de leur épargne de précaution.
+                  , <span className="whitespace-nowrap">au-delà</span> de leur épargne de précaution.
                 </p>
                 <a href={href.insights} className="group mt-5 inline-flex items-center gap-1.5 text-[13px] text-gold">
                   Voir les insights

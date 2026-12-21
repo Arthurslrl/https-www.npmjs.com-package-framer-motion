@@ -37,6 +37,13 @@ réservés : ne pas les utiliser comme ancres dans la page publique.
   node scripts/captures.cjs http://localhost:4173/app/
   ```
 
+- **Trois vues par sujet** : téléphone (jusqu'à 639 px), tablette (640 à 1023 px) et
+  ordinateur (dès 1024 px). Chaque capture montre l'écran tel que l'application
+  l'affiche à cette taille, presque à taille réelle : les textes gardent la même
+  taille d'une image à l'autre. Sur téléphone, la colonne s'arrête à 520 px.
+- **Un `<summary>` ou un bouton en `flex` ne contient qu'un seul bloc de texte** :
+  sinon chaque mot balisé (`<span translate="no">ORBE</span>`) devient une colonne et
+  la phrase s'éparpille. C'est le défaut qui touchait les questions.
 - **Ce qu'elle affirme** : seulement ce que l'application fait. Ni prix, ni avis, ni
   nombre de clients. Si une fonction change, relire la page, en particulier la partie
   « Questions et réponses ».
@@ -56,7 +63,11 @@ réservés : ne pas les utiliser comme ancres dans la page publique.
   pas sur celle de l'écran : la barre latérale prend 248 px, et c'est ce qui
   faisait se chevaucher des éléments entre 1024 et 1180 px.
 - Inter variable (demandée dans le brief), chiffres tabulaires, gros chiffres en
-  graisse fine.
+  graisse fine. La taille optique est fixée à la main (`opsz-20`, `opsz-32`) : le
+  moteur WebKit, celui de Safari, ne la règle pas seul ici, et les titres y étaient
+  plus larges de 12 %.
+- Pas d'assertion arrière (`(?<=…)`, `(?<!…)`) dans les expressions régulières : avant
+  Safari 16.4, une seule empêche toute l'application de se charger.
 - Icônes Phosphor en trait fin. Mouvements lents et amortis (courbe
   `cubic-bezier(0.32, 0.72, 0, 1)`), désactivés si le système demande moins
   d'animation.
@@ -310,9 +321,13 @@ Après la mise en ligne : ajouter le site dans Google Search Console et y envoye
   vue Répartition, à 1440 px et 393 px.
 - Mise en page : 77 combinaisons écran × largeur (320 à 1440 px et plus) sans
   chevauchement, texte écrasé ni débordement ; aucun texte coupé de 320 à 1440 px.
-- Page publique : 238 contrôles (balises, texte, 8 anciennes adresses renvoyées vers
+- Page publique : 235 contrôles (balises, texte, 8 anciennes adresses renvoyées vers
   l'application, ancres, images nettes et présentes, 19 tailles d'écran de 320 à 2560 px,
   clavier, sans JavaScript, impression, assistant depuis `/app/`), axe-core sans violation.
+- Page publique dans deux moteurs, Chromium et WebKit (celui de Safari, version Linux
+  2.52.6) : 25 largeurs de 320 à 1920 px, dont les largeurs d'iPad courantes en portrait,
+  paysage et écran partagé. Mots éparpillés, débordements, bords alignés, cartes de même largeur, échelle
+  des captures, largeur des titres. Pas d'essai sur un iPad réel.
 - SEO de l'application, sécurité et graphiques : 39 contrôles (titres, plan des titres,
   404, en-têtes, affichage sans JavaScript, étiquettes de la courbe).
 - Retour en arrière : 44 contrôles (position, filtres, focus, actualisation), sur

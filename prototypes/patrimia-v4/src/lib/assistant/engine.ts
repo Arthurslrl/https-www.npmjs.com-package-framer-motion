@@ -222,7 +222,7 @@ async function askClaude(sample: SampleFn, history: Turn[], q: string, opts: Ask
 export function errorText(code: ErrorCode): string {
   switch (code) {
     case "not_configured":
-      return "L'assistant n'est pas encore activé sur ce site : la clé Mistral AI n'est pas renseignée dans Netlify.";
+      return "L'assistant n'est pas encore activé sur ce site : la clé Mistral AI n'est pas renseignée dans Netlify.";
     case "unavailable":
       return "L'assistant a besoin du serveur du site. Il n'est pas joignable depuis cette version.";
     case "bad_key":

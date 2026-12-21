@@ -5,8 +5,10 @@
    Peu de texte, beaucoup d'air, des chiffres qui portent la hiérarchie.
    ========================================================================== */
 
-/* Inter variable avec axe de taille optique : les grands chiffres basculent
-   d'eux-mêmes sur la coupe "Display", plus fine et plus serrée.
+/* Inter variable avec axe de taille optique : les grands titres et les grands chiffres
+   prennent la coupe "Display", plus fine et plus serrée. Tous les moteurs ne font pas la
+   bascule d'eux-mêmes (WebKit sous Linux ne la fait pas, soit des titres 12 % plus larges),
+   donc la taille optique est écrite partout où le texte dépasse 18 px : classe opsz-*.
    Sous-ensemble latin seulement (français, €, espaces fines) : 73 Ko. */
 @font-face {
   font-family: "Inter Variable";
@@ -121,12 +123,18 @@
     radial-gradient(48rem 32rem at -10% 110%, color-mix(in oklab, var(--color-ok) 6%, transparent), transparent 70%);
 }
 
+/* Coupe de la police : opsz-32 pour les titres et grands chiffres, opsz-20 pour les intertitres. */
+@utility opsz-* {
+  font-variation-settings: "opsz" --value(integer);
+}
+
 @utility num {
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
 }
 
 @utility display {
+  font-variation-settings: "opsz" 32;
   font-weight: 300;
   letter-spacing: -0.035em;
   line-height: 0.95;

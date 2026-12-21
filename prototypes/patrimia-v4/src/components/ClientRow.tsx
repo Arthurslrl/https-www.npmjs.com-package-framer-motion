@@ -31,7 +31,7 @@ export function ClientRow({ c }: { c: Client }) {
       {trend ? <Sparkline values={last12} width={104} height={30} className="hidden @3xl/page:block" /> : <span className="hidden text-[12px] text-ink-3 @3xl/page:block">Crédit en cours</span>}
 
       <div className="text-right">
-        <p className="num text-[18px] tracking-[-0.02em] text-ink @2xl/page:text-[20px]">{eurShort(c.net)}</p>
+        <p className="num opsz-20 text-[18px] tracking-[-0.02em] text-ink @2xl/page:text-[20px]">{eurShort(c.net)}</p>
         {trend && <Delta value={d} className="hidden text-[12px] @2xl/page:inline-flex" />}
       </div>
 

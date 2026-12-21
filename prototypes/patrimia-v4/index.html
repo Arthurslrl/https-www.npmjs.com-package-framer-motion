@@ -33,83 +33,94 @@
           <li><a href="#questions" class="nav-link">Questions</a></li>
         </ul>
       </nav>
-      <a href="app/" class="cta cta-quiet cta-sm">Essayer <span translate="no">ORBE</span></a>
+      <a href="app/" class="cta cta-quiet cta-sm"><span>Essayer <span translate="no">ORBE</span></span></a>
     </header>
 
     <main id="contenu" tabindex="-1" class="outline-none">
       <!-- Accueil -->
       <section class="wrap pt-10 sm:pt-14 lg:pt-16" aria-labelledby="titre">
-        <h1 id="titre" class="max-w-[15ch] text-[40px] leading-[1.04] font-light tracking-[-0.035em] text-ink sm:max-w-none sm:text-[54px] lg:max-w-[23ch] lg:text-[68px]">
+        <h1 id="titre" class="opsz-32 max-w-[15ch] text-[40px] leading-[1.04] font-light tracking-[-0.035em] text-ink sm:max-w-none sm:text-[54px] lg:max-w-[23ch] lg:text-[68px]">
           Chaque matin, les dossiers à remettre en conformité
         </h1>
-        <p class="mt-6 max-w-[52ch] text-[17px] leading-relaxed text-ink-2 sm:text-[18px]">
+        <p class="mt-6 max-w-[52ch] text-balance text-[17px] leading-relaxed text-ink-2 sm:text-[18px]">
           <span translate="no">ORBE</span> est un logiciel pour cabinets CGP. Il suit les pièces réglementaires, les échéances et le patrimoine de chaque client.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="app/" class="cta">Essayer <span translate="no">ORBE</span><span class="cta-icon"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" /></svg></span></a>
+          <a href="app/" class="cta"><span>Essayer <span translate="no">ORBE</span></span><span class="cta-icon"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" /></svg></span></a>
           <a href="#pieces" class="cta cta-quiet">Voir les pièces</a>
         </div>
         <div class="frame hero-in mt-12 lg:mt-14">
           <picture>
             <source
+              media="(min-width: 1024px)"
+              srcset="/src/landing/img/conformite-1172.webp 1172w, /src/landing/img/conformite-2344.webp 2344w"
+              sizes="(min-width: 1280px) 1172px, calc(100vw - 108px)"
+              width="1172"
+              height="648"
+            />
+            <source
               media="(min-width: 640px)"
-              srcset="/src/landing/img/conformite-900.webp 900w, /src/landing/img/conformite-1440.webp 1440w, /src/landing/img/conformite-2160.webp 2160w"
-              sizes="(min-width: 1280px) 1172px, calc(100vw - 76px)"
-              width="1440"
-              height="789"
+              srcset="/src/landing/img/conformite-tablette-820.webp 820w, /src/landing/img/conformite-tablette-1640.webp 1640w"
+              sizes="calc(100vw - 76px)"
+              width="820"
+              height="939"
             />
             <img
               src="/src/landing/img/conformite-mobile-780.webp"
-              srcset="/src/landing/img/conformite-mobile-480.webp 480w, /src/landing/img/conformite-mobile-780.webp 780w"
-              sizes="calc(100vw - 52px)"
+              srcset="/src/landing/img/conformite-mobile-480.webp 480w, /src/landing/img/conformite-mobile-780.webp 780w, /src/landing/img/conformite-mobile-1170.webp 1170w"
+              sizes="min(100vw - 52px, 468px)"
               width="780"
-              height="1440"
+              height="1562"
               fetchpriority="high"
-              alt="Écran Conformité d'ORBE&nbsp;: 72 % des pièces à jour, 26 en retard, et le nombre d'échéances mois par mois."
+              alt="Écran Conformité d’ORBE&nbsp;: 72 % des pièces à jour, 26 en retard, et le nombre d’échéances mois par mois."
             />
           </picture>
         </div>
       </section>
 
       <!-- Pièces suivies -->
-      <section id="pieces" class="wrap section grid grid-cols-1 gap-12 md:grid-cols-[1fr_380px] md:gap-x-10 lg:grid-cols-[1fr_400px] lg:gap-x-16 xl:grid-cols-[1fr_480px] xl:gap-x-20" aria-labelledby="pieces-titre">
-        <div class="flex flex-col justify-between gap-12 md:max-xl:contents">
-          <div class="md:max-xl:col-span-2">
+      <section id="pieces" class="wrap section grid grid-cols-1 gap-12 lg:grid-cols-[1fr_460px] xl:grid-cols-[1fr_480px] xl:gap-x-20" aria-labelledby="pieces-titre">
+        <div class="flex flex-col justify-between gap-12">
+          <div>
             <h2 id="pieces-titre" class="h2">Huit pièces suivies, dossier par dossier</h2>
             <p class="lead">Chaque pièce est à jour, à renouveler, à régulariser ou chez le client. Les retards passent en premier.</p>
           </div>
-          <div class="grid grid-cols-1 content-between gap-10 sm:grid-cols-2 sm:gap-8 md:max-xl:grid-cols-1">
+          <div class="grid grid-cols-1 content-between gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-[1.2fr_1fr] xl:grid-cols-2">
             <div class="border-t border-white/10 pt-6">
               <h3 class="h3">Relation et conseil</h3>
               <ul class="mt-5 flex flex-col gap-4 text-[16px] leading-snug text-ink-2">
-                <li>Document d'entrée en relation (DER)</li>
+                <li>Document d’entrée en relation <span class="whitespace-nowrap">(DER)</span></li>
                 <li>Lettre de mission</li>
-                <li>Recueil d'informations patrimoniales</li>
-                <li>Profil investisseur (MIF 2, DDA)</li>
+                <li>Recueil d’informations patrimoniales</li>
+                <li>Profil investisseur <span class="whitespace-nowrap">(MIF&nbsp;2, DDA)</span></li>
                 <li>Préférences de durabilité</li>
               </ul>
             </div>
             <div class="border-t border-white/10 pt-6">
               <h3 class="h3">Justificatifs</h3>
               <ul class="mt-5 flex flex-col gap-4 text-[16px] leading-snug text-ink-2">
-                <li>Pièce d'identité</li>
+                <li>Pièce d’identité</li>
                 <li>Justificatif de domicile</li>
-                <li>Origine des fonds (LCB-FT)</li>
+                <li>Origine des fonds <span class="whitespace-nowrap">(LCB-FT)</span></li>
               </ul>
             </div>
           </div>
         </div>
-        <img
-          class="rise w-full max-w-[480px]"
-          src="/src/landing/img/pieces-480.webp"
-          srcset="/src/landing/img/pieces-480.webp 480w, /src/landing/img/pieces-960.webp 960w"
-          sizes="(min-width: 1280px) 480px, (min-width: 1024px) 400px, (min-width: 768px) 380px, (min-width: 520px) 480px, calc(100vw - 40px)"
-          width="480"
-          height="557"
-          loading="lazy"
-          decoding="async"
-          alt="Pièces du dossier d'un client&nbsp;: trois expirées, deux à renouveler en janvier 2027 et trois à jour, chacune avec sa date."
-        />
+        <picture>
+          <source media="(min-width: 1024px)" srcset="/src/landing/img/pieces-480.webp 480w, /src/landing/img/pieces-960.webp 960w" sizes="(min-width: 1280px) 480px, 460px" width="480" height="556" />
+          <source media="(min-width: 640px)" srcset="/src/landing/img/pieces-tablette-756.webp 756w, /src/landing/img/pieces-tablette-1512.webp 1512w" sizes="calc(100vw - 64px)" width="756" height="564" />
+          <img
+            class="rise h-auto w-full"
+            src="/src/landing/img/pieces-mobile-700.webp"
+            srcset="/src/landing/img/pieces-mobile-350.webp 350w, /src/landing/img/pieces-mobile-700.webp 700w, /src/landing/img/pieces-mobile-1050.webp 1050w"
+            sizes="min(100vw - 40px, 480px)"
+            width="700"
+            height="1113"
+            loading="lazy"
+            decoding="async"
+            alt="Pièces du dossier d’un client&nbsp;: trois expirées, deux à renouveler en janvier 2027 et trois à jour, chacune avec sa date."
+          />
+        </picture>
       </section>
 
       <!-- Fiche client -->
@@ -118,22 +129,23 @@
         <p class="lead">Patrimoine net, encours, pièces à réclamer et points à aborder tiennent sur une seule fiche.</p>
         <picture>
           <source
-            media="(min-width: 768px)"
+            media="(min-width: 1024px)"
             srcset="/src/landing/img/dossier-1140.webp 1140w, /src/landing/img/dossier-2280.webp 2280w"
-            sizes="(min-width: 1280px) 1184px, calc(100vw - 64px)"
+            sizes="(min-width: 1280px) 1184px, calc(100vw - 96px)"
             width="1140"
-            height="563"
+            height="562"
           />
+          <source media="(min-width: 640px)" srcset="/src/landing/img/dossier-tablette-756.webp 756w, /src/landing/img/dossier-tablette-1512.webp 1512w" sizes="calc(100vw - 64px)" width="756" height="924" />
           <img
-            class="rise mt-12 w-full fade md:mask-none lg:mt-14"
+            class="rise mt-12 h-auto w-full fade sm:mask-none lg:mt-14"
             src="/src/landing/img/dossier-mobile-700.webp"
-            srcset="/src/landing/img/dossier-mobile-350.webp 350w, /src/landing/img/dossier-mobile-700.webp 700w"
-            sizes="calc(100vw - 40px)"
+            srcset="/src/landing/img/dossier-mobile-350.webp 350w, /src/landing/img/dossier-mobile-700.webp 700w, /src/landing/img/dossier-mobile-1050.webp 1050w"
+            sizes="min(100vw - 40px, 480px)"
             width="700"
             height="1070"
             loading="lazy"
             decoding="async"
-            alt="Fiche d'un client fictif&nbsp;: dossier à régulariser, 3,07 millions d'euros de patrimoine net, encours et liquidités."
+            alt="Fiche d’un client fictif&nbsp;: dossier à régulariser, 3,07 millions d’euros de patrimoine net, encours et liquidités."
           />
         </picture>
       </section>
@@ -148,46 +160,54 @@
               <p>Par famille, par support et par établissement, tous foyers réunis.</p>
             </div>
             <picture>
-              <source media="(min-width: 640px)" srcset="/src/landing/img/supports-680.webp 680w, /src/landing/img/supports-1318.webp 1318w" sizes="(min-width: 1280px) 681px, (min-width: 1024px) 54vw, calc(100vw - 64px)" width="680" height="440" />
-              <img class="rise" src="/src/landing/img/supports-mobile-700.webp" srcset="/src/landing/img/supports-mobile-350.webp 350w, /src/landing/img/supports-mobile-700.webp 700w" sizes="calc(100vw - 40px)" width="700" height="821" loading="lazy" decoding="async" alt="Montants par support&nbsp;: résidence principale 10,21 millions d'euros, assurance-vie 7,18, immobilier locatif 3,23, puis parts de société, compte-titres, SCPI, PEA, liquidités et PER." />
+              <source media="(min-width: 1024px)" srcset="/src/landing/img/supports-659.webp 659w, /src/landing/img/supports-1318.webp 1318w" sizes="(min-width: 1280px) 681px, 54vw" width="659" height="426" />
+              <source media="(min-width: 640px)" srcset="/src/landing/img/supports-tablette-756.webp 756w, /src/landing/img/supports-tablette-1512.webp 1512w" sizes="calc(100vw - 64px)" width="756" height="426" />
+              <img class="rise" src="/src/landing/img/supports-mobile-700.webp" srcset="/src/landing/img/supports-mobile-350.webp 350w, /src/landing/img/supports-mobile-700.webp 700w, /src/landing/img/supports-mobile-1050.webp 1050w" sizes="min(100vw - 40px, 480px)" width="700" height="821" loading="lazy" decoding="async" alt="Montants par support&nbsp;: résidence principale 10,21 millions d’euros, assurance-vie 7,18, immobilier locatif 3,23, puis parts de société, compte-titres, SCPI, PEA, liquidités et PER." />
             </picture>
           </article>
-          <article class="md:max-lg:grid md:max-lg:grid-cols-[1fr_400px] md:max-lg:items-center md:max-lg:gap-8">
+          <article>
             <div>
               <h3 class="h3">Ce qui mérite un rendez-vous</h3>
               <p>Liquidités dormantes, clauses bénéficiaires à relire, transmissions à préparer.</p>
             </div>
-            <img class="rise max-lg:max-w-[480px]" src="/src/landing/img/liquidites-800.webp" srcset="/src/landing/img/liquidites-480.webp 480w, /src/landing/img/liquidites-800.webp 800w" sizes="(min-width: 1280px) 483px, (min-width: 1024px) 38vw, (min-width: 520px) 480px, calc(100vw - 40px)" width="800" height="729" loading="lazy" decoding="async" alt="181 000 euros de liquidités dormantes chez trois foyers fictifs, avec le montant de chacun." />
+            <picture>
+              <source media="(min-width: 1024px)" srcset="/src/landing/img/liquidites-400.webp 400w, /src/landing/img/liquidites-800.webp 800w" sizes="(min-width: 1280px) 483px, 38vw" width="400" height="364" />
+              <source media="(min-width: 640px)" srcset="/src/landing/img/liquidites-tablette-756.webp 756w, /src/landing/img/liquidites-tablette-1512.webp 1512w" sizes="calc(100vw - 64px)" width="756" height="363" />
+              <img class="rise" src="/src/landing/img/liquidites-mobile-700.webp" srcset="/src/landing/img/liquidites-mobile-350.webp 350w, /src/landing/img/liquidites-mobile-700.webp 700w, /src/landing/img/liquidites-mobile-1050.webp 1050w" sizes="min(100vw - 40px, 480px)" width="700" height="729" loading="lazy" decoding="async" alt="181 000 euros de liquidités dormantes chez trois foyers fictifs, avec le montant de chacun." />
+            </picture>
           </article>
         </div>
       </section>
 
       <!-- Assistant -->
-      <section id="assistant" class="wrap section grid grid-cols-1 items-center gap-12 md:grid-cols-[340px_1fr] lg:grid-cols-[450px_1fr] lg:gap-20 xl:gap-24" aria-labelledby="assistant-titre">
-        <div class="frame rise w-full max-w-[450px] max-md:order-last">
-          <img
-            src="/src/landing/img/assistant-450.webp"
-            srcset="/src/landing/img/assistant-450.webp 450w, /src/landing/img/assistant-900.webp 900w"
-            sizes="(min-width: 1024px) 438px, (min-width: 768px) 328px, (min-width: 490px) 438px, calc(100vw - 52px)"
-            width="450"
-            height="603"
-            loading="lazy"
-            decoding="async"
-            alt="Panneau Demander à ORBE avec quatre questions proposées, dont «&nbsp;Qui dois-je relancer en priorité cette semaine&nbsp;?&nbsp;»."
-          />
+      <section id="assistant" class="wrap section grid grid-cols-1 gap-12 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-[450px_1fr] lg:items-center lg:gap-20 xl:gap-24" aria-labelledby="assistant-titre">
+        <div class="frame rise max-sm:order-last sm:max-lg:order-1">
+          <picture>
+            <source media="(min-width: 1024px)" srcset="/src/landing/img/assistant-460.webp 460w, /src/landing/img/assistant-920.webp 920w" sizes="438px" width="460" height="616" />
+            <img
+              src="/src/landing/img/assistant-mobile-780.webp"
+              srcset="/src/landing/img/assistant-mobile-390.webp 390w, /src/landing/img/assistant-mobile-780.webp 780w, /src/landing/img/assistant-mobile-1170.webp 1170w"
+              sizes="(min-width: 640px) calc(50vw - 64px), min(100vw - 52px, 468px)"
+              width="780"
+              height="1288"
+              loading="lazy"
+              decoding="async"
+              alt="Panneau Demander à ORBE avec quatre questions proposées, dont «&nbsp;Qui dois-je relancer en priorité cette semaine&nbsp;?&nbsp;»."
+            />
+          </picture>
         </div>
-        <div>
-          <h2 id="assistant-titre" class="h2">Un assistant IA qui lit les dossiers du cabinet</h2>
-          <dl class="mt-10 flex flex-col gap-8">
-            <div>
+        <div class="sm:max-lg:contents">
+          <h2 id="assistant-titre" class="h2 sm:max-lg:col-span-2">Un assistant IA qui lit les dossiers du cabinet</h2>
+          <dl class="flex flex-col gap-8 max-sm:mt-10 sm:max-lg:order-2 sm:max-lg:justify-between lg:mt-10">
+            <div class="fact">
               <dt class="h3">Il répond avec ses sources</dt>
               <dd>Chaque réponse indique les données consultées et renvoie vers les fiches citées.</dd>
             </div>
-            <div>
+            <div class="fact">
               <dt class="h3">Il prépare les relances</dt>
-              <dd>Le mail est rédigé avec les pièces manquantes. Le conseiller le relit, le copie et l'envoie.</dd>
+              <dd>Le mail est rédigé avec les pièces manquantes. Le conseiller le relit, le copie et l’envoie.</dd>
             </div>
-            <div>
+            <div class="fact">
               <dt class="h3">Il ne touche à rien</dt>
               <dd>Aucun envoi, aucune modification de dossier.</dd>
             </div>
@@ -201,24 +221,24 @@
           <h2 id="questions-titre" class="h2 lg:col-span-4">Questions et réponses</h2>
           <div class="lg:col-span-8 lg:-mt-2">
             <details class="faq">
-              <summary>À qui s'adresse <span translate="no">ORBE</span>&nbsp;?<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222,128a6,6,0,0,1-6,6H134v82a6,6,0,0,1-12,0V134H40a6,6,0,0,1,0-12h82V40a6,6,0,0,1,12,0v82h82A6,6,0,0,1,222,128Z" /></svg></summary>
+              <summary><span>À qui s’adresse <span translate="no">ORBE</span>&nbsp;?</span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222,128a6,6,0,0,1-6,6H134v82a6,6,0,0,1-12,0V134H40a6,6,0,0,1,0-12h82V40a6,6,0,0,1,12,0v82h82A6,6,0,0,1,222,128Z" /></svg></summary>
               <p>Aux petits cabinets de conseil en gestion de patrimoine (CGP) qui suivent eux-mêmes leurs dossiers réglementaires.</p>
             </details>
             <details class="faq">
-              <summary>Peut-on y mettre ses propres clients&nbsp;?<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222,128a6,6,0,0,1-6,6H134v82a6,6,0,0,1-12,0V134H40a6,6,0,0,1,0-12h82V40a6,6,0,0,1,12,0v82h82A6,6,0,0,1,222,128Z" /></svg></summary>
-              <p>Pas encore. <span translate="no">ORBE</span> s'ouvre sur un cabinet et des clients fictifs&nbsp;: les écrans et l'assistant s'essaient sans saisir de données réelles.</p>
+              <summary><span>Peut-on y mettre ses propres clients&nbsp;?</span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222,128a6,6,0,0,1-6,6H134v82a6,6,0,0,1-12,0V134H40a6,6,0,0,1,0-12h82V40a6,6,0,0,1,12,0v82h82A6,6,0,0,1,222,128Z" /></svg></summary>
+              <p>Pas encore. <span translate="no">ORBE</span> s’ouvre sur un cabinet et des clients fictifs&nbsp;: les écrans et l’assistant s’essaient sans saisir de données réelles.</p>
             </details>
             <details class="faq">
-              <summary><span translate="no">ORBE</span> garantit-il la conformité du cabinet&nbsp;?<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222,128a6,6,0,0,1-6,6H134v82a6,6,0,0,1-12,0V134H40a6,6,0,0,1,0-12h82V40a6,6,0,0,1,12,0v82h82A6,6,0,0,1,222,128Z" /></svg></summary>
+              <summary><span><span translate="no">ORBE</span> garantit-il la conformité du cabinet&nbsp;?</span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222,128a6,6,0,0,1-6,6H134v82a6,6,0,0,1-12,0V134H40a6,6,0,0,1,0-12h82V40a6,6,0,0,1,12,0v82h82A6,6,0,0,1,222,128Z" /></svg></summary>
               <p>Non. <span translate="no">ORBE</span> montre ce qui manque et ce qui expire. Le conseiller reste responsable de ses dossiers et de leur contenu.</p>
             </details>
             <details class="faq">
-              <summary>Où vont les questions posées à l'assistant&nbsp;?<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222,128a6,6,0,0,1-6,6H134v82a6,6,0,0,1-12,0V134H40a6,6,0,0,1,0-12h82V40a6,6,0,0,1,12,0v82h82A6,6,0,0,1,222,128Z" /></svg></summary>
-              <p>À Mistral AI, qui produit la réponse à partir des données consultées. <span translate="no">ORBE</span> n'enregistre pas les conversations&nbsp;: elles s'effacent au rechargement de la page.</p>
+              <summary><span>Où vont les questions posées à l’assistant&nbsp;?</span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222,128a6,6,0,0,1-6,6H134v82a6,6,0,0,1-12,0V134H40a6,6,0,0,1,0-12h82V40a6,6,0,0,1,12,0v82h82A6,6,0,0,1,222,128Z" /></svg></summary>
+              <p>À Mistral AI, qui produit la réponse à partir des données consultées. <span translate="no">ORBE</span> n’enregistre pas les conversations&nbsp;: elles s’effacent au rechargement de la page.</p>
             </details>
             <details class="faq">
-              <summary>Faut-il installer quelque chose&nbsp;?<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222,128a6,6,0,0,1-6,6H134v82a6,6,0,0,1-12,0V134H40a6,6,0,0,1,0-12h82V40a6,6,0,0,1,12,0v82h82A6,6,0,0,1,222,128Z" /></svg></summary>
-              <p>Non. <span translate="no">ORBE</span> fonctionne dans un navigateur, sur ordinateur comme sur téléphone, et s'essaie sans créer de compte.</p>
+              <summary><span>Faut-il installer quelque chose&nbsp;?</span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222,128a6,6,0,0,1-6,6H134v82a6,6,0,0,1-12,0V134H40a6,6,0,0,1,0-12h82V40a6,6,0,0,1,12,0v82h82A6,6,0,0,1,222,128Z" /></svg></summary>
+              <p>Non. <span translate="no">ORBE</span> fonctionne dans un navigateur, sur ordinateur comme sur téléphone, et s’essaie sans créer de compte.</p>
             </details>
           </div>
         </div>
@@ -227,12 +247,12 @@
       <!-- Invitation -->
       <section class="wrap section" aria-labelledby="essai-titre">
         <div class="bezel">
-          <div class="core flex flex-col items-start gap-8 px-6 py-12 sm:px-12 sm:py-16 lg:flex-row lg:items-end lg:justify-between lg:px-16 lg:py-20">
+          <div class="core flex flex-col items-start gap-8 px-6 py-12 sm:px-12 sm:py-16 min-[800px]:flex-row min-[800px]:items-end min-[800px]:justify-between lg:px-16 lg:py-20">
             <div>
               <h2 id="essai-titre" class="h2">À essayer dans le navigateur, sans compte</h2>
               <p class="lead">Un cabinet fictif de 24 foyers est déjà chargé, avec ses retards et ses échéances.</p>
             </div>
-            <a href="app/" class="cta">Essayer <span translate="no">ORBE</span><span class="cta-icon"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" /></svg></span></a>
+            <a href="app/" class="cta"><span>Essayer <span translate="no">ORBE</span></span><span class="cta-icon"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" /></svg></span></a>
           </div>
         </div>
       </section>
@@ -251,7 +271,7 @@
           </ul>
         </nav>
       </div>
-      <p class="mt-6 text-[13.5px] leading-relaxed text-ink-3">Les noms, montants et dossiers visibles sur cette page sont fictifs.</p>
+      <p class="mt-6 text-balance text-[13.5px] leading-relaxed text-ink-3">Les noms, montants et dossiers visibles sur cette page sont fictifs.</p>
     </footer>
   </body>
 </html>

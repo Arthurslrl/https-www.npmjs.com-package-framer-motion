@@ -100,7 +100,7 @@ function Sheet({ c }: { c: Client }) {
               </Button>
             </span>
           </div>
-          <h1 id="page-title" tabIndex={-1} className="mt-7 text-[34px] leading-[1.05] font-light tracking-[-0.035em] text-ink outline-none sm:text-[42px]">
+          <h1 id="page-title" tabIndex={-1} className="mt-7 opsz-32 text-[34px] leading-[1.05] font-light tracking-[-0.035em] text-ink outline-none sm:text-[42px]">
             {c.nom}
           </h1>
           <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
@@ -240,7 +240,7 @@ function Sheet({ c }: { c: Client }) {
                     center={(a) => (
                       <div>
                         <p className="text-[11px] tracking-wide text-ink-3">{a ? a.label : "Actifs"}</p>
-                        <p className="num mt-1 text-[20px] font-light tracking-[-0.02em] text-ink">{eurShort(a ? a.value : brutPos)}</p>
+                        <p className="num mt-1 opsz-20 text-[20px] font-light tracking-[-0.02em] text-ink">{eurShort(a ? a.value : brutPos)}</p>
                         {a && <p className="num text-[12px] text-ink-3">{pct(a.value / brutPos, 0)}</p>}
                       </div>
                     )}

@@ -88,7 +88,7 @@ export function Wealth() {
                 center={(a) => (
                   <div>
                     <p className="text-[11px] tracking-wide text-ink-3">{a ? a.label : "Actifs"}</p>
-                    <p className="num mt-1 text-[22px] font-light tracking-[-0.02em] text-ink">{eurShort(a ? a.value : brut)}</p>
+                    <p className="num mt-1 opsz-20 text-[22px] font-light tracking-[-0.02em] text-ink">{eurShort(a ? a.value : brut)}</p>
                     {a && <p className="num text-[12px] text-ink-3">{pct(a.value / brut, 0)}</p>}
                   </div>
                 )}

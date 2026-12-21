@@ -93,7 +93,7 @@ export function Clients() {
               placeholder="Nom, ville, métier…"
               autoComplete="off"
               spellCheck={false}
-              className={cx("h-full w-full min-w-0 rounded-full bg-transparent pl-10 text-[16px] text-ink outline-none text-ellipsis placeholder:text-ink-3 md:text-[14px]", q ? "pr-10" : "pr-4")}
+              className={cx("h-full w-full min-w-0 rounded-full bg-transparent pl-10 text-[16px] text-ink outline-none text-ellipsis placeholder:text-ink-3 pointer-fine:text-[14px]", q ? "pr-10" : "pr-4")}
             />
             {q && (
               <button type="button" onClick={() => setQ("")} aria-label="Effacer la recherche" className="absolute right-1.5 grid size-8 place-items-center rounded-full text-ink-3 hover:bg-white/[0.06] hover:text-ink">
@@ -109,7 +109,7 @@ export function Clients() {
                 autoComplete="off"
                 value={sort}
                 onChange={(e) => setSort(e.target.value as Sort)}
-                className="h-full appearance-none rounded-full bg-transparent pr-9 pl-4 text-[14px] text-ink-2 outline-none [&>option]:bg-surface-2"
+                className="h-full appearance-none rounded-full bg-transparent pr-9 pl-4 text-[16px] text-ink-2 pointer-fine:text-[14px] outline-none [&>option]:bg-surface-2"
               >
                 <option value="net">Patrimoine</option>
                 <option value="nom">Nom</option>
@@ -168,13 +168,13 @@ export function Clients() {
                 ))}
               </ul>
             </Card>
-            <p className="mt-4 px-1 text-[12px] text-ink-3">Mini-courbes et variations sur 12 mois : historique simulé.</p>
+            <p className="mt-4 px-1 text-[12px] text-ink-3">Mini-courbes et variations sur 12 mois : historique simulé.</p>
           </motion.div>
         ) : (
           <motion.div key="repartition" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease: EASE }} className="grid grid-cols-1 gap-4 @4xl/page:grid-cols-12 lg:gap-5">
             <Card className="@4xl/page:col-span-8" coreClassName="p-4 sm:p-5">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-1">
-                <Eyebrow as="h2">Surface : patrimoine net · Teinte : statut</Eyebrow>
+                <Eyebrow as="h2">Surface : patrimoine net · Teinte : statut</Eyebrow>
                 <ul className="flex flex-wrap gap-x-4 gap-y-1">
                   {STATUT_ORDER.map((k) => {
                     const I = STATUT_ICON[k];

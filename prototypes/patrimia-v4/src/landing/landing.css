@@ -16,7 +16,7 @@
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[520px] px-5 sm:max-w-[1280px] sm:px-8 lg:px-12;
   }
   .section {
     @apply scroll-mt-6 pt-24 lg:pt-36;
@@ -26,16 +26,21 @@
   }
 
   .h2 {
-    @apply max-w-[20ch] text-[32px] leading-[1.08] font-light tracking-[-0.03em] text-ink sm:text-[44px];
+    @apply opsz-32 max-w-[20ch] text-[32px] leading-[1.08] font-light tracking-[-0.03em] text-ink sm:text-[44px];
   }
   .h3 {
     @apply text-[17px] leading-snug font-medium tracking-[-0.01em] text-ink;
   }
   .lead {
-    @apply mt-5 max-w-[46ch] text-[17px] leading-relaxed text-ink-2;
+    @apply mt-5 max-w-[46ch] text-balance text-[17px] leading-relaxed text-ink-2;
   }
   dd {
-    @apply mt-2 max-w-[44ch] text-[16px] leading-relaxed text-ink-2;
+    @apply mt-2 max-w-[44ch] text-balance text-[16px] leading-relaxed text-ink-2;
+  }
+
+  /* Tablette : trois faits en regard du panneau, du bord haut au bord bas, séparés par un filet. */
+  .fact {
+    @apply sm:max-lg:border-t sm:max-lg:border-white/10 sm:max-lg:pt-6;
   }
 
   .skip {
@@ -47,7 +52,7 @@
 
   /* Le bouton de l'application, à l'identique : l'icône vit dans un second cercle. */
   .cta {
-    @apply inline-flex h-12 shrink-0 items-center gap-[0.28em] rounded-full bg-gold pr-2 pl-6 text-[15px] font-medium whitespace-nowrap text-on-gold select-none;
+    @apply inline-flex h-12 shrink-0 items-center rounded-full bg-gold pr-2 pl-6 text-[15px] font-medium whitespace-nowrap text-on-gold select-none;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
     transition:
       background-color 0.5s var(--ease-out-soft),
@@ -104,7 +109,7 @@
     }
   }
   .duo p {
-    @apply mt-2 max-w-[44ch] text-[16px] leading-relaxed text-ink-2 max-lg:mb-7;
+    @apply mt-2 max-w-[56ch] text-balance text-[16px] leading-relaxed text-ink-2 max-lg:mb-7;
   }
   .duo img {
     @apply h-auto w-full;
@@ -120,6 +125,10 @@
   }
   .faq summary {
     @apply flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[17px] leading-snug text-ink transition-colors duration-300 hover:text-gold;
+  }
+  /* La question tient dans un seul bloc : sans lui, chaque mot balisé deviendrait une colonne. */
+  .faq summary > span {
+    @apply text-balance;
   }
   .faq summary::-webkit-details-marker {
     display: none;

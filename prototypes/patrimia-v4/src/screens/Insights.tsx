@@ -60,7 +60,7 @@ function groupSignals(list: Signal[]): Group[] {
     const sum = items.reduce((a, s) => a + amountOf(s), 0);
     const T: Record<string, [string, string]> = {
       Clause: [n + " clauses bénéficiaires à relire", "La situation familiale a changé depuis leur rédaction."],
-      Concentration: [n + " foyers trop concentrés", "Plus de 40 % des avoirs financiers chez un seul établissement."],
+      Concentration: [n + " foyers trop concentrés", "Plus de 40 % des avoirs financiers chez un seul établissement."],
       Liquidités: [eurShort(sum) + " de liquidités à placer", "Au-delà de l'épargne de précaution habituelle."],
       Transmission: [n + " transmissions à préparer", "Patrimoines importants, aucune donation engagée."],
       Bilan: [n + " bilans annuels dépassés", "Plus de douze mois sans rendez-vous."],
@@ -103,8 +103,8 @@ export function Insights() {
             <div className="mt-5">
               <BigMoney parts={eurParts(dormantSum)} size="xl" />
             </div>
-            <p className="mt-4 max-w-[30rem] text-[15.5px] leading-relaxed text-ink-2">
-              dorment sur des livrets chez {dormant.length} foyers, au-delà de six mois de revenus d'épargne de précaution.
+            <p className="mt-4 max-w-[30rem] text-balance text-[15.5px] leading-relaxed text-ink-2">
+              dorment sur des livrets chez {dormant.length} foyers, <span className="whitespace-nowrap">au-delà</span> de six mois de revenus d'épargne de précaution.
             </p>
             <ul className="mt-auto flex flex-col gap-4 pt-10">
               {dormant.map((s) => {
@@ -160,7 +160,7 @@ export function Insights() {
           on regroupe par nature, et chaque foyer devient une ligne avec son action. */}
       <section aria-labelledby="sig-title" className="flex flex-col gap-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <h2 id="sig-title" className="text-[19px] tracking-[-0.015em] text-ink sm:text-[21px]">
+          <h2 id="sig-title" className="opsz-20 text-[19px] tracking-[-0.015em] text-ink sm:text-[21px]">
             À traiter
           </h2>
           <div className="-mx-5 overflow-x-auto px-5 scrollbar-none sm:mx-0 sm:px-0">
@@ -203,7 +203,7 @@ export function Insights() {
                         </span>
                         {m.label}
                       </span>
-                      <h3 className="mt-5 text-[18px] leading-snug tracking-[-0.01em] text-ink">{g.title}</h3>
+                      <h3 className="mt-5 opsz-20 text-[18px] leading-snug tracking-[-0.01em] text-ink">{g.title}</h3>
                       {g.sub && <p className="mt-2 text-[14px] leading-relaxed text-ink-2">{g.sub}</p>}
                       <ul className="mt-5 flex flex-col">
                         <AnimatePresence initial={false}>

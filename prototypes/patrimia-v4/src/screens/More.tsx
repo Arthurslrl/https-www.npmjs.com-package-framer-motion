@@ -68,7 +68,7 @@ export function MoreSheet() {
         <ul className="mt-3 flex flex-col gap-2 text-[13.5px] leading-relaxed text-ink-2">
           <li>Cabinet, clients et montants sont fictifs.</li>
           <li>Les courbes sont des historiques simulés, qui aboutissent aux chiffres du jour.</li>
-          <li>Les actions sont simulées dans ce navigateur : rien n'est envoyé.</li>
+          <li>Les actions sont simulées dans ce navigateur : rien n'est envoyé.</li>
         </ul>
         <Button size="sm" variant="quiet" icon={ArrowCounterClockwise} className="mt-5" onClick={reset}>
           Réinitialiser la démo

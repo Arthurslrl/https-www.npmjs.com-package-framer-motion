@@ -21,17 +21,31 @@ const seeThrough = (el) => {
 };
 
 const first = (sel) => (p) => p.locator(sel).first();
+const docs = first("section[aria-labelledby=docs-title] .bezel");
+const support = (p) => p.locator("main .bezel", { hasText: "Par support" }).last();
+const panel = first("dialog[aria-labelledby=ai-title] > :last-child");
+/* Trois vues par sujet, celles que l'application affiche vraiment à ces tailles : ordinateur
+   (dès 1024 px), tablette (640 à 1023 px) et téléphone. Chacune est montrée à peu près à sa
+   taille réelle, pour que les textes gardent la même taille d'une image à l'autre. */
 const SHOTS = [
   // [nom, écran, largeur, hauteur, élément (vide : tout l'écran), largeurs d'export, hauteur gardée]
-  ["conformite", "conformite", 1360, 745, null, [900, 1440, 2160]],
-  ["conformite-mobile", "conformite", 390, 720, null, [480, 780]],
-  ["pieces", "client-c16", 520, 900, first("section[aria-labelledby=docs-title] .bezel"), [480, 960]],
+  ["conformite", "conformite", 1280, 708, null, [1172, 2344]],
+  ["conformite-tablette", "conformite", 820, 939, null, [820, 1640]],
+  ["conformite-mobile", "conformite", 390, 781, null, [480, 780, 1170]],
+  ["pieces", "client-c16", 520, 900, docs, [480, 960]],
+  ["pieces-tablette", "client-c16", 820, 900, docs, [756, 1512]],
+  ["pieces-mobile", "client-c16", 390, 900, docs, [350, 700, 1050]],
   ["dossier", "client-c16", 1500, 900, first("main .bezel"), [1140, 2280]],
-  ["dossier-mobile", "client-c16", 390, 900, first("main .bezel"), [350, 700], 535],
-  ["supports", "patrimoine", 1500, 900, (p) => p.locator("main .bezel", { hasText: "Par support" }).last(), [680, 1318]],
-  ["supports-mobile", "patrimoine", 390, 900, (p) => p.locator("main .bezel", { hasText: "Par support" }).last(), [350, 700]],
-  ["liquidites", "insights", 440, 900, first("main .bezel"), [480, 800]],
-  ["assistant", "aujourdhui", 1360, 640, first("dialog[aria-labelledby=ai-title] > :last-child"), [450, 900]],
+  ["dossier-tablette", "client-c16", 820, 900, first("main .bezel"), [756, 1512]],
+  ["dossier-mobile", "client-c16", 390, 900, first("main .bezel"), [350, 700, 1050], 535],
+  ["supports", "patrimoine", 1500, 900, support, [659, 1318]],
+  ["supports-tablette", "patrimoine", 820, 900, support, [756, 1512]],
+  ["supports-mobile", "patrimoine", 390, 900, support, [350, 700, 1050]],
+  ["liquidites", "insights", 440, 900, first("main .bezel"), [400, 800]],
+  ["liquidites-tablette", "insights", 820, 900, first("main .bezel"), [756, 1512]],
+  ["liquidites-mobile", "insights", 390, 900, first("main .bezel"), [350, 700, 1050]],
+  ["assistant", "aujourdhui", 1360, 640, panel, [460, 920]],
+  ["assistant-mobile", "aujourdhui", 390, 700, panel, [390, 780, 1170]],
 ];
 
 (async () => {
@@ -39,13 +53,15 @@ const SHOTS = [
   const encoder = await (await browser.newContext()).newPage();
   const one = async ([name, hash, width, height, pick, widths, keep]) => {
     const phone = width < 700;
-    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2, reducedMotion: "reduce", isMobile: phone, hasTouch: phone, bypassCSP: true });
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: width < 440 ? 3 : 2, reducedMotion: "reduce", isMobile: phone, hasTouch: phone, bypassCSP: true });
     page.setDefaultTimeout(8000);
     await page.goto(base + "#" + hash);
     await page.waitForSelector("#page-title");
-    if (name === "assistant") await page.keyboard.press("Control+k");
+    if (hash === "aujourdhui") await page.keyboard.press("Control+k");
     await page.waitForTimeout(1200);
     await page.addStyleTag({ content: CLEAR });
+    await page.evaluate(() => document.activeElement?.blur()); // aucun champ actif : même image à chaque prise
+    await page.waitForTimeout(400);
     let png;
     if (pick) {
       const el = pick(page);
@@ -60,7 +76,9 @@ const SHOTS = [
     await page.close();
     return { name, widths, png: png.toString("base64") };
   };
-  for (const s of await Promise.all(SHOTS.map(one))) {
+  const shots = [];
+  for (let i = 0; i < SHOTS.length; i += 6) shots.push(...(await Promise.all(SHOTS.slice(i, i + 6).map(one))));
+  for (const s of shots) {
     for (const w of s.widths) {
       const [b64, size] = await encoder.evaluate(async ([src, w]) => {
         const img = new Image();

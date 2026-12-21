@@ -95,7 +95,7 @@ export function ClientTreemap({ items, height }: { items: Client[]; height: numb
                   {mid && <span className="truncate text-[12px] text-ink">{c.initiales}</span>}
                   {(big || mid) && <Icon size={13} weight="bold" style={{ color: m.tone }} className="shrink-0" aria-hidden="true" />}
                 </span>
-                {(big || mid) && <span aria-hidden="true" className={big ? "num text-[18px] font-light tracking-[-0.02em] text-ink" : "num text-[12.5px] text-ink"}>{eurShort(c.net)}</span>}
+                {(big || mid) && <span aria-hidden="true" className={big ? "num opsz-20 text-[18px] font-light tracking-[-0.02em] text-ink" : "num text-[12.5px] text-ink"}>{eurShort(c.net)}</span>}
               </a>
             </motion.li>
           );

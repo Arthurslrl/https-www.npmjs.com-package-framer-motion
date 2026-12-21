@@ -41,15 +41,15 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
         {open && (
           <motion.div
             key="panel"
-            className="absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto overscroll-contain rounded-t-[28px] bg-[#111112]/95 px-6 pt-3 pb-[max(2rem,env(safe-area-inset-bottom))] shadow-[inset_0_1px_0_rgb(255_255_255/0.07)] lg:inset-y-3 lg:right-3 lg:left-auto lg:max-h-none lg:w-[420px] lg:rounded-[28px] lg:px-8 lg:pt-8"
+            className="absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto overscroll-contain rounded-t-[28px] bg-[#111112]/95 px-6 pt-3 pb-[max(2rem,env(safe-area-inset-bottom))] shadow-[inset_0_1px_0_rgb(255_255_255/0.07)] sm:inset-y-3 sm:right-3 sm:left-auto sm:max-h-none sm:w-[420px] sm:rounded-[28px] sm:px-8 sm:pt-8"
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ duration: 0.6, ease: EASE }}
           >
-            <div aria-hidden="true" className="mx-auto mb-5 h-1 w-10 rounded-full bg-white/15 lg:hidden" />
+            <div aria-hidden="true" className="mx-auto mb-5 h-1 w-10 rounded-full bg-white/15 sm:hidden" />
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-[20px] font-medium tracking-[-0.01em]">{title}</h2>
+              <h2 className="opsz-20 text-[20px] font-medium tracking-[-0.01em]">{title}</h2>
               <button type="button" onClick={onClose} aria-label="Fermer" className="grid size-10 place-items-center rounded-full text-ink-2 hairline hover:bg-white/[0.06] hover:text-ink">
                 <X size={18} weight="light" aria-hidden="true" />
               </button>

@@ -191,10 +191,10 @@ export function PageHead({ eyebrow, title, children, aside }: { eyebrow?: ReactN
     <header className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
         {eyebrow && <p className="eyebrow mb-4 first-letter:uppercase">{eyebrow}</p>}
-        <h1 id="page-title" tabIndex={-1} className="text-[34px] leading-[1.05] font-light tracking-[-0.035em] text-ink outline-none sm:text-[44px]">
+        <h1 id="page-title" tabIndex={-1} className="opsz-32 text-[34px] leading-[1.05] font-light tracking-[-0.035em] text-ink outline-none sm:text-[44px]">
           {title}
         </h1>
-        {children && <div className="mt-4 max-w-[40rem] text-[15.5px] leading-relaxed text-ink-2 sm:text-[17px]">{children}</div>}
+        {children && <div className="mt-4 max-w-[44rem] text-pretty text-[15.5px] leading-relaxed text-ink-2 sm:text-[17px]">{children}</div>}
       </div>
       {aside && <div className="shrink-0">{aside}</div>}
     </header>
@@ -206,7 +206,7 @@ export function SectionHead({ title, id, action, sub }: { title: string; id?: st
   return (
     <div className="mb-5 flex items-end justify-between gap-4">
       <div>
-        <h2 id={id} className="text-[19px] font-normal tracking-[-0.015em] text-ink sm:text-[21px]">
+        <h2 id={id} className="opsz-20 text-[19px] font-normal tracking-[-0.015em] text-ink sm:text-[21px]">
           {title}
         </h2>
         {sub && <p className="mt-1 text-[13.5px] text-ink-3">{sub}</p>}

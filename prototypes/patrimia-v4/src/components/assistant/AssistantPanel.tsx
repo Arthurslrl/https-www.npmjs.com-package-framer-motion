@@ -154,15 +154,15 @@ export function AssistantPanel() {
         {a.open && (
           <motion.div
             key="panel"
-            className="absolute inset-x-0 bottom-0 flex h-[92dvh] flex-col overflow-hidden rounded-t-[28px] bg-[#111112]/95 shadow-[inset_0_1px_0_rgb(255_255_255/0.07)] lg:inset-y-3 lg:right-3 lg:left-auto lg:h-auto lg:w-[460px] lg:rounded-[28px]"
+            className="absolute inset-x-0 bottom-0 flex h-[92dvh] flex-col overflow-hidden rounded-t-[28px] bg-[#111112]/95 shadow-[inset_0_1px_0_rgb(255_255_255/0.07)] sm:inset-y-3 sm:right-3 sm:left-auto sm:h-auto sm:w-[460px] sm:rounded-[28px]"
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ duration: 0.6, ease: EASE }}
           >
             {/* En-tête */}
-            <div className="shrink-0 px-5 pt-3 pb-4 lg:px-7 lg:pt-6">
-              <div aria-hidden="true" className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/15 lg:hidden" />
+            <div className="shrink-0 px-5 pt-3 pb-4 sm:px-7 sm:pt-6">
+              <div aria-hidden="true" className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/15 sm:hidden" />
               <div className="flex items-center gap-3">
                 <SparkBadge size={38} />
                 <div className="min-w-0 flex-1">
@@ -191,7 +191,7 @@ export function AssistantPanel() {
                 const el = e.currentTarget;
                 stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
               }}
-              className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-white/[0.05] px-5 py-6 lg:px-7"
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-white/[0.05] px-5 py-6 sm:px-7"
             >
               {a.messages.length === 0 ? (
                 <Empty foyer={a.foyer} provider={a.provider} onPick={(q) => submit(q)} />
@@ -203,7 +203,7 @@ export function AssistantPanel() {
             </div>
 
             {/* Saisie */}
-            <div className="shrink-0 border-t border-white/[0.05] px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] lg:px-6 lg:pb-5">
+            <div className="shrink-0 border-t border-white/[0.05] px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-5">
               {a.foyer && (
                 <div className="mb-2.5 flex items-center gap-2 px-1">
                   <span className="text-[12px] text-ink-3">À propos de</span>
@@ -231,7 +231,7 @@ export function AssistantPanel() {
                   onKeyDown={onKeyDown}
                   placeholder={ready || !a.provider ? "Pose ta question…" : "Assistant indisponible"}
                   disabled={!!a.provider && !ready}
-                  className="max-h-40 min-h-10 flex-1 resize-none bg-transparent py-2 text-[16px] leading-6 text-ink outline-none placeholder:text-ink-3 disabled:opacity-60 lg:text-[15px]"
+                  className="max-h-40 min-h-10 flex-1 resize-none bg-transparent py-2 text-[16px] leading-6 text-ink outline-none placeholder:text-ink-3 disabled:opacity-60 pointer-fine:text-[15px]"
                 />
                 {a.busy ? (
                   <button type="button" onClick={a.stop} aria-label="Arrêter la réponse" className="grid size-10 shrink-0 place-items-center rounded-full bg-white/[0.08] text-ink transition-colors hover:bg-white/[0.12]">
@@ -249,7 +249,7 @@ export function AssistantPanel() {
                 )}
               </form>
               <p className="mt-2.5 px-1 text-[11.5px] leading-snug text-ink-3">
-                L'IA peut se tromper : vérifie avant d'agir.{a.provider?.ready ? ` Les données consultées sont transmises à ${a.provider.kind === "claude" ? "Anthropic (Claude)" : a.provider.label}.` : ""}
+                L'IA peut se tromper : vérifie avant d'agir.{a.provider?.ready ? ` Les données consultées sont transmises à ${a.provider.kind === "claude" ? "Anthropic (Claude)" : a.provider.label}.` : ""}
               </p>
             </div>
             <p role="status" aria-live="polite" className="sr-only">
@@ -266,9 +266,9 @@ function Empty({ foyer, provider, onPick }: { foyer: Foyer | null; provider: Pro
   const off = provider && !provider.ready;
   return (
     <div className="flex min-h-full flex-col justify-end">
-      <p className="text-[28px] leading-tight font-light tracking-[-0.03em] text-ink">Bonjour {utilisateur.prenom}.</p>
+      <p className="opsz-32 text-[28px] leading-tight font-light tracking-[-0.03em] text-ink">Bonjour {utilisateur.prenom}.</p>
       <p className="mt-2 max-w-[34ch] text-[14.5px] leading-relaxed text-ink-2">
-        {foyer ? `Une question sur ${foyer.prenom}\u00a0? ` : ""}Je réponds à partir des données du cabinet : foyers, pièces, échéances, rendez-vous.
+        {foyer ? `Une question sur ${foyer.prenom}\u00a0? ` : ""}Je réponds à partir des données du cabinet : foyers, pièces, échéances, rendez-vous.
       </p>
       {off ? (
         <div className="mt-6 flex items-start gap-3 rounded-2xl bg-white/[0.025] px-4 py-3.5 text-[13.5px] leading-relaxed text-ink-2 hairline">
@@ -285,7 +285,7 @@ function Empty({ foyer, provider, onPick }: { foyer: Foyer | null; provider: Pro
                 onClick={() => onPick(q)}
                 className="group flex w-full items-center gap-3 rounded-2xl bg-white/[0.02] px-4 py-3 text-left text-[14px] leading-snug text-ink-2 hairline transition-colors duration-300 hover:bg-white/[0.05] hover:text-ink disabled:opacity-50"
               >
-                <span className="flex-1">{q}</span>
+                <span className="flex-1 text-balance">{q}</span>
                 <ArrowUpRight size={14} className="shrink-0 text-ink-3 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-px group-hover:text-gold" aria-hidden="true" />
               </button>
             </li>
@@ -315,7 +315,7 @@ function AssistantMsg({ m, onLink, onRetry }: { m: Msg; onLink: () => void; onRe
       <SparkBadge size={28} className="mt-0.5" />
       <div className="min-w-0 flex-1">
         <span className="sr-only">Réponse d'ORBE : </span>
-        {m.steps.length > 0 && (pending ? <Steps steps={m.steps} /> : <p className="mb-2 text-[12px] leading-snug text-ink-3">Consulté : {m.steps.join(" · ")}</p>)}
+        {m.steps.length > 0 && (pending ? <Steps steps={m.steps} /> : <p className="mb-2 text-[12px] leading-snug text-ink-3">Consulté : {m.steps.join(" · ")}</p>)}
         {m.text ? <Markdown text={m.text} onLink={onLink} /> : pending ? <Thinking /> : null}
         {m.state === "stopped" && <p className="mt-2 text-[12px] text-ink-3">Réponse interrompue.</p>}
         {m.state === "error" && (

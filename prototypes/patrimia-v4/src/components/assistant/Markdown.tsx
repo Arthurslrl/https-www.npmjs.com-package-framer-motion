@@ -83,14 +83,23 @@ export function parseBlocks(src: string): Block[] {
 
 /* ---------- En ligne : **gras**, *italique*, `code`, [texte](#lien) ---------- */
 
-const TOKEN = /(\*\*([^*]+)\*\*|__([^_]+)__|\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`|(?<![\w*])\*([^*\n]+)\*(?!\w)|(?<![\w_])_([^_\n]+)_(?![\w_]))/g;
+const TOKEN = /(\*\*([^*]+)\*\*|__([^_]+)__|\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`|\*([^*\n]+)\*(?!\w)|_([^_\n]+)_(?![\w_]))/g;
 
 function inline(text: string, onLink?: () => void, key = ""): ReactNode[] {
   const out: ReactNode[] = [];
   let last = 0;
   let n = 0;
-  for (const m of text.matchAll(TOKEN)) {
-    const at = m.index ?? 0;
+  const re = new RegExp(TOKEN);
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    const at = m.index;
+    // « 3*4*5 » ou « nom_du_champ » n'est pas de l'italique. Le contrôle se fait ici, et non par une
+    // assertion arrière dans l'expression : Safari ne la comprend que depuis la version 16.4, et une
+    // seule suffit à empêcher tout le fichier de se charger sur un iPad plus ancien.
+    const before = text.charAt(at - 1);
+    if ((m[7] && /[\w*]/.test(before)) || (m[8] && /\w/.test(before))) {
+      re.lastIndex = at + 1;
+      continue;
+    }
     if (at > last) out.push(text.slice(last, at));
     const k = key + "-" + n++;
     if (m[2] || m[3]) out.push(<strong key={k} className="font-medium text-ink">{inline(m[2] ?? m[3], onLink, k)}</strong>);
@@ -111,8 +120,12 @@ function inline(text: string, onLink?: () => void, key = ""): ReactNode[] {
   return out;
 }
 
+/** Le modèle écrit souvent une espace simple devant « : ; ? ! % » : elle devient insécable, pour que
+    la ponctuation ne tombe jamais seule en début de ligne. */
+const nbsp = (s: string) => s.replace(/([\p{L}\d)»"*'’]) (?=[:;?!»%€](?:[\s*]|$))/gu, "$1\u00a0").replace(/« /g, "«\u00a0");
+
 export function Markdown({ text, onLink }: { text: string; onLink?: () => void }) {
-  const blocks = parseBlocks(text);
+  const blocks = parseBlocks(nbsp(text));
   return (
     <div className="flex flex-col gap-3 text-[14.5px] leading-[1.65] text-ink [overflow-wrap:anywhere]">
       {blocks.map((b, i) => {
@@ -185,7 +198,7 @@ export function plainText(src: string): string {
     .replace(/```[^\n]*\n?/g, "")
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1")
     .replace(/\*\*([^*]+)\*\*|__([^_]+)__/g, (_, a, b) => a ?? b)
-    .replace(/(?<![\w*])\*([^*\n]+)\*(?!\w)/g, "$1")
+    .replace(/(^|[^\w*])\*([^*\n]+)\*(?!\w)/g, "$1$2")
     .replace(/`([^`]+)`/g, "$1")
     .replace(/^\s*#{1,4}\s+/gm, "")
     .replace(/^\s*[*•]\s+/gm, "- ")
