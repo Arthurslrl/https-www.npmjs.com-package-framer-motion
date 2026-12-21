@@ -167,7 +167,7 @@ export function AssistantPanel() {
                 <SparkBadge size={38} />
                 <div className="min-w-0 flex-1">
                   <h2 id="ai-title" className="truncate text-[17px] font-medium tracking-[-0.01em] text-ink">
-                    Demander à ORBE
+                    Demander à <span translate="no">ORBE</span>
                   </h2>
                   <p className="truncate text-[12.5px] text-ink-3">
                     <StatusLine p={a.provider} />
@@ -217,7 +217,7 @@ export function AssistantPanel() {
               )}
               <form onSubmit={onSubmit} className="flex items-end gap-2 rounded-[22px] bg-white/[0.035] p-1.5 pl-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] transition-shadow duration-300 focus-within:shadow-[inset_0_0_0_1px_rgb(201_168_108/0.55)]">
                 <label htmlFor="ai-input" className="sr-only">
-                  Ta question à ORBE
+                  Ta question à <span translate="no">ORBE</span>
                 </label>
                 <textarea
                   id="ai-input"
@@ -389,7 +389,7 @@ function Thinking() {
           ),
         )}
       </span>
-      ORBE réfléchit…
+      <span translate="no">ORBE</span> réfléchit…
     </p>
   );
 }

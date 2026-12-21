@@ -1,9 +1,13 @@
-# Patrimia v4
+# ORBE (v4)
 
-Application pour cabinets de gestion de patrimoine (CGP) : suivi des foyers,
+ORBE est une application pour cabinets de gestion de patrimoine (CGP) : suivi des foyers,
 de leur patrimoine et de la conformité des dossiers, avec un assistant IA
-(« Demander à Patrimia ») qui répond à partir des données du cabinet.
+(« Demander à ORBE ») qui répond à partir des données du cabinet.
 Mode sombre uniquement, mobile et ordinateur.
+
+Le produit s'appelait Patrimia pendant sa conception : les dossiers et noms
+techniques (`patrimia-v4`, clé de stockage `patrimia-v4-demo`) gardent ce nom
+pour ne rien casser.
 
 La v3 (`../patrimia-v3`) reste intacte et garde les fonctions avancées
 (palette de commandes, journal, réglages). La v4 est une refonte visuelle
@@ -26,6 +30,27 @@ complète, construite à part.
 - Peu de texte : chaque écran commence par une phrase de synthèse, puis des
   graphiques ; le détail vient ensuite.
 
+## Marque ORBE
+
+Fichiers fournis dans le pack de marque, affichés tels quels en `<img>` (ratio
+d'origine, sans filtre, sans halo ni ombre) :
+
+| Fichier | Usage |
+| --- | --- |
+| `src/assets/brand/orbe-logo.svg` | Logo complet, barre latérale (36 px de haut) |
+| `src/assets/brand/orbe-symbol.svg` | Symbole seul : en-tête mobile (32 px), icône d'onglet |
+| `src/assets/brand/orbe-logo-dark.svg` | Variante pour fond clair (mot en `#17231E`), pas encore utilisée |
+| `public/apple-touch-icon.png` | Icône d'application (écran d'accueil iPhone), symbole sur fond `#0C0C0D` |
+
+- Le mot « ORBE » du logo fourni était du texte en police Inter : sur un
+  ordinateur sans Inter, il se serait affiché en Arial. Il est converti en
+  contours (Inter Medium, 190 px, interlettrage 20), au pixel près du rendu
+  d'origine. Les fichiers originaux du pack sont gardés dans `brand/orbe/`.
+- L'accent de l'interface reste l'or `#C9A86C` (choix validé) ; le vert du logo
+  ne remplace pas les couleurs de l'app.
+- Dans les textes, le nom s'écrit ORBE en capitales et est marqué
+  `translate="no"` pour que la traduction automatique ne le change pas en « Orb ».
+
 ## Ce qui est réel et ce qui est simulé
 
 | Élément | Statut |
@@ -33,7 +58,7 @@ complète, construite à part.
 | 24 foyers, actifs, pièces, échéances, signaux | Données fictives reprises de la v3 (`npm run data`) |
 | Courbes d'évolution (encours, patrimoine, foyers) | **Historique simulé**, signalé sur chaque graphique ; la courbe finit sur le chiffre réel du jeu de données |
 | Boutons d'action (« Envoyer au client », « Planifier le bilan »…) | **Simulés** : ils marquent la priorité comme traitée dans ce navigateur (`localStorage`), rien n'est envoyé |
-| Assistant IA « Demander à Patrimia » | **Réel** : vraies réponses d'un modèle (Mistral AI sur le site, Claude dans l'artefact claude.ai), calculées sur les données affichées |
+| Assistant IA « Demander à ORBE » | **Réel** : vraies réponses d'un modèle (Mistral AI sur le site, Claude dans l'artefact claude.ai), calculées sur les données affichées |
 | Mails rédigés par l'assistant | Brouillons à copier : l'assistant n'envoie rien et ne modifie aucune donnée |
 | Connexion des utilisateurs, envoi d'e-mails | Absents. Aucun faux back-end |
 
@@ -50,9 +75,9 @@ complète, construite à part.
 | `#conformite` | Conformité : taux, échéances par mois, état par pièce, liste par criticité |
 | `#insights` | Insights : constats chiffrés et signaux regroupés par thème |
 | Plus | Panneau : opérations en cours, équipe, à propos, réinitialisation |
-| Ctrl K / ⌘ K | Assistant « Demander à Patrimia » (aussi : barre latérale, bouton « Demander » de l'en-tête mobile et de la fiche client) |
+| Ctrl K / ⌘ K | Assistant « Demander à ORBE » (aussi : barre latérale, bouton « Demander » de l'en-tête mobile et de la fiche client) |
 
-## Assistant IA « Demander à Patrimia »
+## Assistant IA « Demander à ORBE »
 
 Un panneau de conversation (à droite sur ordinateur, en feuille sur mobile).
 On pose une question en français ; l'assistant consulte les données du cabinet
@@ -102,6 +127,7 @@ réponses), `netlify/functions/chat.mts` (serveur).
 
 ```
 src/
+  assets/brand/           Logo, symbole et variante foncée ORBE
   styles/index.css        Design system : couleurs, rayons, typo, utilitaires
   lib/                    Formatage, séries simulées, routeur, état, animations
   data/
@@ -117,6 +143,8 @@ src/
   components/assistant/   Panneau de conversation, affichage des réponses
 netlify/functions/chat.mts  Serveur de l'assistant (/api/chat → Mistral AI)
 scripts/export-data.mjs   Régénère snapshot.json depuis la v3
+brand/orbe/               Fichiers d'origine du pack de marque (référence)
+public/                   Icône d'application
 ```
 
 Chaque composant commence par un commentaire qui explique le choix de design.
@@ -210,6 +238,12 @@ Variables facultatives :
   modèle jamais interprété comme HTML, arrêt, nouvel essai, limite de débit,
   boucle d'outils bornée, mobile, site sans clé) ; 12 contrôles de la voie
   Claude (artefact simulé) ; axe-core : 0 violation sur le panneau.
+- Marque ORBE : 32 contrôles (titre, description, balises de partage, favicon,
+  logo chargé au bon ratio sans filtre, symbole sur mobile à 393 et 320 px sans
+  débordement, aucune mention de l'ancien nom dans les 6 écrans ni dans
+  l'assistant, y compris pour les lecteurs d'écran) ; logo vectorisé comparé au
+  logo d'origine (0,06 % de pixels différents, contre 5,4 % avec Arial) ;
+  fichier unique : logo affiché hors ligne, aucune requête externe.
 
 ## Limites connues
 
@@ -220,3 +254,6 @@ Variables facultatives :
 - Assistant : pas encore testé avec une vraie clé Mistral (seulement avec un
   faux Mistral qui imite son format de réponse). Les limites exactes de
   l'offre gratuite ne sont pas publiées.
+- Pas d'image d'aperçu pour les partages (og:image) : il faut l'adresse
+  définitive du site. Pas de page de connexion ni de fond clair, donc la
+  variante foncée du logo n'est pas encore utilisée.
