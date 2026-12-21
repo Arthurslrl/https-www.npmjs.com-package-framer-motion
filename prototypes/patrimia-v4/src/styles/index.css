@@ -186,14 +186,6 @@
   }
 }
 
-/* Recharts : on neutralise le contour de focus carré du SVG, le focus est
-   porté par nos propres éléments. */
-.recharts-wrapper:focus,
-.recharts-surface:focus,
-.recharts-wrapper *:focus {
-  outline: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

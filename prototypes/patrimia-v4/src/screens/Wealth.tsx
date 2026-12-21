@@ -55,11 +55,11 @@ export function Wealth() {
         </p>
       </PageHead>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
-        <Reveal className="lg:col-span-7">
+      <div className="grid grid-cols-1 gap-4 @4xl/page:grid-cols-12 lg:gap-5">
+        <Reveal className="@4xl/page:col-span-7">
           <Card className="h-full" coreClassName="flex h-full flex-col p-6 sm:p-8">
-            <div className="flex items-center gap-3">
-              <Eyebrow>Patrimoine net suivi</Eyebrow>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <Eyebrow as="h2">Patrimoine net suivi</Eyebrow>
               <SimTag />
             </div>
             <div className="mt-5">
@@ -74,10 +74,10 @@ export function Wealth() {
           </Card>
         </Reveal>
 
-        <Reveal className="lg:col-span-5" delay={0.06}>
+        <Reveal className="@4xl/page:col-span-5" delay={0.06}>
           <Card className="h-full" coreClassName="flex h-full flex-col p-6 sm:p-8">
-            <Eyebrow>Composition des actifs</Eyebrow>
-            <div className="mt-8 flex flex-1 flex-col items-center justify-center gap-8">
+            <Eyebrow as="h2">Composition des actifs</Eyebrow>
+            <div className="@container mt-8 flex flex-1 flex-col items-center justify-center gap-8">
               <Donut
                 slices={slices}
                 size={208}
@@ -93,7 +93,7 @@ export function Wealth() {
                   </div>
                 )}
               />
-              <ul className="grid w-full grid-cols-1 gap-x-6 gap-y-1 min-[440px]:grid-cols-2">
+              <ul className="grid w-full grid-cols-1 gap-x-6 gap-y-1 @sm:grid-cols-2">
                 {slices.map((s) => (
                   <li key={s.key}>
                     <button
@@ -116,13 +116,14 @@ export function Wealth() {
         </Reveal>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start lg:gap-5">
-        <Reveal className="lg:col-span-7">
-          <Card coreClassName="p-6 sm:p-8">
-            <Eyebrow>Par support</Eyebrow>
+      {/* Deux cartes de même hauteur, puis une carte pleine largeur : aucun vide en bas de colonne. */}
+      <div className="grid grid-cols-1 gap-4 @4xl/page:grid-cols-12 lg:gap-5">
+        <Reveal className="@4xl/page:col-span-7">
+          <Card className="h-full" coreClassName="h-full p-6 sm:p-8">
+            <Eyebrow as="h2">Par support</Eyebrow>
             <ul className="mt-6 flex flex-col gap-4">
               {byType.map((t) => (
-                <li key={t.type} className="grid grid-cols-[minmax(0,140px)_minmax(0,1fr)_72px] items-center gap-4">
+                <li key={t.type} className="grid grid-cols-[134px_minmax(0,1fr)_62px] items-center gap-3 sm:grid-cols-[140px_minmax(0,1fr)_72px] sm:gap-4">
                   <span className="truncate text-[13.5px] text-ink-2">{t.label}</span>
                   <span className="h-2 rounded-full bg-white/[0.035]">
                     <span className="block h-full rounded-full" style={{ width: (t.montant / maxType) * 100 + "%", background: familleColor(t.famille) }} />
@@ -134,46 +135,50 @@ export function Wealth() {
           </Card>
         </Reveal>
 
-        <div className="flex flex-col gap-4 lg:col-span-5 lg:gap-5">
-          <Reveal delay={0.06}>
-            <Card coreClassName="p-6 sm:p-8">
-              <Eyebrow>Établissements</Eyebrow>
-              <p className="mt-4 text-[15.5px] leading-relaxed text-ink-2">
-                <span className="text-ink">{byEtab[0]?.etab}</span> porte <span className="num text-ink">{pct(byEtab[0] ? byEtab[0].m / finTotal : 0, 0)}</span> des avoirs financiers.
-              </p>
-              <ul className="mt-6 flex flex-col gap-3">
-                {byEtab.map((e) => (
-                  <li key={e.etab} className="grid grid-cols-[minmax(0,1fr)_88px_40px] items-center gap-3">
-                    <span className="truncate text-[13.5px] text-ink-2">{e.etab}</span>
-                    <span className="h-1.5 rounded-full bg-white/[0.035]">
-                      <span className="block h-full rounded-full bg-c2" style={{ width: (e.m / byEtab[0].m) * 100 + "%" }} />
-                    </span>
-                    <span className="num text-right text-[12.5px] text-ink-3">{pct(e.m / finTotal, 0)}</span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <Card coreClassName="p-6 sm:p-8">
-              <Eyebrow>Concentration</Eyebrow>
+        <Reveal delay={0.06} className="@4xl/page:col-span-5">
+          <Card className="h-full" coreClassName="flex h-full flex-col p-6 sm:p-8">
+            <Eyebrow as="h2">Établissements</Eyebrow>
+            <p className="mt-4 text-[15.5px] leading-relaxed text-ink-2">
+              <span className="text-ink">{byEtab[0]?.etab}</span> porte <span className="num text-ink">{pct(byEtab[0] ? byEtab[0].m / finTotal : 0, 0)}</span> des avoirs financiers.
+            </p>
+            <ul className="mt-6 flex flex-1 flex-col justify-between gap-3">
+              {byEtab.map((e) => (
+                <li key={e.etab} className="grid grid-cols-[minmax(0,1.6fr)_minmax(24px,1fr)_40px] items-center gap-3">
+                  <span className="min-w-0 text-[13.5px] leading-snug text-ink-2">{e.etab}</span>
+                  <span className="h-1.5 rounded-full bg-white/[0.035]">
+                    <span className="block h-full rounded-full bg-c2" style={{ width: (e.m / byEtab[0].m) * 100 + "%" }} />
+                  </span>
+                  <span className="num text-right text-[12.5px] text-ink-3">{pct(e.m / finTotal, 0)}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </Reveal>
+
+        <Reveal delay={0.1} className="@4xl/page:col-span-12">
+          <Card coreClassName="grid grid-cols-1 gap-5 p-6 sm:p-8 @4xl/page:grid-cols-12 @4xl/page:gap-8">
+            <div className="@4xl/page:col-span-4">
+              <Eyebrow as="h2">Concentration</Eyebrow>
               <p className="mt-4 text-[15.5px] leading-relaxed text-ink-2">
                 Les trois premiers foyers pèsent <span className="num text-ink">{pct(top3Share, 0)}</span> du patrimoine suivi.
               </p>
-              <ul className="mt-5 flex flex-col">
-                {topFoyers.map((c) => (
-                  <li key={c.id}>
-                    <a href={href.client(c.id)} className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-white/[0.03]">
-                      <span className="flex-1 truncate text-[14px] text-ink">{c.nom}</span>
-                      <span className="num text-[13.5px] text-ink-2">{eurShort(c.net)}</span>
-                      <ArrowUpRight size={14} className="text-ink-3 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-px" aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          </Reveal>
-        </div>
+            </div>
+            <ul className="flex flex-col @4xl/page:col-span-8">
+              {topFoyers.map((c) => (
+                <li key={c.id}>
+                  <a href={href.client(c.id)} className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-white/[0.03] @2xl/page:gap-4">
+                    <span className="min-w-0 flex-1 text-[14px] leading-snug text-ink @2xl/page:w-[160px] @2xl/page:flex-none">{c.nom}</span>
+                    <span className="hidden h-2 flex-1 rounded-full bg-white/[0.035] @2xl/page:block" aria-hidden="true">
+                      <span className="block h-full rounded-full bg-white/30" style={{ width: (c.net / topFoyers[0].net) * 100 + "%" }} />
+                    </span>
+                    <span className="num text-right text-[13.5px] text-ink-2 @2xl/page:w-[72px]">{eurShort(c.net)}</span>
+                    <ArrowUpRight size={14} className="shrink-0 text-ink-3 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-px" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </Reveal>
       </div>
     </div>
   );

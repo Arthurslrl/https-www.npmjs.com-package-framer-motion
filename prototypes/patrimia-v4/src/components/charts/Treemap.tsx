@@ -3,10 +3,10 @@
    Algorithme "squarified" (Bruls, Huizing, van Wijk) : des tuiles proches du carré,
    donc des surfaces comparables à l'œil. Chaque tuile est un vrai lien, au clavier aussi. */
 import { motion } from "framer-motion";
-import { useLayoutEffect, useRef, useState } from "react";
 import { STATUTS, type Client } from "../../data/model";
 import { eurShort } from "../../lib/format";
 import { href } from "../../lib/router";
+import { useSize } from "../../lib/useSize";
 import { EASE } from "../../lib/motion";
 import { STATUT_ICON } from "../ui/primitives";
 
@@ -55,22 +55,8 @@ export function squarify(values: number[], box: Rect): Rect[] {
   return out;
 }
 
-function useWidth<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [w, setW] = useState(0);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => setW(Math.round(e.contentRect.width)));
-    ro.observe(el);
-    setW(el.getBoundingClientRect().width);
-    return () => ro.disconnect();
-  }, []);
-  return [ref, w] as const;
-}
-
 export function ClientTreemap({ items, height }: { items: Client[]; height: number }) {
-  const [ref, width] = useWidth<HTMLDivElement>();
+  const [ref, { w: width }] = useSize<HTMLDivElement>();
   const list = items.filter((c) => c.net > 0).sort((a, b) => b.net - a.net);
   const rects = width ? squarify(list.map((c) => c.net), { x: 0, y: 0, w: width, h: height }) : [];
   const G = 3; // demi-espacement entre tuiles

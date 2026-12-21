@@ -11,7 +11,7 @@ import { clients, inSegment, segmentCounts, SEGMENTS, STATUT_ORDER, STATUTS, tot
 import { eurShort, num, plural } from "../lib/format";
 import { EASE, Reveal } from "../lib/motion";
 import { PageHead } from "../components/layout/Shell";
-import { Card, Eyebrow, STATUT_ICON } from "../components/ui/primitives";
+import { cx, Card, Eyebrow, STATUT_ICON } from "../components/ui/primitives";
 import { Segmented } from "../components/ui/Segmented";
 import { ClientRow } from "../components/ClientRow";
 import { ClientTreemap } from "../components/charts/Treemap";
@@ -77,22 +77,23 @@ export function Clients() {
       </PageHead>
 
       {/* ---------- Filtres ---------- */}
-      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-3 @4xl/page:flex-row @4xl/page:items-center @4xl/page:justify-between">
         <div className="-mx-5 overflow-x-auto px-5 scrollbar-none sm:mx-0 sm:px-0">
           <Segmented label="Filtrer les foyers" value={seg} onChange={setSeg} options={SEGMENTS.map((s) => ({ ...s, count: segmentCounts[s.key] }))} />
         </div>
         <div className="flex items-center gap-2">
-          <label className="relative flex h-11 min-w-0 flex-1 items-center rounded-full bg-white/[0.025] hairline transition-shadow focus-within:shadow-[inset_0_0_0_1px_rgb(201_168_108/0.5)] md:w-64 md:flex-none">
+          <label className="relative flex h-11 min-w-0 flex-1 items-center rounded-full bg-white/[0.025] hairline transition-shadow focus-within:shadow-[inset_0_0_0_1px_rgb(201_168_108/0.5)] @4xl/page:w-64 @4xl/page:flex-none">
             <MagnifyingGlass size={16} className="absolute left-4 text-ink-3" aria-hidden="true" />
             <span className="sr-only">Rechercher un foyer</span>
             <input
               type="search"
+              name="recherche"
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Nom, ville, métier…"
               autoComplete="off"
               spellCheck={false}
-              className="h-full w-full min-w-0 rounded-full bg-transparent pr-10 pl-10 text-[16px] text-ink outline-none placeholder:text-ink-3 md:text-[14px]"
+              className={cx("h-full w-full min-w-0 rounded-full bg-transparent pl-10 text-[16px] text-ink outline-none text-ellipsis placeholder:text-ink-3 md:text-[14px]", q ? "pr-10" : "pr-4")}
             />
             {q && (
               <button type="button" onClick={() => setQ("")} aria-label="Effacer la recherche" className="absolute right-1.5 grid size-8 place-items-center rounded-full text-ink-3 hover:bg-white/[0.06] hover:text-ink">
@@ -101,9 +102,11 @@ export function Clients() {
             )}
           </label>
           {view === "liste" && (
-            <label className="relative flex h-11 shrink-0 items-center rounded-full bg-white/[0.025] hairline">
+            <label className="relative flex h-11 shrink-0 items-center rounded-full bg-white/[0.025] hairline transition-shadow focus-within:shadow-[inset_0_0_0_1px_rgb(201_168_108/0.5)] hover:bg-white/[0.045]">
               <span className="sr-only">Trier par</span>
               <select
+                name="tri"
+                autoComplete="off"
                 value={sort}
                 onChange={(e) => setSort(e.target.value as Sort)}
                 className="h-full appearance-none rounded-full bg-transparent pr-9 pl-4 text-[14px] text-ink-2 outline-none [&>option]:bg-surface-2"
@@ -142,10 +145,10 @@ export function Clients() {
         ) : view === "liste" ? (
           <motion.div key="liste" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease: EASE }}>
             <Card coreClassName="px-2 py-2 sm:px-3">
-              <div aria-hidden="true" className="hidden grid-cols-[auto_minmax(0,1.5fr)_112px_minmax(120px,0.8fr)_150px_20px] gap-x-4 px-4 pt-4 pb-2 md:grid">
+              <div aria-hidden="true" className="hidden grid-cols-[auto_minmax(0,1.5fr)_minmax(120px,0.8fr)_150px_20px] gap-x-4 px-4 pt-4 pb-2 @2xl/page:grid @3xl/page:grid-cols-[auto_minmax(0,1.5fr)_112px_minmax(120px,0.8fr)_150px_20px]">
                 <span className="w-11" />
                 <span className="eyebrow">Foyer</span>
-                <span className="eyebrow">12 mois</span>
+                <span className="eyebrow hidden @3xl/page:block">12 mois</span>
                 <span className="eyebrow text-right">Patrimoine net</span>
                 <span className="eyebrow">Conformité</span>
                 <span />
@@ -168,10 +171,10 @@ export function Clients() {
             <p className="mt-4 px-1 text-[12px] text-ink-3">Mini-courbes et variations sur 12 mois : historique simulé.</p>
           </motion.div>
         ) : (
-          <motion.div key="repartition" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease: EASE }} className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
-            <Card className="lg:col-span-8" coreClassName="p-4 sm:p-5">
+          <motion.div key="repartition" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease: EASE }} className="grid grid-cols-1 gap-4 @4xl/page:grid-cols-12 lg:gap-5">
+            <Card className="@4xl/page:col-span-8" coreClassName="p-4 sm:p-5">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-1">
-                <Eyebrow>Surface : patrimoine net · Teinte : statut</Eyebrow>
+                <Eyebrow as="h2">Surface : patrimoine net · Teinte : statut</Eyebrow>
                 <ul className="flex flex-wrap gap-x-4 gap-y-1">
                   {STATUT_ORDER.map((k) => {
                     const I = STATUT_ICON[k];
@@ -197,10 +200,10 @@ export function Clients() {
               )}
             </Card>
 
-            <div className="flex flex-col gap-4 lg:col-span-4 lg:gap-5">
+            <div className="flex flex-col gap-4 @4xl/page:col-span-4 lg:gap-5">
               <Reveal>
                 <Card coreClassName="p-6">
-                  <Eyebrow>Par statut</Eyebrow>
+                  <Eyebrow as="h2">Par statut</Eyebrow>
                   <ul className="mt-5 flex flex-col gap-5">
                     {STATUT_ORDER.map((k) => {
                       const cs = list.filter((c) => c.statut === k);
@@ -235,7 +238,7 @@ export function Clients() {
               </Reveal>
               <Reveal delay={0.06}>
                 <Card coreClassName="p-6">
-                  <Eyebrow>Par tranche de patrimoine</Eyebrow>
+                  <Eyebrow as="h2">Par tranche de patrimoine</Eyebrow>
                   <ul className="mt-5 flex flex-col gap-3.5">
                     {TRANCHES.map((t) => {
                       const n = list.filter((c) => t.test(c.net)).length;

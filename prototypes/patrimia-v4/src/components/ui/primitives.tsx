@@ -23,18 +23,20 @@ export function Card({ children, className, coreClassName, as: As = "div", ...re
   );
 }
 
-export function Eyebrow({ children, className, id }: { children: ReactNode; className?: string; id?: string }) {
+/** Sur-titre. Quand il nomme une carte, le passer en h2 ou h3 : même dessin, mais la page
+    garde un plan lisible par les lecteurs d'écran et les moteurs de recherche. */
+export function Eyebrow({ children, className, id, as: As = "p" }: { children: ReactNode; className?: string; id?: string; as?: "p" | "h2" | "h3" }) {
   return (
-    <p className={cx("eyebrow", className)} id={id}>
+    <As className={cx("eyebrow", className)} id={id}>
       {children}
-    </p>
+    </As>
   );
 }
 
 /** Petite étiquette "historique simulé" : elle voyage avec le graphique, pas dans une note à part. */
 export function SimTag({ className }: { className?: string }) {
   return (
-    <span className={cx("inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] text-ink-3 hairline", className)}>
+    <span className={cx("inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] whitespace-nowrap text-ink-3 hairline", className)}>
       <span aria-hidden="true" className="size-1 rounded-full bg-ink-3" />
       Historique simulé
     </span>

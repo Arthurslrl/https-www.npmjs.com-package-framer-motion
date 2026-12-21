@@ -22,6 +22,9 @@ complète, construite à part.
   les courbes. **Émeraude** uniquement pour ce qui va bien (hausse, pièce à jour).
 - Cartes « double cadre » (un plateau et son insert), grands rayons, beaucoup
   d'espace. Grille asymétrique 8/4 à partir de 1280 px, une colonne sur mobile.
+- Les grilles se règlent sur la **largeur réelle du contenu** (`@container/page`),
+  pas sur celle de l'écran : la barre latérale prend 248 px, et c'est ce qui
+  faisait se chevaucher des éléments entre 1024 et 1180 px.
 - Inter variable (demandée dans le brief), chiffres tabulaires, gros chiffres en
   graisse fine.
 - Icônes Phosphor en trait fin. Mouvements lents et amortis (courbe
@@ -129,22 +132,25 @@ réponses), `netlify/functions/chat.mts` (serveur).
 src/
   assets/brand/           Logo, symbole et variante foncée ORBE
   styles/index.css        Design system : couleurs, rayons, typo, utilitaires
-  lib/                    Formatage, séries simulées, routeur, état, animations
+  lib/                    Formatage, séries simulées, routeur, état, animations,
+                          graduations (scale.ts), titres (titles.ts), retour à la
+                          position de lecture (place.ts)
   data/
     snapshot.json         Données fictives exportées de la v3
     model.ts              Types, agrégats, files de priorités
   components/
     ui/                   Primitives : Card, StatusPill, Button, Segmented, Sheet, Toast
-    charts/               AreaTrend (Recharts), Sparkline, Ring, StackBar, Donut, Treemap
+    charts/               AreaTrend, Sparkline, Ring, StackBar, Donut, Treemap (SVG maison)
     layout/Shell.tsx      Barre latérale, barre d'onglets mobile, en-têtes
     KpiCard, ClientRow, PriorityCard, DocStrip, Timeline
   screens/                Un fichier par écran
   lib/assistant/           Assistant IA : consignes, outils, boucle, état
   components/assistant/   Panneau de conversation, affichage des réponses
 netlify/functions/chat.mts  Serveur de l'assistant (/api/chat → Mistral AI)
+build/seo.ts              Balises SEO, robots.txt et sitemap.xml écrits à la construction
 scripts/export-data.mjs   Régénère snapshot.json depuis la v3
 brand/orbe/               Fichiers d'origine du pack de marque (référence)
-public/                   Icône d'application
+public/                   Icône d'application, image de partage (og.png), page 404
 ```
 
 Chaque composant commence par un commentaire qui explique le choix de design.
@@ -207,6 +213,42 @@ Variables facultatives :
 | `MISTRAL_MODEL` | Modèle utilisé (par défaut `mistral-medium-latest` ; `mistral-small-latest` est plus rapide, `mistral-large-latest` plus fin) |
 | `ALLOWED_ORIGINS` | Autres adresses autorisées à appeler `/api/chat`, séparées par des virgules (par défaut : le site lui-même) |
 
+## Référencement (SEO)
+
+Tout est écrit à la construction par `build/seo.ts`, à partir de l'adresse du
+site. Netlify la fournit seul (variable `URL`) ; pour une autre adresse, définir
+`SITE_URL` (par exemple `https://www.mon-domaine.fr`). Sans adresse connue,
+rien n'est inventé : les balises qui en ont besoin sont omises.
+
+| Élément | Où |
+| --- | --- |
+| Titre (58 caractères) et description (149 caractères) | `index.html` |
+| Titre de l'onglet par écran (« Clients · ORBE ») | `src/lib/titles.ts` |
+| Adresse canonique, Open Graph, Twitter, image 1200 × 630 | `build/seo.ts`, `public/og.png` |
+| Données structurées WebSite et SoftwareApplication, sans prix ni avis | `build/seo.ts` |
+| `robots.txt`, `sitemap.xml` | générés dans `dist/` |
+| Page 404 (vraie erreur 404, non indexée) | `public/404.html` |
+| Contenu lisible sans JavaScript | `<noscript>` de `index.html` |
+
+**Limite de fond** : les écrans sont des ancres (`#clients`), donc Google ne voit
+qu'une seule page. C'est normal pour une application, mais cela ne suffit pas pour
+attirer des visiteurs : il faudra une page de présentation publique, avec sa
+propre adresse. Le jour où l'application contient de vraies données, elle doit
+passer derrière une connexion et ne plus être indexée.
+
+Après la mise en ligne : ajouter le site dans Google Search Console et y envoyer
+`sitemap.xml`.
+
+## Sécurité et vitesse
+
+- En-têtes dans `netlify.toml` : politique de contenu stricte (aucun script
+  extérieur), pas d'affichage dans le cadre d'un autre site, cache d'un an pour les
+  fichiers dont le nom change à chaque version.
+- L'assistant est limité à 60 requêtes par minute et par visiteur (une question
+  en fait 2 ou 3), pour protéger le quota Mistral.
+- Lighthouse sur mobile (réseau lent simulé, médiane de 3 mesures) : 95/100,
+  premier affichage 0,8 s, contenu principal 2,5 s, 277 Ko. Ordinateur : 100/100.
+
 ### Avant d'y mettre de vrais clients
 
 - **Données personnelles** : les questions et les données consultées pour y
@@ -226,7 +268,12 @@ Variables facultatives :
 - TypeScript strict sans erreur ; deux builds de production sans erreur.
 - axe-core (WCAG 2.1 AA) : 0 violation sur les 8 routes, le panneau Plus et la
   vue Répartition, à 1440 px et 393 px.
-- Aucun débordement horizontal à 393, 768, 1024, 1280 et 1440 px.
+- Mise en page : 77 combinaisons écran × largeur (320 à 1440 px et plus) sans
+  chevauchement, texte écrasé ni débordement ; aucun texte coupé de 320 à 1440 px.
+- SEO, sécurité et graphiques : 54 contrôles (balises, titres, plan des titres,
+  robots, sitemap, 404, en-têtes, affichage sans JavaScript, étiquettes de la courbe).
+- Retour en arrière : 44 contrôles (position, filtres, focus, actualisation), sur
+  ordinateur, mobile et fichier unique.
 - Parcours clavier et souris : lien d'évitement, focus sur le titre à chaque
   changement de page, panneau qui garde le focus et se ferme avec Échap,
   action puis annulation, filtres, recherche vide, retour navigateur, page 404.
@@ -248,12 +295,12 @@ Variables facultatives :
 ## Limites connues
 
 - Pas testé sur un vrai téléphone (seulement en émulation).
-- Le fichier JavaScript pèse environ 300 Ko compressé (Recharts surtout).
-  Acceptable pour une démo, à découper si l'app grandit.
+- La date du jour est figée avec les données fictives (19 décembre 2026).
 - Les fonctions avancées de la v3 ne sont pas reprises ici.
 - Assistant : pas encore testé avec une vraie clé Mistral (seulement avec un
   faux Mistral qui imite son format de réponse). Les limites exactes de
   l'offre gratuite ne sont pas publiées.
-- Pas d'image d'aperçu pour les partages (og:image) : il faut l'adresse
-  définitive du site. Pas de page de connexion ni de fond clair, donc la
-  variante foncée du logo n'est pas encore utilisée.
+- En-têtes de sécurité et limite de débit vérifiés sur un serveur local qui imite
+  Netlify, pas encore sur le vrai site.
+- Pas de page de connexion ni de fond clair, donc la variante foncée du logo
+  n'est pas encore utilisée.

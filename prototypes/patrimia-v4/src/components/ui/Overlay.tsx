@@ -41,7 +41,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
         {open && (
           <motion.div
             key="panel"
-            className="absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto rounded-t-[28px] bg-[#111112]/95 px-6 pt-3 pb-[max(2rem,env(safe-area-inset-bottom))] shadow-[inset_0_1px_0_rgb(255_255_255/0.07)] lg:inset-y-3 lg:right-3 lg:left-auto lg:max-h-none lg:w-[420px] lg:rounded-[28px] lg:px-8 lg:pt-8"
+            className="absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto overscroll-contain rounded-t-[28px] bg-[#111112]/95 px-6 pt-3 pb-[max(2rem,env(safe-area-inset-bottom))] shadow-[inset_0_1px_0_rgb(255_255_255/0.07)] lg:inset-y-3 lg:right-3 lg:left-auto lg:max-h-none lg:w-[420px] lg:rounded-[28px] lg:px-8 lg:pt-8"
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}

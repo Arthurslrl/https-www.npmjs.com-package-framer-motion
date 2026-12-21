@@ -3,13 +3,16 @@
    placé sur le titre de la nouvelle page (sauf au premier chargement) pour que
    les lecteurs d'écran annoncent le changement. */
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { parse, section, useHash } from "./lib/router";
+import { pageTitle } from "./lib/titles";
 import { EASE } from "./lib/motion";
+import { departureLink, restorePlace, routeKey } from "./lib/place";
 import { useStore } from "./lib/store";
 import { signaux } from "./data/model";
 import { BottomNav, MobileHeader, Sidebar } from "./components/layout/Shell";
 import { Toast } from "./components/ui/Overlay";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { MoreSheet } from "./screens/More";
 import { AssistantPanel } from "./components/assistant/AssistantPanel";
 import { Today } from "./screens/Today";
@@ -20,6 +23,12 @@ import { Wealth } from "./screens/Wealth";
 import { Insights } from "./screens/Insights";
 import { NotFound } from "./screens/NotFound";
 
+/** Monté avec chaque écran : place la page avant le premier affichage. */
+function Place() {
+  useLayoutEffect(restorePlace, []);
+  return null;
+}
+
 export function App() {
   const hash = useHash();
   const route = parse(hash);
@@ -27,10 +36,14 @@ export function App() {
   const initialKey = useRef<string | null>(null);
   const lateDot = signaux.some((s) => s.horizon === "retard" && !handled.has(s.id));
 
-  const key = route.name === "client" ? "client-" + route.id : route.name;
+  const key = routeKey(route);
   if (initialKey.current === null) initialKey.current = key;
   // Le panneau « Plus » se referme si l'on change de page (lien, bouton retour).
   useEffect(() => setMoreOpen(false), [key, setMoreOpen]);
+  const title = pageTitle(route);
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
   let screen;
   switch (route.name) {
     case "today":
@@ -71,8 +84,8 @@ export function App() {
       <Sidebar active={section(route)} lateDot={lateDot} />
       <div className="relative z-10 lg:pl-[248px]">
         <MobileHeader />
-        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[1240px] px-5 pt-9 pb-[calc(120px+env(safe-area-inset-bottom))] outline-none sm:px-8 lg:px-12 lg:pt-16 lg:pb-24">
-          <AnimatePresence mode="wait" initial={false} onExitComplete={() => window.scrollTo({ top: 0 })}>
+        <main id="main" tabIndex={-1} className="@container/page mx-auto w-full max-w-[1240px] px-5 pt-9 pb-[calc(120px+env(safe-area-inset-bottom))] outline-none sm:px-8 lg:px-12 lg:pt-16 lg:pb-24">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={key}
               initial={{ opacity: 0, y: 10 }}
@@ -83,10 +96,11 @@ export function App() {
                 // Seulement à l'entrée d'une page, et jamais au premier chargement.
                 if ((def as { opacity?: number }).opacity !== 1 || key === initialKey.current) return;
                 initialKey.current = "";
-                document.getElementById("page-title")?.focus({ preventScroll: true });
+                (departureLink() ?? document.getElementById("page-title"))?.focus({ preventScroll: true });
               }}
             >
-              {screen}
+              <Place />
+              <ErrorBoundary>{screen}</ErrorBoundary>
             </motion.div>
           </AnimatePresence>
         </main>

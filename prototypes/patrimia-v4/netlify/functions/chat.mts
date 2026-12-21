@@ -153,4 +153,8 @@ export default async (req: Request): Promise<Response> => {
   return json(out);
 };
 
-export const config = { path: "/api/chat" };
+/* Limite de débit appliquée par Netlify, par visiteur (adresse IP) : le quota gratuit de
+   Mistral ne peut pas être vidé par un robot. Une question fait 2 à 6 appels, donc 60 par
+   minute laissent travailler plusieurs personnes d'un même cabinet. Au-delà : réponse 429,
+   que l'assistant sait déjà gérer. */
+export const config = { path: "/api/chat", rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ["ip", "domain"] } };

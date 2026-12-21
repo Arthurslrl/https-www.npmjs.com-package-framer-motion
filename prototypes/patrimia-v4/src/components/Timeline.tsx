@@ -46,7 +46,7 @@ export function Timeline({ events, upcoming, limit = 7 }: { events: Evenement[];
                 {fdate(e.date, TODAY)}
               </p>
               <p className="mt-0.5 text-[14.5px] text-ink">{e.title}</p>
-              {e.detail && <p className="mt-0.5 line-clamp-2 text-[13px] leading-relaxed text-ink-3">{e.detail}</p>}
+              {e.detail && <p className="mt-0.5 text-[13px] leading-relaxed text-ink-3">{e.detail}</p>}
             </div>
           </li>
         );

@@ -9,3 +9,21 @@
 # Variables à renseigner dans Netlify : MISTRAL_API_KEY (obligatoire), MISTRAL_MODEL (facultatif).
 [functions]
   directory = "netlify/functions"
+
+# Fichiers au nom haché : ils ne changent jamais, le navigateur peut les garder un an.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Sécurité : la page n'exécute que son propre code, ne parle qu'à son propre serveur
+# (/api/chat) et ne peut pas être affichée dans un autre site.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"

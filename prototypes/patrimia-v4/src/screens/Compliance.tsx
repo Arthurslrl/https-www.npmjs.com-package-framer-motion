@@ -9,6 +9,7 @@ import { CaretRight } from "@phosphor-icons/react";
 import { clientById, clients, compliance, docValidityDays, documents, echeances, STATUT_ORDER, STATUTS, TODAY, type Echeance } from "../data/model";
 import { daysBetween, fdate, fmonth, fmonthYear, num, pct, plural } from "../lib/format";
 import { href } from "../lib/router";
+import { returning } from "../lib/place";
 import { EASE, Reveal } from "../lib/motion";
 import { PageHead, SectionHead } from "../components/layout/Shell";
 import { Avatar, Card, Eyebrow, STATUT_ICON, cx } from "../components/ui/primitives";
@@ -33,9 +34,13 @@ const NEXT = (() => {
   });
 })();
 
+// En revenant d'une fiche, on retrouve le mois choisi et la liste dépliée.
+const memo: { col: string | null; all: boolean } = { col: null, all: false };
+
 export function Compliance() {
-  const [col, setCol] = useState<string | null>(null);
-  const [all, setAll] = useState(false);
+  const [col, setCol] = useState<string | null>(() => (returning() ? memo.col : null));
+  const [all, setAll] = useState(() => returning() && memo.all);
+  Object.assign(memo, { col, all });
 
   const docCounts = STATUT_ORDER.map((k) => ({ key: k, n: clients.flatMap((c) => c.docs).filter((d) => d.statut === k).length }));
   const overdue = echeances.filter((e) => e.enRetard);
@@ -62,9 +67,9 @@ export function Compliance() {
         </p>
       </PageHead>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
-        <Reveal className="lg:col-span-5">
-          <Card className="h-full" coreClassName="flex h-full flex-col gap-8 p-6 sm:flex-row sm:items-center sm:p-8 lg:flex-col lg:items-start xl:flex-row xl:items-center">
+      <div className="grid grid-cols-1 gap-4 @4xl/page:grid-cols-12 lg:gap-5">
+        <Reveal className="@4xl/page:col-span-5">
+          <Card className="h-full" coreClassName="flex h-full flex-col gap-8 p-6 sm:flex-row sm:items-center sm:p-8 @4xl/page:flex-col @4xl/page:items-start @5xl/page:flex-row @5xl/page:items-center">
             <Ring value={compliance.rate} size={156} stroke={8} label={pct(compliance.rate, 0) + " des pièces requises à jour"}>
               <div className="text-center">
                 <p className="display text-[38px] text-ink">{pct(compliance.rate, 0).replace("\u202f%", "")}<span className="text-[18px] text-ink-3">%</span></p>
@@ -89,17 +94,17 @@ export function Compliance() {
           </Card>
         </Reveal>
 
-        <Reveal className="lg:col-span-7" delay={0.06}>
+        <Reveal className="@4xl/page:col-span-7" delay={0.06}>
           <Card className="h-full" coreClassName="flex h-full flex-col p-6 sm:p-8">
             <div className="flex items-baseline justify-between gap-3">
-              <Eyebrow>Échéances sur 12 mois</Eyebrow>
+              <Eyebrow as="h2">Échéances sur 12 mois</Eyebrow>
               {col !== null && (
                 <button type="button" onClick={() => setCol(null)} className="h-8 rounded-full px-3 text-[12.5px] text-gold hover:bg-white/[0.04]">
                   Tout afficher
                 </button>
               )}
             </div>
-            <div className="mt-8 flex flex-1 items-end gap-1 sm:gap-1.5" role="group" aria-label="Échéances par mois, cliquer pour filtrer la liste">
+            <div className="@container mt-8 flex flex-1 items-stretch gap-1 sm:gap-1.5" role="group" aria-label="Échéances par mois, un clic filtre la liste">
               {cols.map((c, i) => {
                 const on = col === c.key;
                 const dim = col !== null && !on;
@@ -113,14 +118,14 @@ export function Compliance() {
                       setCol(on ? null : c.key);
                       setAll(false);
                     }}
-                    className={cx("group flex min-w-0 flex-1 flex-col items-center gap-2 rounded-lg pt-2", c.overdue && "mr-1.5 sm:mr-3")}
+                    className={cx("group flex flex-1 flex-col items-center gap-2 rounded-lg pt-2", c.overdue ? "mr-1.5 min-w-[34px] sm:mr-3" : "min-w-0")}
                   >
                     <span className="num text-[11px] text-ink-3 transition-colors group-hover:text-ink">{c.n || ""}</span>
-                    <span className="flex h-[150px] w-full items-end justify-center">
+                    <span className="relative min-h-[150px] w-full flex-1">
                       <motion.span
-                        className="block w-full max-w-[26px] rounded-t-[5px] rounded-b-[2px] transition-opacity duration-300"
+                        className="absolute inset-x-0 bottom-0 mx-auto block max-w-[26px] rounded-t-[5px] rounded-b-[2px] transition-opacity duration-300"
                         style={{
-                          height: Math.max(3, (c.n / max) * 150),
+                          height: `max(3px, ${(c.n / max) * 100}%)`,
                           background: c.overdue ? "var(--color-crit)" : on ? "var(--color-gold)" : "var(--color-gold-deep)",
                           opacity: dim ? 0.25 : c.overdue || on ? 1 : 0.7,
                           transformOrigin: "bottom",
@@ -131,8 +136,8 @@ export function Compliance() {
                       />
                     </span>
                     <span className={cx("text-[10.5px] whitespace-nowrap", on ? "text-ink" : "text-ink-3", c.overdue ? "" : "capitalize")}>
-                      <span className="sm:hidden">{c.overdue ? c.label : c.short}</span>
-                      <span className="hidden sm:inline">{c.label}</span>
+                      <span className="@md:hidden">{c.overdue ? c.label : c.short}</span>
+                      <span className="hidden @md:inline">{c.label}</span>
                     </span>
                   </button>
                 );
@@ -152,7 +157,7 @@ export function Compliance() {
               return (
                 <div key={d.key}>
                   <div className="mb-2.5 flex items-baseline justify-between gap-3">
-                    <span className="truncate text-[14px] text-ink">{d.label}</span>
+                    <span className="min-w-0 leading-snug text-[14px] text-ink">{d.label}</span>
                     <span className="num shrink-0 text-[13px] text-ink-2">
                       {pct(ds.length ? ok / ds.length : 1, 0)} <span className="text-ink-3">· {ok} sur {ds.length}</span>
                     </span>

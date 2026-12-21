@@ -71,7 +71,7 @@ export function PriorityCard({ s }: { s: Signal }) {
         <Avatar initials={c.initiales} size={44} tone={STATUTS[c.statut].tone} />
         <div className="min-w-0">
           <h3 className="truncate text-[17px] font-normal tracking-[-0.01em] text-ink">{c.nom}</h3>
-          <p className="mt-0.5 truncate text-[14px] text-ink-2">{line.title}</p>
+          <p className="mt-0.5 line-clamp-2 text-[14px] leading-snug text-ink-2">{line.title}</p>
         </div>
       </div>
 

@@ -8,6 +8,7 @@ import { ArrowUpRight } from "@phosphor-icons/react";
 import { actionLabel, clientById, isLifeEvent, lifeEvents, signaux, STATUTS, type Signal } from "../data/model";
 import { eur, eurParts, eurShort, plural } from "../lib/format";
 import { href } from "../lib/router";
+import { returning } from "../lib/place";
 import { useStore } from "../lib/store";
 import { EASE, Reveal } from "../lib/motion";
 import { PageHead } from "../components/layout/Shell";
@@ -70,29 +71,35 @@ function groupSignals(list: Signal[]): Group[] {
   });
 }
 
+// En revenant d'une fiche, on retrouve son filtre.
+const memo: { f: Filter } = { f: "all" };
+
 export function Insights() {
   const { handled, handle } = useStore();
-  const [f, setF] = useState<Filter>("all");
+  const [f, setF] = useState<Filter>(() => (returning() ? memo.f : "all"));
+  memo.f = f;
   const live = pool.filter((s) => !handled.has(s.id));
   const groups = groupSignals(live.filter((s) => f === "all" || s.type === f));
   const count = (k: Filter) => live.filter((s) => k === "all" || s.type === k).length;
-  const opp = signaux.filter((s) => s.type === "opportunite").length;
-  const rsk = signaux.filter((s) => s.type === "risque").length;
+  // Les compteurs du haut suivent ce qui reste à traiter, comme la liste du bas.
+  const opp = count("opportunite");
+  const rsk = count("risque");
+  const life = lifeEvents.filter((s) => !handled.has(s.id)).length;
 
   return (
     <div className="flex flex-col gap-10 lg:gap-14">
       <PageHead eyebrow="Lecture du portefeuille" title="Insights">
         <p>
           <span className="num text-ink">{opp}</span> {plural(opp, "opportunité", "opportunités")}, <span className="num text-ink">{rsk}</span> {plural(rsk, "risque", "risques")} et{" "}
-          <span className="num text-ink">{lifeEvents.length}</span> {plural(lifeEvents.length, "événement de vie", "événements de vie")} à intégrer.
+          <span className="num text-ink">{life}</span> {plural(life, "événement de vie", "événements de vie")} à intégrer.
         </p>
       </PageHead>
 
       {/* ---------- Constats ---------- */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
-        <Reveal className="lg:col-span-7">
+      <div className="grid grid-cols-1 gap-4 @4xl/page:grid-cols-12 lg:gap-5">
+        <Reveal className="@4xl/page:col-span-7">
           <Card className="h-full" coreClassName="flex h-full flex-col p-6 sm:p-8">
-            <Eyebrow>Liquidités dormantes</Eyebrow>
+            <Eyebrow as="h2">Liquidités dormantes</Eyebrow>
             <div className="mt-5">
               <BigMoney parts={eurParts(dormantSum)} size="xl" />
             </div>
@@ -105,7 +112,7 @@ export function Insights() {
                 const v = amountOf(s);
                 return (
                   <li key={s.id}>
-                    <a href={href.client(c.id)} className="group grid grid-cols-[minmax(0,150px)_minmax(0,1fr)_72px] items-center gap-4 rounded-xl">
+                    <a href={href.client(c.id)} className="group grid grid-cols-[minmax(0,116px)_minmax(0,1fr)_52px] items-center gap-3 sm:grid-cols-[minmax(0,150px)_minmax(0,1fr)_72px] sm:gap-4 rounded-xl">
                       <span className="truncate text-[14px] text-ink group-hover:text-gold">{c.nom}</span>
                       <span className="h-2 rounded-full bg-white/[0.035]">
                         <motion.span
@@ -128,10 +135,10 @@ export function Insights() {
           </Card>
         </Reveal>
 
-        <div className="flex flex-col gap-4 lg:col-span-5 lg:gap-5">
+        <div className="flex flex-col gap-4 @4xl/page:col-span-5 lg:gap-5">
           <Reveal delay={0.06}>
             <Card coreClassName="p-6 sm:p-8">
-              <Eyebrow>Transmission</Eyebrow>
+              <Eyebrow as="h2">Transmission</Eyebrow>
               <p className="mt-4 text-[17px] leading-relaxed text-ink-2">
                 <span className="num text-ink">{transmission.length}</span> foyers totalisant <span className="num text-ink">{eurShort(transmissionSum)}</span> n'ont pas encore préparé leur transmission.
               </p>
@@ -139,7 +146,7 @@ export function Insights() {
           </Reveal>
           <Reveal delay={0.1}>
             <Card coreClassName="p-6 sm:p-8">
-              <Eyebrow>Contrats</Eyebrow>
+              <Eyebrow as="h2">Contrats</Eyebrow>
               <p className="mt-4 text-[17px] leading-relaxed text-ink-2">
                 <span className="num text-ink">{clauses.length}</span> clauses bénéficiaires à relire après un divorce ou un veuvage, et <span className="num text-ink">{concentration.length}</span> foyers trop concentrés chez un seul assureur.
               </p>
@@ -174,7 +181,7 @@ export function Insights() {
         {groups.length === 0 ? (
           <Card coreClassName="p-10 text-center text-[15px] text-ink-2">Tout est traité dans cette catégorie.</Card>
         ) : (
-          <div className="columns-1 gap-5 md:columns-2">
+          <div className="columns-1 gap-5 @4xl/page:columns-2">
             <AnimatePresence mode="popLayout" initial={false}>
               {groups.map((g) => {
                 const m = signalMeta(g.items[0]);
@@ -213,7 +220,7 @@ export function Insights() {
                                 <Avatar initials={c.initiales} size={30} tone={STATUTS[c.statut].tone} />
                                 <a href={href.client(c.id)} className="min-w-0 flex-1 rounded-lg">
                                   <span className="block truncate text-[14px] text-ink hover:text-gold">{c.nom}</span>
-                                  {g.items.length > 1 && <span className="block truncate text-[12.5px] text-ink-3">{rowDetail(s)}</span>}
+                                  {g.items.length > 1 && <span className="block text-[12.5px] leading-snug text-ink-3">{rowDetail(s)}</span>}
                                 </a>
                                 <Button size="sm" variant="ghost" className="max-sm:pl-1" icon={ArrowUpRight} aria-label={act + " pour " + c.nom} onClick={() => handle(s.id, act + " : action simulée pour " + c.prenom)}>
                                   <span className="hidden sm:inline">{act}</span>

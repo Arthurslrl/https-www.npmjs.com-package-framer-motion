@@ -129,7 +129,8 @@ export function BottomNav({ active, lateDot }: { active: string; lateDot: boolea
       aria-label="Navigation principale"
       className="fixed inset-x-0 bottom-0 z-30 border-t border-white/[0.06] bg-[#0c0c0d]/80 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 lg:hidden"
     >
-      <ul className="mx-auto grid h-[68px] max-w-[560px] grid-cols-6 px-1">
+      {/* Sous 380 px, six colonnes égales coupent les mots longs : chaque onglet prend alors la largeur de son libellé. */}
+      <ul className="mx-auto grid h-[68px] max-w-[560px] grid-cols-6 px-1 max-[379px]:flex max-[379px]:[&>li]:flex-auto">
         {NAV.map((it) => {
           const on = it.key === active;
           const Icon = it.icon;

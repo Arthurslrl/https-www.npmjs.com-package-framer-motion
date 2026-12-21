@@ -66,11 +66,11 @@ export function Today() {
           <p>Rien d'urgent aujourd'hui. Le cabinet est à jour.</p>
         ) : (
           <p>
-            <a href={href.compliance} className="text-ink underline decoration-white/15 underline-offset-[6px] transition-colors hover:decoration-gold">
+            <a href={href.compliance} className="inline-block text-ink underline decoration-white/15 underline-offset-[6px] transition-colors hover:decoration-gold">
               <span className="num">{late}</span> {plural(late, "priorité en retard", "priorités en retard")}
             </a>
             <span className="mx-2.5 text-ink-3" aria-hidden="true">·</span>
-            <a href={href.insights} className="text-ink underline decoration-white/15 underline-offset-[6px] transition-colors hover:decoration-gold">
+            <a href={href.insights} className="inline-block text-ink underline decoration-white/15 underline-offset-[6px] transition-colors hover:decoration-gold">
               <span className="num">{life}</span> {plural(life, "événement de vie", "événements de vie")}
             </a>{" "}
             ce mois-ci
@@ -86,8 +86,8 @@ export function Today() {
           <Card className="h-full" coreClassName="flex h-full flex-col p-6 sm:p-8">
             <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-5">
               <div>
-                <div className="flex items-center gap-3">
-                  <Eyebrow id="aum-title">Encours conseillés</Eyebrow>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <Eyebrow as="h2" id="aum-title">Encours conseillés</Eyebrow>
                   <SimTag />
                 </div>
                 <div className="mt-5">
@@ -105,7 +105,7 @@ export function Today() {
           </Card>
         </Reveal>
 
-        <div className="relative -mx-5 flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-1 scrollbar-none sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 lg:gap-5 xl:col-span-4 xl:grid-cols-1">
+        <div className="relative -mx-5 flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-1 scrollbar-none sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:gap-5 xl:col-span-4 xl:grid-cols-1">
           <Reveal delay={0.08} className="w-[78%] shrink-0 snap-start sm:w-auto">
             <KpiCard
               eyebrow="Patrimoine net"
@@ -167,8 +167,10 @@ export function Today() {
       </section>
 
       {/* ---------- Priorités + colonne de contexte ---------- */}
-      <div className="grid grid-cols-1 gap-12 xl:grid-cols-12 xl:gap-5">
-        <section aria-labelledby="prio-title" className="xl:col-span-8">
+      {/* Sur grand écran, les cartes et la colonne de droite partagent la même ligne
+          de grille (subgrid) : elles commencent et finissent à la même hauteur. */}
+      <div className="grid grid-cols-1 gap-12 xl:grid-cols-12 xl:gap-x-5 xl:gap-y-0">
+        <section aria-labelledby="prio-title" className="xl:col-span-8 xl:col-start-1 xl:row-span-2 xl:row-start-1 xl:grid xl:grid-rows-subgrid">
           <SectionHead
             id="prio-title"
             title="Priorités"
@@ -189,7 +191,7 @@ export function Today() {
               </Button>
             </Card>
           ) : (
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5">
+            <ul className="grid grid-cols-1 content-start gap-4 sm:grid-cols-2 lg:gap-5">
               <AnimatePresence mode="popLayout" initial={false}>
                 {visible.map((s, i) => (
                   <motion.li
@@ -208,10 +210,10 @@ export function Today() {
           )}
         </section>
 
-        <aside className="grid grid-cols-1 content-start gap-4 md:grid-cols-2 lg:gap-5 xl:col-span-4 xl:grid-cols-1 xl:pt-[62px]" aria-label="Agenda et repères">
+        <aside className="grid grid-cols-1 content-start gap-4 md:grid-cols-2 lg:gap-5 xl:col-span-4 xl:col-start-9 xl:row-start-2 xl:grid-cols-1 xl:content-stretch" aria-label="Agenda et repères">
           <Reveal>
-            <Card coreClassName="p-6">
-              <Eyebrow>Agenda</Eyebrow>
+            <Card className="h-full" coreClassName="h-full p-6">
+              <Eyebrow as="h2">Agenda</Eyebrow>
               <ul className="mt-5 flex flex-col gap-1">
                 {agenda.slice(0, 4).map((a) => {
                   const d = new Date(a.date + "T00:00");
@@ -224,7 +226,7 @@ export function Today() {
                         </span>
                         <span className="min-w-0">
                           <span className="block truncate text-[14.5px] text-ink">{a.client.nom}</span>
-                          <span className="block truncate text-[13px] text-ink-3">{a.objet}</span>
+                          <span className="line-clamp-2 text-[13px] leading-snug text-ink-3">{a.objet}</span>
                         </span>
                       </a>
                     </li>
@@ -235,8 +237,8 @@ export function Today() {
           </Reveal>
           {dormantSum > 0 && (
             <Reveal delay={0.06}>
-              <Card coreClassName="p-6">
-                <Eyebrow>À noter</Eyebrow>
+              <Card className="h-full" coreClassName="h-full p-6">
+                <Eyebrow as="h2">À noter</Eyebrow>
                 <p className="mt-4 text-[16px] leading-relaxed text-ink-2">
                   <span className="text-ink">{eurShort(dormantSum)}</span> de liquidités dorment chez{" "}
                   {dormant

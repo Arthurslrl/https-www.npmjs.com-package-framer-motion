@@ -21,7 +21,7 @@ export function MoreSheet() {
     <Sheet open={moreOpen} onClose={close} title="Plus">
       <section aria-labelledby="ops-t">
         <div className="flex items-baseline justify-between">
-          <Eyebrow id="ops-t">Opérations en cours</Eyebrow>
+          <Eyebrow as="h3" id="ops-t">Opérations en cours</Eyebrow>
           <span className="num text-[13px] text-ink-2">{eurShort(total)}</span>
         </div>
         <ul className="mt-4 flex flex-col gap-1">
@@ -51,7 +51,7 @@ export function MoreSheet() {
       </section>
 
       <section aria-labelledby="team-t" className="mt-10">
-        <Eyebrow id="team-t">Équipe</Eyebrow>
+        <Eyebrow as="h3" id="team-t">Équipe</Eyebrow>
         <ul className="mt-4 flex flex-col gap-3">
           {conseillers.map((a) => (
             <li key={a.id} className="flex items-center gap-3">
@@ -64,7 +64,7 @@ export function MoreSheet() {
       </section>
 
       <section aria-labelledby="demo-t" className="mt-10 rounded-3xl p-5 hairline">
-        <Eyebrow id="demo-t">À propos de cette démo</Eyebrow>
+        <Eyebrow as="h3" id="demo-t">À propos de cette démo</Eyebrow>
         <ul className="mt-3 flex flex-col gap-2 text-[13.5px] leading-relaxed text-ink-2">
           <li>Cabinet, clients et montants sont fictifs.</li>
           <li>Les courbes sont des historiques simulés, qui aboutissent aux chiffres du jour.</li>

@@ -5,19 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0c0c0d" />
-    <meta name="description" content="ORBE, suivi patrimonial et conformité pour cabinets de gestion de patrimoine. Démonstration avec des données fictives." />
+    <meta name="description" content="ORBE aide les cabinets de gestion de patrimoine à suivre leurs dossiers clients, pièces réglementaires et échéances. Démonstration, données fictives." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ORBE" />
-    <meta property="og:title" content="ORBE" />
-    <meta property="og:description" content="Suivi patrimonial et conformité pour cabinets de gestion de patrimoine." />
+    <meta property="og:title" content="ORBE, logiciel de conformité et suivi patrimonial pour CGP" />
+    <meta property="og:description" content="ORBE aide les cabinets de gestion de patrimoine à suivre leurs dossiers clients, pièces réglementaires et échéances. Démonstration, données fictives." />
     <meta property="og:locale" content="fr_FR" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22orbeSymbolGreen%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237BE3B6%22%2F%3E%3Cstop%20offset%3D%220.48%22%20stop-color%3D%22%2320B985%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23087B59%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(20%2010)%22%3E%3Cpath%20d%3D%22M151%2025%20C91%2025%2042%2073%2031%20132%20C22%20179%2041%20221%2074%20250%20C61%20212%2069%20168%2093%20132%20C119%2092%20162%2067%20207%2065%20C190%2040%20173%2025%20151%2025Z%22%20fill%3D%22url(%23orbeSymbolGreen)%22%2F%3E%3Cpath%20d%3D%22M47%20246%20C92%20177%20157%20119%20273%2091%20C202%20135%20143%20191%20105%20246Z%22%20fill%3D%22%23087B59%22%2F%3E%3Cpath%20d%3D%22M278%20105%20C289%20145%20280%20191%20253%20222%20C226%20253%20187%20268%20148%20262%20C177%20249%20202%20228%20219%20202%20C241%20167%20250%20133%20278%20105Z%22%20fill%3D%22url(%23orbeSymbolGreen)%22%2F%3E%3Cpath%20d%3D%22M90%20270%20C135%20288%20190%20282%20230%20251%20C208%20284%20171%20301%20130%20298%20C112%20296%2098%20286%2090%20270Z%22%20fill%3D%22%23159D72%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>ORBE</title>
+    <title>ORBE, logiciel de conformité et suivi patrimonial pour CGP</title>
     <meta name="claude:search" content="ORBE, application sombre et premium pour un cabinet de gestion de patrimoine : tableau du jour, clients, fiche client, patrimoine consolidé, conformité des dossiers, insights, et un assistant IA « Demander à ORBE » qui répond aux questions de l'équipe à partir des données du cabinet (relances, résumés de dossier, brouillons de mails). On parcourt des graphiques et des priorités, avec des actions simulées. Logo ORBE vert, fond anthracite, accents or doux et émeraude, typographie Inter. Données fictives, historiques simulés." />
+    <noscript><style>#root { display: none; }</style></noscript>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Premier affichage, avant le JavaScript : le logo à sa place définitive et la silhouette
+         de la page. React remplace le tout, sans saut. -->
+    <div id="root">
+      <div class="fixed inset-y-0 left-0 hidden w-[248px] px-7 py-7 lg:block" aria-hidden="true">
+        <img src="/src/assets/brand/orbe-logo.svg" alt="" width="120" height="36" class="h-9 w-auto" />
+      </div>
+      <div class="px-5 pt-5 lg:hidden" aria-hidden="true">
+        <img src="/src/assets/brand/orbe-symbol.svg" alt="" width="32" height="32" class="my-1 size-8" />
+      </div>
+      <div class="lg:pl-[248px]" aria-hidden="true">
+        <div class="mx-auto w-full max-w-[1240px] px-5 pt-9 sm:px-8 lg:px-12 lg:pt-16">
+          <div class="h-3 w-32 rounded-full bg-white/[0.05]"></div>
+          <div class="mt-5 h-10 w-64 max-w-full rounded-2xl bg-white/[0.05]"></div>
+          <div class="mt-5 h-4 w-80 max-w-full rounded-full bg-white/[0.035]"></div>
+          <div class="bezel mt-14 h-[420px]"><div class="core h-full"></div></div>
+        </div>
+      </div>
+      <p class="sr-only" role="status">Chargement d'ORBE</p>
+    </div>
+    <noscript>
+      <main class="mx-auto max-w-[44rem] px-5 py-16 text-ink-2">
+        <h1 class="text-[28px] text-ink">ORBE, le suivi des cabinets de gestion de patrimoine</h1>
+        <p class="mt-4">ORBE réunit les dossiers clients d'un cabinet de conseil en gestion de patrimoine (CGP) et montre ce qui demande une action.</p>
+        <ul class="mt-4 list-disc pl-5">
+          <li>Aujourd'hui : les priorités du jour, l'agenda et les encours conseillés.</li>
+          <li>Clients : chaque foyer, son patrimoine, ses pièces et le fil de son dossier.</li>
+          <li>Conformité : DER, lettre de mission, recueil d'informations, profil investisseur, justificatifs et leurs échéances.</li>
+          <li>Patrimoine et Insights : la composition des actifs, les concentrations, les liquidités à placer.</li>
+          <li>Demander à ORBE : un assistant IA qui répond à partir des données du cabinet.</li>
+        </ul>
+        <p class="mt-4">Cette version présente un cabinet et des clients fictifs. Active JavaScript pour ouvrir l'application.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

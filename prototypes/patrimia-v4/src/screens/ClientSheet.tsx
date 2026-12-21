@@ -88,8 +88,8 @@ function Sheet({ c }: { c: Client }) {
       </a>
 
       {/* ---------- Héros ---------- */}
-      <Card coreClassName="grid grid-cols-1 gap-10 p-6 sm:p-8 lg:grid-cols-12 lg:gap-8 lg:p-10">
-        <div className="flex flex-col lg:col-span-5">
+      <Card coreClassName="grid grid-cols-1 gap-10 p-6 sm:p-8 @4xl/page:grid-cols-12 @4xl/page:gap-8 lg:p-10">
+        <div className="flex flex-col @4xl/page:col-span-5">
           <div className="flex items-center gap-4">
             <Avatar initials={c.initiales} size={60} tone={STATUTS[c.statut].tone} />
             <StatusPill statut={c.statut} />
@@ -122,7 +122,9 @@ function Sheet({ c }: { c: Client }) {
             )}
           </div>
 
-          <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-white/[0.06] pt-6 lg:mt-auto">
+          {/* L'espace au-dessus du filet est garanti, même quand la colonne est pleine. */}
+          <div className="mt-auto pt-10">
+          <dl className="grid grid-cols-3 gap-4 border-t border-white/[0.06] pt-6">
             {[
               ["Encours", eurShort(c.encours)],
               ["Liquidités", eurShort(c.liquidites)],
@@ -134,12 +136,13 @@ function Sheet({ c }: { c: Client }) {
               </div>
             ))}
           </dl>
+          </div>
         </div>
 
-        <div className="flex min-h-[300px] flex-col lg:col-span-7">
+        <div className="flex min-h-[300px] flex-col @4xl/page:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <Eyebrow>Évolution</Eyebrow>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <Eyebrow as="h2">Évolution</Eyebrow>
               <SimTag />
             </div>
             <Segmented
@@ -160,9 +163,9 @@ function Sheet({ c }: { c: Client }) {
         </div>
       </Card>
 
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-5">
+      <div className="grid grid-cols-1 gap-12 @4xl/page:grid-cols-12 @4xl/page:gap-5">
         {/* ---------- Colonne action ---------- */}
-        <div className="flex flex-col gap-12 lg:col-span-7">
+        <div className="flex flex-col gap-12 @4xl/page:col-span-7">
           <section aria-labelledby="att-title">
             <SectionHead id="att-title" title="Ce qui demande ton attention" sub={sigs.length ? undefined : "Rien à signaler."} />
             {sigs.length === 0 ? (
@@ -194,7 +197,7 @@ function Sheet({ c }: { c: Client }) {
                           <div className="min-w-0">
                             <p className="text-[12px] text-ink-3">{m.label}</p>
                             <p className="mt-0.5 text-[16px] text-ink">{line.title}</p>
-                            {line.sub && <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-ink-3">{line.sub}</p>}
+                            {line.sub && <p className="mt-1 text-[13px] leading-relaxed text-ink-3">{line.sub}</p>}
                           </div>
                           <Button size="sm" icon={ArrowUpRight} onClick={() => handle(s.id, act + " : action simulée pour " + c.prenom)}>
                             {act}
@@ -221,15 +224,12 @@ function Sheet({ c }: { c: Client }) {
         </div>
 
         {/* ---------- Colonne patrimoine ---------- */}
-        <div className="flex flex-col gap-12 lg:col-span-5 lg:gap-5 lg:pt-[52px]">
+        <div className="flex flex-col gap-4 @4xl/page:col-span-5 @4xl/page:gap-5 @4xl/page:pt-[52px]">
           <section aria-labelledby="alloc-title">
-            <h2 id="alloc-title" className="sr-only">
-              Répartition
-            </h2>
             <Reveal>
               <Card coreClassName="p-6 sm:p-7">
-                <Eyebrow>Répartition</Eyebrow>
-                <div className="mt-6 flex flex-col items-center gap-8 sm:flex-row lg:flex-col">
+                <Eyebrow as="h2" id="alloc-title">Répartition</Eyebrow>
+                <div className="mt-6 flex flex-col items-center gap-8 sm:flex-row @4xl/page:flex-col">
                   <Donut
                     slices={fams}
                     size={176}
@@ -276,7 +276,7 @@ function Sheet({ c }: { c: Client }) {
                 </div>
 
                 <div className="mt-8 border-t border-white/[0.06] pt-6">
-                  <Eyebrow>Principaux actifs</Eyebrow>
+                  <Eyebrow as="h3">Principaux actifs</Eyebrow>
                   <ul className="mt-4 flex flex-col gap-4">
                     {topAssets.map((a, i) => {
                       const Icon = ASSET_ICON[a.type] ?? Coins;
@@ -287,7 +287,7 @@ function Sheet({ c }: { c: Client }) {
                           </span>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-baseline justify-between gap-3">
-                              <span className="truncate text-[14px] text-ink">{a.libelle}</span>
+                              <span className="min-w-0 text-[14px] leading-snug text-ink">{a.libelle}</span>
                               <span className="num shrink-0 text-[14px] text-ink" title={eur(a.montant)}>
                                 {eurShort(a.montant)}
                               </span>
@@ -307,13 +307,10 @@ function Sheet({ c }: { c: Client }) {
           </section>
 
           <section aria-labelledby="docs-title">
-            <h2 id="docs-title" className="sr-only">
-              Pièces du dossier
-            </h2>
             <Reveal delay={0.06}>
               <Card coreClassName="p-6 sm:p-7">
                 <div className="flex items-baseline justify-between">
-                  <Eyebrow>Pièces du dossier</Eyebrow>
+                  <Eyebrow as="h2" id="docs-title">Pièces du dossier</Eyebrow>
                   <span className="num text-[13px] text-ink-2">
                     {docsOk} sur {c.docs.length} à jour
                   </span>
@@ -329,7 +326,7 @@ function Sheet({ c }: { c: Client }) {
                         <li key={d.key} className="grid grid-cols-[18px_minmax(0,1fr)_auto] items-center gap-x-3 border-t border-white/[0.045] py-3 first:border-t-0">
                           <I size={15} weight="bold" style={{ color: STATUTS[d.statut].tone }} aria-hidden="true" />
                           <div className="min-w-0">
-                            <p className="truncate text-[14px] text-ink">{d.label}</p>
+                            <p className="text-[14px] leading-snug text-ink">{d.label}</p>
                             <div className="mt-1.5 h-[3px] w-full max-w-[160px] rounded-full bg-white/[0.05]" aria-hidden="true">
                               <div className="h-full rounded-full" style={{ width: used * 100 + "%", background: STATUTS[d.statut].tone, opacity: d.statut === "ajour" ? 0.55 : 0.9 }} />
                             </div>
