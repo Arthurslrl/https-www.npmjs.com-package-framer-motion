@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <title>ORBE, symbole</title>
+  <defs>
+    <linearGradient id="orbeSymbolGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7BE3B6"/>
+      <stop offset="0.48" stop-color="#20B985"/>
+      <stop offset="1" stop-color="#087B59"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(20 10)">
+    <path d="M151 25 C91 25 42 73 31 132 C22 179 41 221 74 250
+             C61 212 69 168 93 132 C119 92 162 67 207 65
+             C190 40 173 25 151 25Z" fill="url(#orbeSymbolGreen)"/>
+    <path d="M47 246 C92 177 157 119 273 91
+             C202 135 143 191 105 246Z" fill="#087B59"/>
+    <path d="M278 105 C289 145 280 191 253 222
+             C226 253 187 268 148 262 C177 249 202 228 219 202
+             C241 167 250 133 278 105Z" fill="url(#orbeSymbolGreen)"/>
+    <path d="M90 270 C135 288 190 282 230 251
+             C208 284 171 301 130 298 C112 296 98 286 90 270Z" fill="#159D72"/>
+  </g>
+</svg>
