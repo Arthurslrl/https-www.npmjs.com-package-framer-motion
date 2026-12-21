@@ -1,0 +1,167 @@
+/* Feuille de la page publique (/). Mêmes couleurs, mêmes rayons, même police que
+   l'application : tout vient de system.css. Seules les classes écrites dans
+   index.html sont embarquées.
+
+   Règle de forme : boutons en pilule, cadres au rayon "bezel". Un seul accent, l'or. */
+@import "tailwindcss" source(none);
+@source "../../index.html";
+@import "../styles/system.css";
+
+/* La lueur dorée de l'application, posée une seule fois en haut de page. */
+@layer base {
+  body {
+    background: radial-gradient(64rem 40rem at 82% 0%, color-mix(in oklab, var(--color-gold) 11%, transparent), transparent 70%) no-repeat var(--color-bg);
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+  }
+  .section {
+    @apply scroll-mt-6 pt-24 lg:pt-36;
+  }
+  main > .section:last-child {
+    @apply pb-20 lg:pb-28;
+  }
+
+  .h2 {
+    @apply max-w-[20ch] text-[32px] leading-[1.08] font-light tracking-[-0.03em] text-ink sm:text-[44px];
+  }
+  .h3 {
+    @apply text-[17px] leading-snug font-medium tracking-[-0.01em] text-ink;
+  }
+  .lead {
+    @apply mt-5 max-w-[46ch] text-[17px] leading-relaxed text-ink-2;
+  }
+  dd {
+    @apply mt-2 max-w-[44ch] text-[16px] leading-relaxed text-ink-2;
+  }
+
+  .skip {
+    @apply absolute left-5 z-10 -translate-y-24 rounded-full bg-gold px-5 py-3 text-[14px] font-medium text-on-gold focus:translate-y-3;
+  }
+  .nav-link {
+    @apply block rounded-full px-4 py-2.5 transition-colors duration-300 hover:bg-white/[0.04] hover:text-ink;
+  }
+
+  /* Le bouton de l'application, à l'identique : l'icône vit dans un second cercle. */
+  .cta {
+    @apply inline-flex h-12 shrink-0 items-center gap-[0.28em] rounded-full bg-gold pr-2 pl-6 text-[15px] font-medium whitespace-nowrap text-on-gold select-none;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+    transition:
+      background-color 0.5s var(--ease-out-soft),
+      transform 0.5s var(--ease-out-soft);
+  }
+  .cta:hover {
+    background: #d4b57c;
+  }
+  .cta:active {
+    transform: scale(0.97);
+  }
+  .cta-icon {
+    @apply ml-2 grid size-8 place-items-center rounded-full bg-on-gold/10;
+    transition: transform 0.5s var(--ease-out-soft);
+  }
+  .cta-icon svg {
+    @apply size-4;
+  }
+  .cta:hover .cta-icon {
+    transform: translateX(2px);
+  }
+  .cta-quiet {
+    @apply bg-white/[0.03] px-6 text-ink;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+  .cta-quiet:hover {
+    background: rgb(255 255 255 / 0.07);
+  }
+
+  .cta-sm {
+    @apply h-11 px-5 text-[14px];
+  }
+
+  /* Un écran entier de l'application, posé dans le même double cadre que ses cartes. */
+  .frame {
+    @apply bezel overflow-hidden;
+  }
+  .frame img {
+    @apply h-auto w-full;
+    border-radius: var(--radius-core);
+  }
+
+  /* Deux captures côte à côte : la largeur des colonnes suit leurs proportions (hauteur sur
+     largeur : 0,647 et 0,911), donc elles finissent toujours au même niveau. */
+  .duo {
+    @apply grid grid-cols-1 gap-14 lg:gap-x-5 lg:gap-y-8;
+  }
+  @media (width >= 64rem) {
+    .duo {
+      grid-template-columns: 911fr 647fr;
+    }
+    .duo > article {
+      @apply row-span-2 grid grid-rows-subgrid;
+    }
+  }
+  .duo p {
+    @apply mt-2 max-w-[44ch] text-[16px] leading-relaxed text-ink-2 max-lg:mb-7;
+  }
+  .duo img {
+    @apply h-auto w-full;
+  }
+
+  /* La capture se prolonge sous le bord : on l'estompe au lieu de la couper net. */
+  .fade {
+    mask-image: linear-gradient(#000 88%, transparent);
+  }
+
+  .faq {
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .faq summary {
+    @apply flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[17px] leading-snug text-ink transition-colors duration-300 hover:text-gold;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary svg {
+    @apply size-5 shrink-0 text-ink-3;
+    transition: transform 0.5s var(--ease-out-soft);
+  }
+  .faq[open] summary svg {
+    transform: rotate(45deg);
+  }
+  .faq p {
+    @apply max-w-[62ch] pr-10 pb-6 text-[16px] leading-relaxed text-ink-2;
+  }
+}
+
+/* Mouvement : la capture d'accueil se pose à l'arrivée, les suivantes montent en entrant
+   dans l'écran, pour guider la lecture. Sans prise en charge, ou si le système demande
+   moins d'animation, tout est simplement en place. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .hero-in {
+    animation: settle 1.1s var(--ease-out-soft) both;
+  }
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes settle {
+  from {
+    transform: translateY(28px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}

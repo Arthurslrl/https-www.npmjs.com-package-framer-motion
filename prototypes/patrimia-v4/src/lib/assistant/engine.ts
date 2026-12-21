@@ -61,7 +61,8 @@ function claudeSample(): Promise<SampleFn | null> {
   return claudePromise;
 }
 
-const API = "./api/chat";
+/* Adresse absolue : l'application est servie sous /app/, la fonction Netlify à la racine. */
+const API = "/api/chat";
 
 let providerPromise: Promise<Provider> | null = null;
 /** Détecte le fournisseur disponible (mis en cache ; `refresh` pour revérifier). */

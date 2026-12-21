@@ -13,6 +13,36 @@ La v3 (`../patrimia-v3`) reste intacte et garde les fonctions avancées
 (palette de commandes, journal, réglages). La v4 est une refonte visuelle
 complète, construite à part.
 
+## Deux pages
+
+| Adresse | Page | Dans Google |
+| --- | --- | --- |
+| `/` | Page publique : présente ORBE. Texte écrit directement dans `index.html`, sans React | Oui |
+| `/app/` | L'application (`app/index.html`) | Non (`noindex` : ses données sont fictives) |
+
+Les anciennes adresses de l'application (`/#clients`, `/#client-c16`, `/#/clients/c16`…)
+sont renvoyées vers `/app/` par `src/landing/main.ts`. Les noms d'écran
+(`aujourdhui`, `clients`, `patrimoine`, `conformite`, `insights`, `client-…`) sont donc
+réservés : ne pas les utiliser comme ancres dans la page publique.
+
+### Page publique
+
+- **Direction visuelle** : la même que l'application (noir chaud, or, double cadre),
+  par la même feuille `src/styles/system.css`. Une seule couleur d'accent, un seul
+  bouton (« Essayer ORBE »).
+- **Images** : ce sont des captures réelles de l'application. Après un changement
+  d'écran, les refaire (après `npm run build` puis `npm run preview`, avec Playwright installé) :
+
+  ```bash
+  node scripts/captures.cjs http://localhost:4173/app/
+  ```
+
+- **Ce qu'elle affirme** : seulement ce que l'application fait. Ni prix, ni avis, ni
+  nombre de clients. Si une fonction change, relire la page, en particulier la partie
+  « Questions et réponses ».
+- **Il manque les mentions légales**, obligatoires avant l'ouverture au public (identité
+  de l'éditeur, contact, hébergeur) : elles demandent des informations personnelles.
+
 ## Direction visuelle
 
 **Banque privée suisse, sobre et lumineuse dans le noir.**
@@ -67,7 +97,7 @@ d'origine, sans filtre, sans halo ni ombre) :
 
 « Réinitialiser la démo » (menu Plus) efface les actions simulées.
 
-## Écrans
+## Écrans de l'application (`/app/`)
 
 | Route | Écran |
 | --- | --- |
@@ -129,9 +159,13 @@ réponses), `netlify/functions/chat.mts` (serveur).
 ## Structure
 
 ```
+index.html                Page publique (/)
+app/index.html            Application (/app/)
 src/
   assets/brand/           Logo, symbole et variante foncée ORBE
-  styles/index.css        Design system : couleurs, rayons, typo, utilitaires
+  styles/system.css       Design system commun : couleurs, rayons, typo, utilitaires
+  styles/index.css        Feuille de l'application
+  landing/                Page publique : feuille de style, anciennes adresses, captures
   lib/                    Formatage, séries simulées, routeur, état, animations,
                           graduations (scale.ts), titres (titles.ts), retour à la
                           position de lecture (place.ts)
@@ -149,6 +183,7 @@ src/
 netlify/functions/chat.mts  Serveur de l'assistant (/api/chat → Mistral AI)
 build/seo.ts              Balises SEO, robots.txt et sitemap.xml écrits à la construction
 scripts/export-data.mjs   Régénère snapshot.json depuis la v3
+scripts/captures.cjs      Refait les captures de la page publique
 brand/orbe/               Fichiers d'origine du pack de marque (référence)
 public/                   Icône d'application, image de partage (og.png), page 404
 ```
@@ -175,17 +210,18 @@ npm run build:single
 
 - `dev` : serveur local avec rechargement (sans l'assistant, qui a besoin de la
   fonction Netlify ; pour l'avoir en local : `netlify dev` avec la CLI Netlify).
-- `build` : version de production dans `dist/` (typecheck compris).
-- `build:single` : un seul fichier HTML autonome dans `dist-single/index.html`,
-  qui s'ouvre sans connexion par double clic.
+- `build` : version de production des deux pages dans `dist/` (typecheck compris).
+- `build:single` : l'application seule, en un fichier HTML autonome
+  (`dist-single/app/index.html`) qui s'ouvre sans connexion par double clic.
 - `data` : régénère les données depuis la v3.
 
 ## Déploiement Netlify
 
 `netlify.toml` est prêt : base `prototypes/patrimia-v4`, commande
 `npm run build`, dossier publié `dist`, fonctions dans `netlify/functions`.
-Le routage se fait par ancre simple (`#clients`), aucune règle de redirection
-n'est nécessaire. Les anciennes adresses `#/clients/c16` restent reconnues.
+Netlify sert `index.html` à `/` et `app/index.html` à `/app/`. Dans l'application,
+le routage se fait par ancre simple (`/app/#clients`) : aucune règle de redirection
+n'est nécessaire.
 
 **Le site doit être relié au dépôt GitHub** (pas déposé par glisser-déposer) :
 c'est ce qui installe la fonction de l'assistant.
@@ -222,19 +258,21 @@ rien n'est inventé : les balises qui en ont besoin sont omises.
 
 | Élément | Où |
 | --- | --- |
-| Titre (58 caractères) et description (149 caractères) | `index.html` |
+| Titre (55 caractères), description (143 caractères), texte de la page | `index.html` |
 | Titre de l'onglet par écran (« Clients · ORBE ») | `src/lib/titles.ts` |
+| Application non indexée (`noindex, follow`) | `app/index.html` |
 | Adresse canonique, Open Graph, Twitter, image 1200 × 630 | `build/seo.ts`, `public/og.png` |
-| Données structurées WebSite et SoftwareApplication, sans prix ni avis | `build/seo.ts` |
-| `robots.txt`, `sitemap.xml` | générés dans `dist/` |
+| Données structurées WebSite et SoftwareApplication, sans prix ni avis | `build/seo.ts`, page publique seulement |
+| `robots.txt`, `sitemap.xml` (la page publique seulement) | générés dans `dist/` |
 | Page 404 (vraie erreur 404, non indexée) | `public/404.html` |
-| Contenu lisible sans JavaScript | `<noscript>` de `index.html` |
 
-**Limite de fond** : les écrans sont des ancres (`#clients`), donc Google ne voit
-qu'une seule page. C'est normal pour une application, mais cela ne suffit pas pour
-attirer des visiteurs : il faudra une page de présentation publique, avec sa
-propre adresse. Le jour où l'application contient de vraies données, elle doit
-passer derrière une connexion et ne plus être indexée.
+La page publique vise une recherche précise : **logiciel de conformité CGP**, avec le
+vocabulaire du métier (DER, lettre de mission, profil investisseur, LCB-FT). Une seule
+page récente ne suffit pas pour être bien classé : il faudra du temps, des liens depuis
+d'autres sites, et des pages utiles sur des questions précises.
+
+Le jour où l'application contient de vraies données, elle doit passer derrière une
+connexion.
 
 Après la mise en ligne : ajouter le site dans Google Search Console et y envoyer
 `sitemap.xml`.
@@ -246,8 +284,10 @@ Après la mise en ligne : ajouter le site dans Google Search Console et y envoye
   fichiers dont le nom change à chaque version.
 - L'assistant est limité à 60 requêtes par minute et par visiteur (une question
   en fait 2 ou 3), pour protéger le quota Mistral.
-- Lighthouse sur mobile (réseau lent simulé, médiane de 3 mesures) : 95/100,
-  premier affichage 0,8 s, contenu principal 2,5 s, 277 Ko. Ordinateur : 100/100.
+- Lighthouse, page publique : 100/100 dans toutes les catégories, sur mobile (réseau
+  lent simulé, contenu principal à 1,5 s, 214 Ko) comme sur ordinateur (0,3 s).
+- Lighthouse, application sur mobile : entre 93 et 96/100 selon les mesures, contenu
+  principal vers 2,6 s. Sa note SEO est basse exprès : elle demande à ne pas être indexée.
 
 ### Avant d'y mettre de vrais clients
 
@@ -270,8 +310,11 @@ Après la mise en ligne : ajouter le site dans Google Search Console et y envoye
   vue Répartition, à 1440 px et 393 px.
 - Mise en page : 77 combinaisons écran × largeur (320 à 1440 px et plus) sans
   chevauchement, texte écrasé ni débordement ; aucun texte coupé de 320 à 1440 px.
-- SEO, sécurité et graphiques : 54 contrôles (balises, titres, plan des titres,
-  robots, sitemap, 404, en-têtes, affichage sans JavaScript, étiquettes de la courbe).
+- Page publique : 238 contrôles (balises, texte, 8 anciennes adresses renvoyées vers
+  l'application, ancres, images nettes et présentes, 19 tailles d'écran de 320 à 2560 px,
+  clavier, sans JavaScript, impression, assistant depuis `/app/`), axe-core sans violation.
+- SEO de l'application, sécurité et graphiques : 39 contrôles (titres, plan des titres,
+  404, en-têtes, affichage sans JavaScript, étiquettes de la courbe).
 - Retour en arrière : 44 contrôles (position, filtres, focus, actualisation), sur
   ordinateur, mobile et fichier unique.
 - Parcours clavier et souris : lien d'évitement, focus sur le titre à chaque
@@ -294,6 +337,8 @@ Après la mise en ligne : ajouter le site dans Google Search Console et y envoye
 
 ## Limites connues
 
+- Pas de mentions légales ni de moyen de contact sur la page publique.
+- La page publique ne tutoie ni ne vouvoie ; l'application tutoie.
 - Pas testé sur un vrai téléphone (seulement en émulation).
 - La date du jour est figée avec les données fictives (19 décembre 2026).
 - Les fonctions avancées de la v3 ne sont pas reprises ici.

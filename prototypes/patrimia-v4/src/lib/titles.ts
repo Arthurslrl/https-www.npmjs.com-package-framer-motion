@@ -1,5 +1,5 @@
 /* Titre de l'onglet, propre à chaque écran : on s'y retrouve entre plusieurs onglets,
-   dans l'historique et les favoris. L'accueil garde le titre de index.html. */
+   dans l'historique et les favoris. L'accueil garde le titre de app/index.html. */
 import { clientById } from "../data/model";
 import type { Route } from "./router";
 
