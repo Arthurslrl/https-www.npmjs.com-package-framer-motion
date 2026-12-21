@@ -1,4 +1,4 @@
-/* « Demander à Patrimia » : l'assistant IA du cabinet.
+/* « Demander à ORBE » : l'assistant IA du cabinet.
    Panneau latéral sur ordinateur, feuille presque plein écran sur mobile.
    Dialog natif (piège du focus, Échap, retour du focus gérés par le navigateur).
    Pendant la réponse, on montre ce que l'assistant consulte : on sait d'où
@@ -129,7 +129,7 @@ export function AssistantPanel() {
   };
 
   const last = a.messages[a.messages.length - 1];
-  const live = a.busy ? "Patrimia prépare sa réponse." : last?.state === "error" ? errorText(last.error ?? "unknown") : last?.state === "done" && last.role === "assistant" ? "Réponse de Patrimia reçue." : "";
+  const live = a.busy ? "ORBE prépare sa réponse." : last?.state === "error" ? errorText(last.error ?? "unknown") : last?.state === "done" && last.role === "assistant" ? "Réponse d'ORBE reçue." : "";
 
   return (
     <dialog
@@ -167,7 +167,7 @@ export function AssistantPanel() {
                 <SparkBadge size={38} />
                 <div className="min-w-0 flex-1">
                   <h2 id="ai-title" className="truncate text-[17px] font-medium tracking-[-0.01em] text-ink">
-                    Demander à Patrimia
+                    Demander à ORBE
                   </h2>
                   <p className="truncate text-[12.5px] text-ink-3">
                     <StatusLine p={a.provider} />
@@ -217,7 +217,7 @@ export function AssistantPanel() {
               )}
               <form onSubmit={onSubmit} className="flex items-end gap-2 rounded-[22px] bg-white/[0.035] p-1.5 pl-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] transition-shadow duration-300 focus-within:shadow-[inset_0_0_0_1px_rgb(201_168_108/0.55)]">
                 <label htmlFor="ai-input" className="sr-only">
-                  Ta question à Patrimia
+                  Ta question à ORBE
                 </label>
                 <textarea
                   id="ai-input"
@@ -314,7 +314,7 @@ function AssistantMsg({ m, onLink, onRetry }: { m: Msg; onLink: () => void; onRe
     <li className="flex gap-3">
       <SparkBadge size={28} className="mt-0.5" />
       <div className="min-w-0 flex-1">
-        <span className="sr-only">Réponse de Patrimia : </span>
+        <span className="sr-only">Réponse d'ORBE : </span>
         {m.steps.length > 0 && (pending ? <Steps steps={m.steps} /> : <p className="mb-2 text-[12px] leading-snug text-ink-3">Consulté : {m.steps.join(" · ")}</p>)}
         {m.text ? <Markdown text={m.text} onLink={onLink} /> : pending ? <Thinking /> : null}
         {m.state === "stopped" && <p className="mt-2 text-[12px] text-ink-3">Réponse interrompue.</p>}
@@ -389,7 +389,7 @@ function Thinking() {
           ),
         )}
       </span>
-      Patrimia réfléchit…
+      ORBE réfléchit…
     </p>
   );
 }

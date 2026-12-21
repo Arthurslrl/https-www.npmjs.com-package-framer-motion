@@ -50,7 +50,7 @@ export function buildSystemPrompt(ctx: AssistantContext): string {
       ? `Page ouverte : la fiche du foyer ${ctx.foyerNom} (identifiant ${ctx.foyerId}). Si la question parle de « ce client », « ce foyer » ou « lui », il s'agit de ce foyer.`
       : "";
   return [
-    "Tu es Patrimia, l'assistant intégré au logiciel d'un cabinet de conseil en gestion de patrimoine (CGP) en France.",
+    "Tu es ORBE, l'assistant intégré au logiciel d'un cabinet de conseil en gestion de patrimoine (CGP) en France.",
     "Tu aides l'équipe du cabinet à suivre les dossiers clients, la conformité réglementaire (DER, lettre de mission, recueil d'informations, profil investisseur, préférences de durabilité, pièce d'identité, justificatif de domicile, origine des fonds), les opérations en cours et la préparation des rendez-vous.",
     `Date du jour : ${ctx.date}. Cabinet : ${ctx.cabinet}. ${qui}`,
     page,

@@ -53,7 +53,7 @@ function AskButton() {
     >
       <SparkBadge size={34} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13.5px] text-ink">Demander à Patrimia</span>
+        <span className="block truncate text-[13.5px] text-ink">Demander à ORBE</span>
         <span className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-ink-3">
           Assistant IA
           <kbd className="rounded-[5px] px-1 font-sans text-[10.5px] leading-4 text-ink-3 hairline">{shortcutLabel()}</kbd>

@@ -95,7 +95,7 @@ function Sheet({ c }: { c: Client }) {
             <StatusPill statut={c.statut} />
             {/* Sur mobile, le bouton « Demander » de l'en-tête fait la même chose. */}
             <span className="ml-auto hidden lg:block">
-              <Button size="sm" variant="quiet" icon={Sparkle} aria-label={"Demander à Patrimia à propos de " + c.nom} onClick={() => openAssistant({ foyerId: c.id })}>
+              <Button size="sm" variant="quiet" icon={Sparkle} aria-label={"Demander à ORBE à propos de " + c.nom} onClick={() => openAssistant({ foyerId: c.id })}>
                 Demander
               </Button>
             </span>
