@@ -75,7 +75,7 @@ export function lireVersion(v: { nom: string; corps: string; url: string; date: 
   return faits;
 }
 
-const VALEUR = /^\s*(?:\+\s?|plus de\s+)?(\d[\d\s\u00A0\u202F.,]*\s?(?:%|€|\$|k|M|h|min|s|x|×)?)\s+(.{3,})$/i;
+const VALEUR = /^\s*(?:d[ée]j[àa]\s+)?(?:\+\s?|plus de\s+)?(\d[\d\s\u00A0\u202F.,]*\s?(?:%|€|\$|k|M|h|min|s|x|×)?)\s+(.{3,})$/i;
 
 /** Devine la nature d'une ligne tapée à la main. */
 export function devinerType(ligne: string): TypeFait {

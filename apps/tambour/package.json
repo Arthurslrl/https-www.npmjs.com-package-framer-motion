@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "concurrently -k -n web,api \"vite\" \"npm run dev:api\"",
     "dev:api": "tsx watch --env-file-if-exists=.env src/serveur/index.ts",
-    "build": "vite build && npm run build:serveur",
+    "build": "vite build && tsx outils/prerendu.tsx && npm run build:serveur",
     "build:serveur": "esbuild src/serveur/index.ts src/serveur/rendu/ouvrier.ts --bundle --platform=node --format=esm --target=node22 --packages=external --outdir=dist/serveur --out-extension:.js=.mjs",
     "build:apercu": "vite build --mode apercu",
     "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env dist/serveur/index.mjs",
@@ -25,7 +25,6 @@
     "@phosphor-icons/react": "^2.1.10",
     "hono": "^5.0.6",
     "mediabunny": "^1.66.8",
-    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "uqr": "^0.1.3",

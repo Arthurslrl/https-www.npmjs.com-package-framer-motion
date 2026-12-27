@@ -60,15 +60,19 @@ export function creer(env: Env, p: Projet, n: Nouveau): Contenu {
   });
 }
 
-/** Écrit avec le rédacteur intégré. Si le texte ressemble trop à un contenu récent, il essaie une autre variante. */
+/** Écrit avec le rédacteur intégré. Si le texte ressemble trop à un contenu récent, ou reprend son accroche, il essaie une autre variante. */
 export function composer(env: Env, p: Projet, fait: Fait, o: { formule?: FormuleId | undefined; format?: Format | undefined; style?: StyleId | undefined; prevuLe?: string | undefined; graine?: string } = {}): Contenu {
   const faits = faitsDe(env, p.id);
   const possibles = formulesPour(fait, faits, p);
   const formule = o.formule && possibles.includes(o.formule) ? o.formule : possibles[0];
   if (!formule) throw new Souci(422, fait.type === 'question' ? 'Ajoute la réponse à cette question, elle deviendra un contenu.' : 'Ce fait demande plus de matière. Complète le détail.');
   const pourLe = o.prevuLe ?? env.maintenant().toISOString();
-  let texte = rediger({ projet: p, fait, autres: faits, formule, pourLe, graine: o.graine ?? '' });
-  for (let i = 1; i < 5 && controler(env, p, texte).points.some((x) => x.genre === 'doublon'); i++) texte = rediger({ projet: p, fait, autres: faits, formule, pourLe, graine: `${o.graine ?? ''}${i}` });
+  const recents = contenusDe(env, p.id).filter((c) => c.statut !== 'ecarte' && Math.abs(Date.parse(c.prevuLe ?? c.creeLe) - Date.parse(pourLe)) < 21 * DUREE_JOUR);
+  const accroches = new Set(recents.map((c) => titreDe(c.diapos)));
+  const ecrire = (i: number) => rediger({ projet: p, fait, autres: faits, formule, pourLe, graine: `${o.graine ?? ''}${i || ''}` });
+  const deja = (t: ReturnType<typeof ecrire>) => accroches.has(titreDe(t.diapos)) || controler(env, p, t).points.some((x) => x.genre === 'doublon');
+  let texte = ecrire(0);
+  for (let i = 1; i < 14 && deja(texte); i++) texte = ecrire(i);
   return creer(env, p, { ...texte, formule, format: o.format ?? 'video', style: o.style ?? p.styles[0] ?? 'affiche', origine: 'integre', ...(o.prevuLe ? { prevuLe: o.prevuLe } : {}) });
 }
 

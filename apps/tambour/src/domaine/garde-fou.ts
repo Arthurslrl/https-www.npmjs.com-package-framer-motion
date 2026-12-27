@@ -90,7 +90,8 @@ export function verifier(contenu: Averifier, projet: Pick<Projet, 'nom' | 'angle
       }
     }
     if (diapo?.genre !== 'avis') {
-      for (const m of texte.matchAll(/[«“"]\s*([^»”"]{18,}?)\s*[»”"]/g)) {
+      const cites = diapo?.genre === 'livraison' ? diapo.texte : texte;
+      for (const m of cites.matchAll(/[«“"]\s*([^»”"]{18,}?)\s*[»”"]/g)) {
         const cite = normaliser(m[1]!.replace(/…/g, ' '));
         const source = sources.find((s) => s.brut.includes(cite));
         if (source) prouve.push({ extrait: m[1]!, faitId: source.f.id });

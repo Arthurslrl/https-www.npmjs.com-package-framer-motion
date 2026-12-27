@@ -101,7 +101,9 @@ export function creerServeur(r: Reglages) {
     const page = readFileSync(join(r.statique, 'index.html'), 'utf8').replaceAll('__URL__', env.url);
     app.get('/robots.txt', (c) => c.text(`User-agent: *\nAllow: /$\nDisallow: /app\nDisallow: /envoi/\nDisallow: /api/\nSitemap: ${env.url}/sitemap.xml\n`));
     app.get('/sitemap.xml', (c) => c.body(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${env.url}/</loc></url></urlset>`, 200, { 'content-type': 'application/xml' }));
-    const vers = (chemin: string) => (c: Context) => c.html(page, 200, { 'cache-control': 'no-cache', ...(chemin === '/' ? {} : { 'x-robots-tag': 'noindex' }) });
+    // L'accueil est pré-rendu. L'app part d'une page vide, sinon il apparaîtrait un instant avant elle.
+    const vide = page.replace(/<!--accueil-->[\s\S]*<!--\/accueil-->/, '<div id="racine"></div>');
+    const vers = (chemin: string) => (c: Context) => c.html(chemin === '/' ? page : vide, 200, { 'cache-control': 'no-cache', ...(chemin === '/' ? {} : { 'x-robots-tag': 'noindex' }) });
     app.get('/', vers('/'));
     app.get('/app', vers('/app'));
     app.get('/envoi/:jeton', vers('/envoi'));

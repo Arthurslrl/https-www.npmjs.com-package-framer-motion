@@ -26,11 +26,12 @@ export function adresser(texte: string, ton: Ton, langue: Langue): string {
 }
 
 const NOMS_EN_ER = /^(papier|calendrier|dossier|fichier|clavier|courrier|panier|premier|dernier|escalier|atelier|cahier|métier|quartier|chantier|poster|filter|avenir|plaisir|souvenir|loisir|désir)$/i;
-const VERBES_EN_RE = /^(prendre|mettre|suivre|répondre|écrire|lire|faire|joindre|vendre|comprendre|connaître|remettre|transmettre|inscrire|traduire|réduire|produire|construire|rendre|attendre|entendre|permettre|apprendre|reprendre|surprendre)$/i;
+/** Les verbes en -re, par famille : « revendre » suit « vendre ». */
+const VERBES_EN_RE = /^(?:\p{L}*(?:mettre|battre|prendre|vendre|tendre|pendre|rendre|fendre|scendre|pondre|fondre|perdre|mordre|soudre|joindre|teindre|peindre|craindre|plaindre|duire|struire|crire|suivre|vivre|naître|paraître|rompre|clure|vaincre|plaire|traire)|être|(?:re|contre|inter|pré)?dire|(?:re|é)?lire|(?:re|dé|satis)?faire|(?:sou)?rire|boire|croire|cuire|nuire|suffire|(?:ac)?croître|coudre|moudre)$/iu;
 
 export function estInfinitif(groupe: string): boolean {
   const mot = /^(?:(?:se|ne|pas|plus|mieux|tout|bien)\s+)*([\p{L}-]+)/iu.exec(groupe.trim())?.[1] ?? '';
-  return (/(er|ir|oir)$/i.test(mot) && mot.length > 3 && !NOMS_EN_ER.test(mot)) || VERBES_EN_RE.test(mot);
+  return (/(er|ir|oir|ïr)$/i.test(mot) && mot.length > 3 && !NOMS_EN_ER.test(mot)) || VERBES_EN_RE.test(mot);
 }
 
 /** Retire le verbe d'annonce : « Ajout du partage de liste » devient « Partage de liste ». */

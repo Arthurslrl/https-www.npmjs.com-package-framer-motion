@@ -62,6 +62,8 @@ export interface Projet {
   fuseau: string;
   /** Ajoute « Texte écrit avec une IA » à la légende. */
   mentionIa: boolean;
+  /** Projet d'exemple : ses résultats sont fictifs et l'app le dit. */
+  exemple?: boolean;
   depot?: string;
   appStore?: { id: string; pays: string };
   creeLe: string;
