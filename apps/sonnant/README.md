@@ -69,6 +69,12 @@ Les applications déjà installées lisent ce fichier sur le site, sans mise à 
 
 **Un client a perdu Pro en changeant d'appareil** : il copie son lien d'activation depuis l'ancien (Réglages, Sonnant Pro). S'il ne l'a plus, retrouvez son paiement dans Stripe, ouvrez la session de paiement et envoyez-lui `https://votre-site/?achat=cs_live_…`.
 
+**Sur iPhone**, l'app s'installe depuis Safari : Partager, puis « Sur l'écran d'accueil ». Trois limites viennent d'Apple :
+
+- Safari peut effacer les données d'un site non ouvert pendant 7 jours. L'app installée y échappe, et Sonnant propose donc de l'installer.
+- L'app installée ne voit ni les factures ni l'abonnement enregistrés dans Safari. On les emporte avec une sauvegarde, et avec le lien d'activation à coller dans Réglages, Sonnant Pro.
+- La version web n'envoie pas de notification. Chaque étape peut être ajoutée à l'agenda du téléphone.
+
 **Les règles juridiques** (procédures, montants, délais) sont dans `src/domaine/suites.ts` et `src/domaine/penalites.ts`. Faites-les relire par un juriste avant la mise en vente, puis une fois par an.
 
 ## Vérifier

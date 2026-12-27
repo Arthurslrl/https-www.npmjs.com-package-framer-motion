@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { DANS_SAFARI } from '../../appareil/iphone';
 import { copier } from '../../appareil/partage';
 import { LIMITE_GRATUITE } from '../../config';
 import { definirPro, useEtat } from '../../etat/magasin';
@@ -7,7 +8,7 @@ import lettre from '../../images/lettre.webp';
 import { boutique, type Boutique, type Offre } from '../../pro/boutique';
 import type { OffreId } from '../../pro/licence';
 import { annoncer, annoncerErreur } from '../annonce';
-import { Entete, Lien } from '../base';
+import { Champ, Entete, Feuillet, Lien } from '../base';
 import { Icone } from '../icones';
 import { retour, type Route } from '../routes';
 
@@ -28,12 +29,58 @@ const AVANTAGES = [
   'Des décomptes sans la mention Sonnant',
 ];
 
+/** Colle un lien d'activation. Indispensable sur iPhone : le lien s'ouvre dans Safari, jamais dans l'app installée. */
+function Activer({ onFermer }: { onFermer: () => void }) {
+  const [lien, setLien] = useState('');
+  const [erreur, setErreur] = useState<string | null>(null);
+  const [occupe, setOccupe] = useState(false);
+  const valider = async (e: FormEvent) => {
+    e.preventDefault();
+    setOccupe(true);
+    try {
+      await (await boutique()).activer?.(lien);
+      annoncer('Sonnant Pro est actif');
+      onFermer();
+    } catch (x) {
+      setErreur(x instanceof Error ? x.message : 'Réessayez dans un instant.');
+      setOccupe(false);
+    }
+  };
+  return (
+    <Feuillet titre="Activer Pro" onFermer={onFermer}>
+      <form onSubmit={(e) => void valider(e)} noValidate>
+        <Champ
+          nom="lien"
+          libelle="Lien d’activation"
+          valeur={lien}
+          onChange={(v) => {
+            setLien(v);
+            setErreur(null);
+          }}
+          erreur={erreur}
+          aide="Copiez-le là où vous avez payé : Réglages, Sonnant Pro."
+        />
+        <button type="submit" className="bouton large" disabled={occupe || !lien.trim()}>
+          {occupe ? 'Un instant…' : 'Activer Pro'}
+        </button>
+      </form>
+    </Feuillet>
+  );
+}
+
 export function MurPro({ route, raison }: { route: Route; raison?: 'limite' }) {
   const pro = useEtat((e) => e.pro);
   const [offres, setOffres] = useState<Offre[] | null>(null);
   const [mode, setMode] = useState<Boutique['mode'] | null>(null);
   const [choix, setChoix] = useState<OffreId>('annuel');
   const [occupe, setOccupe] = useState(false);
+  const [activer, setActiver] = useState(false);
+  const [lien, setLien] = useState<string | null>(null);
+
+  // Lu d'avance : Safari refuse la copie si elle n'a pas lieu au moment même où l'on touche le bouton.
+  useEffect(() => {
+    if (pro) void boutique().then(async (b) => setLien((await b.lienActivation?.()) ?? null));
+  }, [pro]);
 
   useEffect(() => {
     let actif = true;
@@ -96,14 +143,15 @@ export function MurPro({ route, raison }: { route: Route; raison?: 'limite' }) {
               <button
                 type="button"
                 className="bouton bouton-second large"
-                onClick={async () => {
-                  const lien = await (await boutique()).lienActivation?.();
-                  annoncer(lien && (await copier(lien)) ? 'Lien copié' : 'Le lien n’a pas pu être copié.');
-                }}
+                disabled={!lien}
+                onClick={async () => annoncer(lien && (await copier(lien)) ? 'Lien copié' : 'Le lien n’a pas pu être copié.')}
               >
                 <Icone nom="copier" /> Copier mon lien d’activation
               </button>
-              <p className="note">Ouvrez-le sur votre autre appareil pour y activer Pro. Gardez-le pour vous : il sert aussi si vous changez de téléphone.</p>
+              <p className="note">
+                {DANS_SAFARI ? 'Copiez ce lien, puis collez-le dans l’app installée : Réglages, Sonnant Pro. ' : 'Ouvrez-le sur votre autre appareil pour y activer Pro. Sur iPhone, collez-le dans l’app : Réglages, Sonnant Pro. '}
+                Gardez-le pour vous : il sert aussi si vous changez de téléphone.
+              </p>
             </>
           )}
           {mode === 'apercu' && (
@@ -168,8 +216,14 @@ export function MurPro({ route, raison }: { route: Route; raison?: 'limite' }) {
               Restaurer un achat
             </button>
           )}
+          {mode === 'web' && (
+            <button type="button" className="lien" onClick={() => setActiver(true)}>
+              J’ai déjà un lien d’activation
+            </button>
+          )}
           <Lien vers={{ nom: 'legal' }}>Conditions et confidentialité</Lien>
         </p>
+        {activer && <Activer onFermer={() => setActiver(false)} />}
       </div>
     </>
   );

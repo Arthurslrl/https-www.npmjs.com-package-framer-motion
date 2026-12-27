@@ -28,9 +28,14 @@ const navigateur = await chromium.launch();
 /** Le texte tel qu'on le lit : espaces insécables ramenées à des espaces simples. */
 const net = (t) => t.replace(/[\u00a0\u202f]/g, ' ');
 
-async function ouvrir({ donnees = null, ancre = '', largeur = 390, hauteur = 844, date = heure, sobre = false, tactile = false } = {}) {
-  const contexte = await navigateur.newContext({ viewport: { width: largeur, height: hauteur }, locale: 'fr-FR', timezoneId: 'Europe/Paris', acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'], serviceWorkers: 'block', reducedMotion: sobre ? 'reduce' : 'no-preference', hasTouch: tactile, isMobile: tactile });
+const UA_IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1';
+
+/** `iphone` : 'safari' pour le site ouvert dans Safari, 'installe' pour l'app lancée depuis l'écran d'accueil. */
+async function ouvrir({ donnees = null, ancre = '', largeur = 390, hauteur = 844, date = heure, sobre = false, tactile = false, iphone = null } = {}) {
+  if (iphone) tactile = true;
+  const contexte = await navigateur.newContext({ viewport: { width: largeur, height: hauteur }, locale: 'fr-FR', timezoneId: 'Europe/Paris', acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'], serviceWorkers: 'block', reducedMotion: sobre ? 'reduce' : 'no-preference', hasTouch: tactile, isMobile: tactile, ...(iphone && { userAgent: UA_IPHONE }) });
   const page = await contexte.newPage();
+  if (iphone === 'installe') await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
   page.setDefaultTimeout(6000);
   const soucis = [];
   page.on('pageerror', (e) => soucis.push(e.message));
@@ -198,6 +203,56 @@ const scenarios = {
     await o.appuyer('Réglages', 'link');
     await o.appuyer('Gérer');
     await o.page.waitForURL(/portail=ouvert/);
+    return o;
+  },
+
+  async 'iPhone : l’app installée s’active avec le lien collé'() {
+    const achat = await ouvrir({ iphone: 'safari' });
+    await achat.passerPro();
+    await achat.voir('collez-le dans l’app installée');
+    await achat.appuyer('Copier mon lien d’activation');
+    await achat.voir('Lien copié', '.annonces');
+    const lien = await achat.page.evaluate(() => navigator.clipboard.readText());
+    await achat.fermer();
+    const o = await ouvrir({ iphone: 'installe', donnees: DONNEES, ancre: '#pro' });
+    await o.appuyer('J’ai déjà un lien d’activation');
+    await o.page.getByLabel('Lien d’activation').fill('https://exemple.fr/#activer=abc.def');
+    await o.appuyer('Activer Pro');
+    await o.voir('n’est pas valable', 'dialog');
+    await o.page.getByLabel('Lien d’activation').fill(`  ${lien}\n`);
+    await o.appuyer('Activer Pro');
+    await o.voir('Pro est actif sur cet appareil');
+    assert.equal(await o.page.locator('dialog[open]').count(), 0);
+    await o.page.reload();
+    await o.voir('Pro est actif sur cet appareil');
+    return o;
+  },
+
+  async 'iPhone : Safari propose d’installer sans perdre ses factures'() {
+    const neuf = await ouvrir({ iphone: 'safari' });
+    await neuf.appuyer('Installer Sonnant');
+    await neuf.voir('Sur l’écran d’accueil', 'dialog');
+    assert.equal(await neuf.page.getByRole('button', { name: 'Exporter mes factures' }).count(), 0);
+    await neuf.fermer();
+    for (const autre of [{ iphone: 'installe' }, { tactile: true }]) {
+      const o = await ouvrir({ ...autre, donnees: DONNEES });
+      assert.equal(await o.page.getByRole('button', { name: 'Installer Sonnant' }).count(), 0);
+      await o.fermer();
+    }
+    const o = await ouvrir({ iphone: 'safari', donnees: DONNEES });
+    await o.voir('Safari peut effacer vos factures');
+    await o.appuyer('Installer Sonnant');
+    const sauvegarde = JSON.parse(readFileSync(await o.telecharger('Exporter mes factures'), 'utf8'));
+    assert.equal(sauvegarde.factures.length, DONNEES.factures.length);
+    await o.voir('Importer une sauvegarde', 'dialog');
+    return o;
+  },
+
+  async 'le site ne promet pas de notification'() {
+    const reglees = { ...DONNEES, factures: DONNEES.factures.map((f) => ({ ...f, soldeeLe: f.soldeeLe ?? AUJOURDHUI.slice(0, 10) })) };
+    const o = await ouvrir({ donnees: reglees });
+    await o.voir('Toutes vos factures sont réglées');
+    assert.doesNotMatch(await o.page.locator('main').innerText(), /préviendra/);
     return o;
   },
 

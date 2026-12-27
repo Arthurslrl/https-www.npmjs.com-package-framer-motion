@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { autoriserRappels } from '../../appareil/rappels';
-import { EST_NATIF, partagerFichier } from '../../appareil/partage';
+import { EST_NATIF } from '../../appareil/partage';
 import { EST_APERCU } from '../../config';
 import { formaterTaux, montantPourChamp } from '../../domaine/argent';
 import { lireTaux } from '../../domaine/saisie';
@@ -13,6 +13,7 @@ import { boutique, type Boutique } from '../../pro/boutique';
 import { annoncer, annoncerErreur } from '../annonce';
 import { Champ, Choix, Feuillet, Interrupteur, Lien, LigneAction } from '../base';
 import { aller } from '../routes';
+import { exporterSauvegarde } from '../sauvegarde';
 
 const RYTHMES: Record<Rythme, string> = {
   souple: 'Rappel 5 jours après l’échéance, mise en demeure au bout de 45 jours.',
@@ -47,17 +48,6 @@ export function Reglages({ etat }: { etat: Etat }) {
     if (lu < plancher) return setErreurTaux(`Le minimum légal est ${formaterTaux(plancher)}. Laissez vide pour le taux légal.`);
     setErreurTaux(null);
     majReglages({ tauxContrat: lu });
-  };
-
-  const exporter = async () => {
-    const contenu = new Blob([JSON.stringify(etat.donnees, null, 1)], { type: 'application/json' });
-    try {
-      const issue = await partagerFichier({ nom: `sonnant-${etat.aujourdhui}.json`, type: 'application/json', contenu });
-      if (issue === 'telecharge') annoncer('Sauvegarde téléchargée');
-      if (issue === 'indisponible') annoncer('Cette vue ne peut pas enregistrer de fichier.');
-    } catch (e) {
-      annoncerErreur(e);
-    }
   };
 
   const importer = async (f: File | undefined) => {
@@ -154,7 +144,7 @@ export function Reglages({ etat }: { etat: Etat }) {
       <section className="bloc">
         <h2>Vos données</h2>
         <p className="note">Elles sont enregistrées sur cet appareil seulement. Gardez une sauvegarde ailleurs.</p>
-        <LigneAction icone="partage" texte="Exporter une sauvegarde" onClick={() => void exporter()} />
+        <LigneAction icone="partage" texte="Exporter une sauvegarde" onClick={() => void exporterSauvegarde(etat)} />
         <LigneAction icone="importer" texte="Importer une sauvegarde" onClick={() => fichier.current?.click()} />
         <input ref={fichier} type="file" accept="application/json,.json" hidden onChange={(e) => void importer(e.target.files?.[0])} />
         <LigneAction icone="corbeille" texte="Tout effacer" danger onClick={() => setEffacer(true)} />

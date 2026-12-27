@@ -841,6 +841,44 @@ strong {
   border-radius: var(--rayon);
   background: var(--bleu);
 }
+.installer {
+  margin: 20px var(--marge) 0;
+}
+.calculateur .installer {
+  margin-inline: 0;
+}
+.marche {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: marche;
+}
+.marche li {
+  display: grid;
+  gap: 8px;
+  position: relative;
+  padding-left: 42px;
+  counter-increment: marche;
+}
+.marche li::before {
+  content: counter(marche);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--encre);
+  color: var(--blanc);
+  font-weight: 600;
+}
+.marche .icone {
+  vertical-align: -4px;
+}
 .bloc {
   display: grid;
   align-content: start;
@@ -1215,6 +1253,8 @@ details :is(th, td):not(:first-child) {
   gap: 6px 20px;
 }
 .pro-liens > * {
+  display: inline-flex;
+  align-items: center;
   min-height: 32px;
 }
 .legal {

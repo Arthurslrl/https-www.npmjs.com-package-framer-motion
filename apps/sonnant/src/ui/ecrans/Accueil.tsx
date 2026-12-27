@@ -1,3 +1,4 @@
+import { EST_NATIF } from '../../appareil/partage';
 import { formaterEuros } from '../../domaine/argent';
 import { totalDu } from '../../domaine/bilan';
 import { prochaineEtape } from '../../domaine/etapes';
@@ -6,6 +7,7 @@ import type { Facture } from '../../domaine/types';
 import { facturesOuvertes, type Etat } from '../../etat/magasin';
 import { Lien, Montant } from '../base';
 import { Billet } from '../Billet';
+import { Installer } from '../Installer';
 import { Rosace } from '../Rosace';
 
 export interface Tri {
@@ -62,12 +64,13 @@ export function Accueil({ etat, courante }: { etat: Etat; courante?: string }) {
           </p>
         )}
       </section>
+      <Installer etat={etat} />
       {groupe('À faire aujourd’hui', tri.aFaire, true)}
       {groupe('En attente', tri.enAttente)}
       {groupe('Pas encore échues', tri.aVenir)}
       {vide && (
         <section className="vide">
-          <p>Toutes vos factures sont réglées. Ajoutez la prochaine dès que vous l’envoyez : Sonnant vous préviendra le lendemain de l’échéance.</p>
+          <p>Toutes vos factures sont réglées. Ajoutez la prochaine dès que vous l’envoyez : {EST_NATIF ? 'Sonnant vous préviendra le lendemain de l’échéance.' : 'elle s’affichera ici dès qu’il faudra relancer.'}</p>
           <Lien vers={{ nom: 'ajouter' }} className="bouton large">
             Ajouter une facture
           </Lien>

@@ -25,6 +25,8 @@ export interface Boutique {
   gerer(): Promise<string | null>;
   /** Lien qui ouvre Pro sur un autre appareil. Sur le web seulement : les stores le font eux-mêmes. */
   lienActivation?(): Promise<string | null>;
+  /** Ouvre Pro avec le lien collé. Sur iPhone, un lien touché s'ouvre dans Safari, jamais dans l'app installée. */
+  activer?(lien: string): Promise<void>;
 }
 
 export const OFFRES_WEB: Offre[] = [

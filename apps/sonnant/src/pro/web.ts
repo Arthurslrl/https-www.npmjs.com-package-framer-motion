@@ -41,17 +41,17 @@ async function terminerAchat(session: string): Promise<boolean> {
   return actif;
 }
 
-const ACTIVATION = /^#activer=([\w.-]+)$/;
+const ACTIVATION = /#activer=([\w.-]+)\s*$/;
+const LIEN_ILLISIBLE = 'Ce lien d’activation n’est pas valable. Copiez-le à nouveau depuis l’appareil où Pro est actif.';
 
 /** Ouvre Pro sur un deuxième appareil, à partir du lien copié sur le premier. */
-async function activerParLien(jeton: string): Promise<boolean> {
-  history.replaceState(null, '', '/');
-  if (!(await lireLicence(jeton, CLE_LICENCE))) throw new Error('Ce lien d’activation n’est pas valable. Copiez-le à nouveau depuis l’appareil où Pro est actif.');
+async function activerParLien(lien: string): Promise<void> {
+  const jeton = ACTIVATION.exec(lien)?.[1];
+  if (!jeton || !(await lireLicence(jeton, CLE_LICENCE))) throw new Error(LIEN_ILLISIBLE);
   await ecrire(CLES.licence, jeton);
   // Le lien a pu être copié il y a longtemps : si sa licence est finie, Stripe dit si l'abonnement court toujours.
   if (!(await appliquer(jeton))) await renouveler(jeton);
   if (!lireEtat().pro) throw new Error('L’abonnement de ce lien n’est plus actif.');
-  return true;
 }
 
 /** Une licence proche de sa fin, ou vieille de trois jours, est revérifiée auprès de Stripe. */
@@ -72,8 +72,12 @@ export const boutiqueWeb: Boutique = {
   async demarrer() {
     const session = new URLSearchParams(location.search).get('achat');
     if (session && (await terminerAchat(session))) return 'active';
-    const lien = ACTIVATION.exec(location.hash);
-    if (lien && (await activerParLien(lien[1]))) return 'active';
+    const lien = location.hash;
+    if (ACTIVATION.test(lien)) {
+      history.replaceState(null, '', '/');
+      await activerParLien(lien);
+      return 'active';
+    }
     const jeton = await lire(CLES.licence);
     if (jeton) {
       const licence = await lireLicence(jeton, CLE_LICENCE);
@@ -98,6 +102,7 @@ export const boutiqueWeb: Boutique = {
     const jeton = await lire(CLES.licence);
     return jeton && `${location.origin}/#activer=${jeton}`;
   },
+  activer: activerParLien,
   async gerer() {
     const jeton = await lire(CLES.licence);
     return jeton ? (await appeler<{ url: string }>('portail', { jeton })).url : null;

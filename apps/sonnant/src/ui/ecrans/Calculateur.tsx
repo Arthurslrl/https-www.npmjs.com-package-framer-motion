@@ -8,12 +8,14 @@ import { remplacerDonnees, useEtat } from '../../etat/magasin';
 import { exemples } from '../../exemples';
 import { Champ, Choix, Lien, memoriser, Montant, useBrouillon } from '../base';
 import { Medaillon } from '../Billet';
+import { Installer } from '../Installer';
 import { aller } from '../routes';
 import { CLE_AJOUT } from './Formulaire';
 
 /** Premier écran : la promesse, vérifiable en dix secondes, sans compte à créer. */
 export function Calculateur() {
-  const { aujourdhui, taux } = useEtat((e) => e);
+  const etat = useEtat((e) => e);
+  const { aujourdhui, taux } = etat;
   const [b, modifier] = useBrouillon('sonnant.calcul', { montant: '', echeance: '', type: 'entreprise' as TypeClient });
 
   const montant = lireMontant(b.montant);
@@ -90,6 +92,7 @@ export function Calculateur() {
           Sans compte. Vos factures restent sur votre appareil. <Lien vers={{ nom: 'reglages' }}>Importer une sauvegarde</Lien>
         </p>
       </div>
+      <Installer etat={etat} />
     </div>
   );
 }
