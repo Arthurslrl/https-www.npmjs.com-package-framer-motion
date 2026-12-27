@@ -122,7 +122,7 @@ export function MurPro({ route, raison }: { route: Route; raison?: 'limite' }) {
       <Entete titre="Sonnant Pro" route={route} />
       <div className="pro">
         <p className="pro-titre">Récupérez une seule indemnité de 40&nbsp;€, et l’année est payée.</p>
-        {raison === 'limite' && <p>{`La version gratuite suit ${LIMITE_GRATUITE} factures à la fois. Réglez-en une, ou passez à Pro pour en ajouter.`}</p>}
+        {raison === 'limite' && <p>{`La version gratuite suit ${LIMITE_GRATUITE} factures à la fois. Réglez-⁠en une, ou passez à Pro pour en ajouter.`}</p>}
         <Documents />
         <ul className="avantages">
           {AVANTAGES.map((a) => (

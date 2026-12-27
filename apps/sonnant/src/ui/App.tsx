@@ -1,7 +1,7 @@
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react';
 import * as m from 'motion/react-m';
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
-import { teinterBarre } from '../appareil/barre';
+import { accorderBarre, suivreBarre } from '../appareil/barre';
 import { useEtat, type Etat } from '../etat/magasin';
 import { Annonces } from './annonce';
 import { Lien } from './base';
@@ -87,7 +87,9 @@ export function App() {
   }, [cle, etat.pret]);
 
   const decouverte = etat.donnees.factures.length === 0 && route.nom === 'accueil';
-  useEffect(() => teinterBarre(route.nom === 'accueil' && !decouverte), [route.nom, decouverte]);
+  useEffect(suivreBarre, []);
+  // Après chaque rendu : l'écran, la facture ou son étape ont pu changer la couleur du haut.
+  useEffect(accorderBarre);
 
   if (!etat.pret) return null;
 
@@ -145,6 +147,7 @@ function Cadre({ children }: { children: ReactNode }) {
   return (
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
+        <div className="haut-ecran" aria-hidden="true" />
         {children}
         <Annonces />
       </MotionConfig>

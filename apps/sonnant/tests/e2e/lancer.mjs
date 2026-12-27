@@ -28,8 +28,8 @@ const navigateur = await chromium.launch();
 /** Le texte tel qu'on le lit : espaces insécables ramenées à des espaces simples. */
 const net = (t) => t.replace(/[\u00a0\u202f]/g, ' ');
 
-async function ouvrir({ donnees = null, ancre = '', largeur = 390, hauteur = 844, date = heure, sobre = false } = {}) {
-  const contexte = await navigateur.newContext({ viewport: { width: largeur, height: hauteur }, locale: 'fr-FR', timezoneId: 'Europe/Paris', acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'], serviceWorkers: 'block', reducedMotion: sobre ? 'reduce' : 'no-preference' });
+async function ouvrir({ donnees = null, ancre = '', largeur = 390, hauteur = 844, date = heure, sobre = false, tactile = false } = {}) {
+  const contexte = await navigateur.newContext({ viewport: { width: largeur, height: hauteur }, locale: 'fr-FR', timezoneId: 'Europe/Paris', acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'], serviceWorkers: 'block', reducedMotion: sobre ? 'reduce' : 'no-preference', hasTouch: tactile, isMobile: tactile });
   const page = await contexte.newPage();
   page.setDefaultTimeout(6000);
   const soucis = [];
@@ -331,6 +331,34 @@ const scenarios = {
     assert.deepEqual(trouves, []);
     const o = await ouvrir({ donnees: vides, largeur: 320, hauteur: 568 });
     assert.equal(await o.page.evaluate(() => document.documentElement.scrollWidth), 320);
+    return o;
+  },
+
+  async 'la barre d’état du téléphone reste lisible'() {
+    const o = await ouvrir({ donnees: DONNEES });
+    await o.page.addStyleTag({ content: ':root { --haut: 40px !important; }' });
+    const haut = () => o.page.evaluate(() => ({ annonce: document.querySelector('meta[name=theme-color]').content, bandeau: getComputedStyle(document.querySelector('.haut-ecran')).backgroundColor, hauteur: document.querySelector('.haut-ecran').offsetHeight }));
+    const attendre = async (couleur, rgb) => {
+      await o.page.waitForFunction((c) => document.querySelector('meta[name=theme-color]').content === c, couleur, { timeout: 3000 });
+      assert.deepEqual(await haut(), { annonce: couleur, bandeau: rgb, hauteur: 40 });
+    };
+    await o.page.evaluate(() => scrollTo(0, 1));
+    await attendre('#16215b', 'rgb(22, 33, 91)');
+    await o.page.evaluate(() => scrollTo(0, 600));
+    await attendre('#f6f7fb', 'rgb(246, 247, 251)');
+    await o.page.evaluate(() => { location.hash = '#encaisse'; });
+    await attendre('#b4e0c5', 'rgb(180, 224, 197)');
+    await o.page.evaluate(() => { location.hash = '#reglages'; });
+    await attendre('#f6f7fb', 'rgb(246, 247, 251)');
+    return o;
+  },
+
+  async 'un champ de date vide dit quoi faire sur téléphone'() {
+    const o = await ouvrir({ donnees: vides, tactile: true });
+    const invite = o.page.locator('.date-vide');
+    assert.equal(await invite.isVisible(), true);
+    await o.page.getByLabel('À payer avant le').fill('2026-11-30');
+    assert.equal(await invite.count(), 0);
     return o;
   },
 

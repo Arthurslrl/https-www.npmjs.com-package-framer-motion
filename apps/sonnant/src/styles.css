@@ -244,6 +244,14 @@ strong {
 .ecran {
   padding-bottom: calc(var(--barre) + var(--bas) + 32px);
 }
+/* Sous l'heure et la batterie du téléphone. Sa couleur suit le bandeau du haut, voir appareil/barre.ts. */
+.haut-ecran {
+  position: fixed;
+  z-index: 6;
+  inset: 0 0 auto;
+  height: var(--haut);
+  background: var(--haut-couleur, var(--papier));
+}
 .volet-liste,
 .volet-defaut {
   display: none;
@@ -605,6 +613,32 @@ strong {
   border-radius: var(--rayon-bouton);
   background: var(--blanc);
   transition: border-color 0.15s;
+}
+.date-vide {
+  display: none;
+}
+/* Les téléphones n'affichent rien dans un champ de date vide. */
+@media (pointer: coarse) {
+  .saisie:has(.date-vide) {
+    position: relative;
+  }
+  .saisie > .date-vide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px 0 14px;
+    color: #6b739a;
+    pointer-events: none;
+  }
+  .date-vide .icone {
+    color: var(--encre);
+  }
+  .date-vide + input::-webkit-datetime-edit,
+  .date-vide + input::-webkit-calendar-picker-indicator {
+    opacity: 0;
+  }
 }
 .saisie:focus-within {
   border-color: var(--encre);
@@ -1349,6 +1383,12 @@ details :is(th, td):not(:first-child) {
   }
 }
 
+@media (max-width: 699px) {
+  .calculateur h1 span {
+    max-width: 9em;
+  }
+}
+
 /* iPad en portrait : la couleur va d'un bord à l'autre, les billets se rangent par deux. */
 @media (min-width: 700px) and (max-width: 999px) {
   .volet-courant {
@@ -1388,6 +1428,9 @@ details :is(th, td):not(:first-child) {
 }
 
 @media (min-width: 1000px) {
+  .haut-ecran {
+    display: none;
+  }
   .coque {
     display: grid;
     grid-template-columns: 104px minmax(0, 1fr);

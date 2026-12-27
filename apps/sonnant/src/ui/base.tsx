@@ -96,6 +96,12 @@ export function Champ({ nom, libelle, valeur, onChange, erreur, aide, type = 'te
     <div className={`champ${erreur ? ' champ-erreur' : ''}`}>
       <label htmlFor={id}>{libelle}</label>
       <div className="saisie">
+        {type === 'date' && !valeur && (
+          <span className="date-vide" aria-hidden="true">
+            Choisir
+            <Icone nom="agenda" />
+          </span>
+        )}
         {lignes ? (
           <textarea {...communs} rows={lignes} onChange={(e) => onChange(e.target.value)} />
         ) : (

@@ -49,28 +49,49 @@ jobs:
           name: sonnant-test-android
           path: apps/sonnant/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+  # Ouvre cet APK sur un Android 14 d'origine, puis sur le plus récent : la page n'y gère pas la barre d'état pareil.
+  essai-android:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['34', recent]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v4
+        with: { name: sonnant-test-android, path: apps/sonnant }
       - name: Démarrer un téléphone Android
-        timeout-minutes: 8
+        timeout-minutes: 10
         env:
+          VERSION: ${{ matrix.version }}
           # Sans cela, avdmanager et l'émulateur ne cherchent pas l'appareil au même endroit.
           ANDROID_AVD_HOME: /home/runner/.android/avd
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          image='system-images;android-34;google_apis;x86_64'
           outils="$ANDROID_HOME/cmdline-tools/latest/bin"
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           mkdir -p "$ANDROID_AVD_HOME"
+          if [ "$VERSION" = recent ]; then
+            image=$("$outils/sdkmanager" --list 2>/dev/null | grep -oE 'system-images;android-[0-9.]+;google_apis;x86_64' | sort -Vu | tail -1)
+          else
+            image="system-images;android-$VERSION;google_apis;x86_64"
+          fi
+          echo "Image : $image"
           (yes || true) | "$outils/sdkmanager" --install emulator platform-tools "$image" > /dev/null
           echo no | "$outils/avdmanager" create avd -n essai -k "$image" -d pixel_6
-          "$ANDROID_HOME/emulator/emulator" -list-avds
           nohup "$ANDROID_HOME/emulator/emulator" -avd essai -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/emulateur.log 2>&1 &
-          timeout 240 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 2; done' || { cat /tmp/emulateur.log; adb devices; exit 1; }
-      - run: node tests/natif/android.mjs android/app/build/outputs/apk/debug/app-debug.apk
+          timeout 360 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 2; done' || { cat /tmp/emulateur.log; adb devices; exit 1; }
+      - run: node tests/natif/android.mjs app-debug.apk
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: captures-android, path: apps/sonnant/tests/natif/sortie, if-no-files-found: ignore }
+        with: { name: "captures-android-${{ matrix.version }}", path: apps/sonnant/tests/natif/sortie, if-no-files-found: ignore }
 
   # Compile le projet iOS et l'ouvre dans un simulateur. Publier demande un compte Apple et une signature, faits sur un Mac.
   ios:
