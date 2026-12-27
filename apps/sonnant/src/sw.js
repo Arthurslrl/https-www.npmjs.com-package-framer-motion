@@ -1,6 +1,8 @@
 /* Service worker : l'app s'ouvre sans réseau. Les noms de fichiers portent leur empreinte, le cache ne vieillit donc jamais. */
 const CACHE = 'sonnant-__VERSION__';
 const FICHIERS = ['__FICHIERS__'];
+// Un hébergeur qui envoie « Vary: Origin » rendrait sinon les fichiers en cache introuvables.
+const TROUVER = { ignoreVary: true };
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -25,8 +27,8 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
   if (e.request.mode === 'navigate') {
     // La page d'abord depuis le réseau, pour recevoir les mises à jour ; depuis le cache si l'on est hors connexion.
-    e.respondWith(fetch(e.request).catch(() => caches.match('/')));
+    e.respondWith(fetch(e.request).catch(() => caches.match('/', TROUVER)));
     return;
   }
-  e.respondWith(caches.match(e.request).then((r) => r ?? fetch(e.request)));
+  e.respondWith(caches.match(e.request, TROUVER).then((r) => r ?? fetch(e.request)));
 });

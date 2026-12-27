@@ -56,6 +56,8 @@ export async function servir(dossier, port) {
     try {
       const contenu = await readFile(join(dossier, chemin));
       for (const r of regles) if (r.motif.test(url.pathname)) for (const [n, v] of r.entetes) if (n !== 'Strict-Transport-Security') res.setHeader(n, v);
+      // Certains hébergeurs l'envoient : le cache hors connexion doit fonctionner quand même.
+      res.setHeader('Vary', 'Origin, Accept-Encoding');
       res.writeHead(200, { 'Content-Type': TYPES[extname(chemin)] ?? 'application/octet-stream' }).end(contenu);
     } catch {
       res.writeHead(404).end();
