@@ -36,11 +36,17 @@ interface Enregistreur {
   save(f: { filename: string; data: Blob }): Promise<unknown>;
 }
 
+interface Hote {
+  use?(nom: string): Promise<Enregistreur | null>;
+}
+
+/** Présent quand l'aperçu est ouvert sur claude.ai, absent quand le fichier est ouvert seul dans un navigateur. */
+const hoteApercu = (): Hote | undefined => (window as { claude?: Hote }).claude;
+
 /** Dans l'aperçu hébergé sur claude.ai, seule la page hôte peut enregistrer un fichier, avec l'accord du lecteur. */
-async function enregistrerParLHote(f: Fichier): Promise<IssuePartage> {
-  const hote = (window as { claude?: { use?(nom: string): Promise<Enregistreur | null> } }).claude;
+async function enregistrerParLHote(hote: Hote, f: Fichier): Promise<IssuePartage> {
   const delaiDepasse = new Promise<null>((ok) => setTimeout(() => ok(null), 5000));
-  const enregistreur = await Promise.race([hote?.use?.('downloads') ?? null, delaiDepasse]);
+  const enregistreur = await Promise.race([hote.use?.('downloads') ?? null, delaiDepasse]);
   if (!enregistreur) return 'indisponible';
   try {
     await enregistreur.save({ filename: f.nom, data: f.contenu });
@@ -52,7 +58,8 @@ async function enregistrerParLHote(f: Fichier): Promise<IssuePartage> {
 
 /** Ouvre le menu de partage du téléphone, ou télécharge le fichier sur ordinateur. */
 export async function partagerFichier(f: Fichier): Promise<IssuePartage> {
-  if (EST_APERCU) return enregistrerParLHote(f);
+  const hote = EST_APERCU && hoteApercu();
+  if (hote) return enregistrerParLHote(hote, f);
   if (EST_NATIF) return partagerNatif(f);
 
   const fichier = new File([f.contenu], f.nom, { type: f.type });
