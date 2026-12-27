@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-*
+.env
+.env.*
+!.env.example
+.netlify
+tests/e2e/sortie
+*.keystore
+*.jks
+key.properties

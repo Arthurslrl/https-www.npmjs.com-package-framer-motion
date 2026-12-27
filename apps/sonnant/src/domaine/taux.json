@@ -1,0 +1,21 @@
+{
+  "note": "Taux en centièmes de pour cent. bce : taux des opérations principales de refinancement au 1er jour du semestre. legal : taux d'intérêt légal, créances professionnelles. À compléter chaque 1er janvier et 1er juillet.",
+  "majLe": "2026-12-27",
+  "semestres": [
+    {"annee": 2020, "s": 1, "bce": 0, "legal": null},
+    {"annee": 2020, "s": 2, "bce": 0, "legal": null},
+    {"annee": 2021, "s": 1, "bce": 0, "legal": null},
+    {"annee": 2021, "s": 2, "bce": 0, "legal": null},
+    {"annee": 2022, "s": 1, "bce": 0, "legal": 76},
+    {"annee": 2022, "s": 2, "bce": 0, "legal": 77},
+    {"annee": 2023, "s": 1, "bce": 250, "legal": 206},
+    {"annee": 2023, "s": 2, "bce": 400, "legal": 422},
+    {"annee": 2024, "s": 1, "bce": 450, "legal": 507},
+    {"annee": 2024, "s": 2, "bce": 425, "legal": 492},
+    {"annee": 2025, "s": 1, "bce": 315, "legal": 371},
+    {"annee": 2025, "s": 2, "bce": 215, "legal": 276},
+    {"annee": 2026, "s": 1, "bce": 215, "legal": 262},
+    {"annee": 2026, "s": 2, "bce": 240, "legal": 275},
+    {"annee": 2027, "s": 1, "bce": 290, "legal": 333}
+  ]
+}

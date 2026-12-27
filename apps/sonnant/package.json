@@ -1,0 +1,52 @@
+{
+  "name": "sonnant",
+  "version": "1.0.0",
+  "description": "Sonnant : relancer ses factures impayées et réclamer ce qui est dû, au centime.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:apercu": "tsc --noEmit && vite build --mode apercu",
+    "types": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e/lancer.mjs",
+    "cles": "node outils/cles.mjs",
+    "lancement": "node outils/lancement.mjs",
+    "icones": "node outils/icones.mjs",
+    "mobile": "npm run build && cap sync"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/preferences": "^9.0.3",
+    "@capacitor/share": "^9.0.3",
+    "@capacitor/status-bar": "^9.0.3",
+    "@revenuecat/purchases-capacitor": "^15.5.1",
+    "jspdf": "^4.2.1",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@expo-google-fonts/besley": "^0.4.1",
+    "@expo-google-fonts/hanken-grotesk": "^0.4.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}

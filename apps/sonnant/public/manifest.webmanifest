@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Sonnant",
+  "short_name": "Sonnant",
+  "description": "Relancez vos factures impayées et réclamez ce qui vous est dû, au centime.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#16215b",
+  "theme_color": "#16215b",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    { "src": "/icones/icone.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icones/icone-masquable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [{ "name": "Ajouter une facture", "url": "/#ajouter" }]
+}

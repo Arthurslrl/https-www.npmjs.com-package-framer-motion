@@ -1,0 +1,64 @@
+name: Sonnant
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['apps/sonnant/**', '.github/workflows/sonnant.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonnant-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: apps/sonnant
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: apps/sonnant/package-lock.json }
+      - run: npm ci
+      - run: npm test
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+  # APK de test : il s'installe directement sur un téléphone, et Pro s'y ouvre sans payer.
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: apps/sonnant/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run mobile
+        env: { VITE_PRO_ESSAI: '1' }
+      - run: ./gradlew assembleDebug --no-daemon
+        working-directory: apps/sonnant/android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sonnant-test-android
+          path: apps/sonnant/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+  # Vérifie que le projet iOS compile. Publier demande un compte Apple et une signature, faits sur un Mac.
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: apps/sonnant/package-lock.json }
+      - run: npm ci
+      - run: npm run mobile
+      - run: xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+        working-directory: apps/sonnant/ios/App
