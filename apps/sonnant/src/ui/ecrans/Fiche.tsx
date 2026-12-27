@@ -1,7 +1,6 @@
 import * as m from 'motion/react-m';
 import { useState } from 'react';
 import { EST_NATIF, partagerFichier } from '../../appareil/partage';
-import { EST_APERCU } from '../../config';
 import { evenementAgenda } from '../../domaine/agenda';
 import { formaterEuros, formaterTaux, lireMontant, montantPourChamp } from '../../domaine/argent';
 import { recu } from '../../domaine/bilan';
@@ -354,7 +353,7 @@ function PanneauMenu({ facture: f, etat, compte, suite, onFermer }: { facture: F
     try {
       const issue = await partagerFichier(await creer());
       if (issue === 'telecharge') annoncer('Fichier téléchargé');
-      if (issue === 'indisponible') annoncer('Les fichiers se créent dans l’app installée, pas dans cet aperçu.');
+      if (issue === 'indisponible') annoncer('Cette vue ne peut pas enregistrer de fichier.');
     } catch (e) {
       annoncerErreur(e);
     }
@@ -370,7 +369,6 @@ function PanneauMenu({ facture: f, etat, compte, suite, onFermer }: { facture: F
           note="Le calcul détaillé, à joindre à une relance"
           onClick={() =>
             void partager(async () => {
-              if (EST_APERCU) return { nom: '', type: '', contenu: new Blob() };
               const { pdfDecompte } = await import('../../pdf/documents');
               return pdfDecompte({ facture: f, compte, emetteur: etat.donnees.reglages.emetteur, aujourdhui: etat.aujourdhui, signe: !etat.pro });
             })

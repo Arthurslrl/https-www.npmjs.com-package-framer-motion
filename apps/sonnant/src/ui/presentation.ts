@@ -54,5 +54,5 @@ export function routeEtape(id: string, etape: EtapeId): Route {
 
 /** Empêche un numéro comme F-2026-031 d'être coupé en deux au bout d'une ligne. À l'écran seulement. */
 export function insecable(texte: string): string {
-  return texte.replace(/(\w)-(?=\d)/g, '$1-\u2060');
+  return texte.replace(/(\w)-(?=\d|dessous)/g, '$1-\u2060');
 }

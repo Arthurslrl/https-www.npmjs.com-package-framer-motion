@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { partagerFichier } from '../../appareil/partage';
-import { EST_APERCU } from '../../config';
 import { decompte } from '../../domaine/penalites';
 import { voieConseillee } from '../../domaine/suites';
 import type { Facture } from '../../domaine/types';
@@ -8,6 +7,7 @@ import { noterAction, type Etat } from '../../etat/magasin';
 import { annoncer, annoncerErreur } from '../annonce';
 import { Entete, Interrupteur } from '../base';
 import { Icone } from '../icones';
+import { insecable } from '../presentation';
 import { aller, retour, type Route } from '../routes';
 
 /** Trois questions, une seule voie conseillée, et le dossier prêt à remettre. */
@@ -22,12 +22,12 @@ export function Suites({ etat, route, facture: f }: { etat: Etat; route: Route; 
 
   const creer = async () => {
     if (!etat.pro) return aller({ nom: 'pro' });
-    if (EST_APERCU) return annoncer('Le dossier se crée dans l’app installée, pas dans cet aperçu.');
     setOccupe(true);
     try {
       const { pdfDossier } = await import('../../pdf/documents');
       const issue = await partagerFichier(await pdfDossier({ facture: f, compte, emetteur: etat.donnees.reglages.emetteur, aujourdhui: etat.aujourdhui }));
       if (issue === 'telecharge') annoncer('Dossier téléchargé');
+      if (issue === 'indisponible') annoncer('Cette vue ne peut pas enregistrer de fichier.');
     } catch (e) {
       annoncerErreur(e);
     } finally {
@@ -56,7 +56,7 @@ export function Suites({ etat, route, facture: f }: { etat: Etat; route: Route; 
           <p>{voie.resume}</p>
           <ol>
             {voie.etapes.map((e) => (
-              <li key={e}>{e}</li>
+              <li key={e}>{insecable(e)}</li>
             ))}
           </ol>
           <p className="voie-cout">

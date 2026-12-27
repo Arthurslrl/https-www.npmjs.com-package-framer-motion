@@ -45,31 +45,31 @@ const abonnes = new Set<() => void>();
 let ancre = location.hash;
 let sens: 'avant' | 'arriere' | 'remplace' = 'remplace';
 
-function prevenir(): void {
-  ancre = location.hash;
+function prevenir(nouvelle: string): void {
+  ancre = nouvelle;
   for (const a of abonnes) a();
 }
 
 window.addEventListener('popstate', () => {
   sens = 'arriere';
-  prevenir();
+  prevenir(location.hash);
 });
 
 const vers = (r: Route): string => (r.nom === 'accueil' ? location.pathname + location.search : adresse(r));
 
 export function aller(r: Route): void {
-  if (adresse(r) === (location.hash || '#')) return;
+  if (adresse(r) === (ancre || '#')) return;
   positions.set(rang(), window.scrollY);
   history.pushState({ rang: rang() + 1 } satisfies EtatHistorique, '', vers(r));
   sens = 'avant';
-  prevenir();
+  prevenir(adresse(r));
 }
 
 /** Remplace l'écran en cours : après un formulaire, retour ne doit pas y ramener. */
 export function remplacer(r: Route): void {
   history.replaceState({ rang: rang() } satisfies EtatHistorique, '', vers(r));
   sens = 'remplace';
-  prevenir();
+  prevenir(adresse(r));
 }
 
 export function retour(r: Route): void {

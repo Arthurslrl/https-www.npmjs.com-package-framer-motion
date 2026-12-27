@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
-import { NOM } from '../../config';
+import { EST_APERCU, EST_ESSAI, NOM } from '../../config';
 import { formaterEuros, lireMontant } from '../../domaine/argent';
 import { ajouterJours, estJour } from '../../domaine/dates';
 import { decompte } from '../../domaine/penalites';
 import type { Facture, TypeClient } from '../../domaine/types';
-import { useEtat } from '../../etat/magasin';
+import { remplacerDonnees, useEtat } from '../../etat/magasin';
+import { exemples } from '../../exemples';
 import { Champ, Choix, Lien, memoriser, Montant, useBrouillon } from '../base';
 import { Medaillon } from '../Billet';
 import { aller } from '../routes';
@@ -62,7 +63,7 @@ export function Calculateur() {
       <section className="billet resultat teinte-saumon" aria-live="polite">
         <div className="billet-lien">
           <span className="billet-corps">
-            <span className="billet-client">{exemple ? 'Exemple : 1 500 €, 45 jours de retard' : 'On vous doit aujourd’hui'}</span>
+            <span className="billet-client">{exemple ? 'Exemple : 1\u00a0500\u00a0€, 45\u00a0jours de\u00a0retard' : 'On vous doit aujourd’hui'}</span>
             <Montant centimes={compte.total} className="billet-montant" />
             <span className="billet-statut">
               {enPlus > 0
@@ -80,6 +81,11 @@ export function Calculateur() {
         <button type="button" className="bouton large" onClick={suivre}>
           {exemple ? 'Ajouter ma facture' : 'Suivre cette facture'}
         </button>
+        {(EST_APERCU || EST_ESSAI) && (
+          <button type="button" className="bouton bouton-second large" onClick={() => remplacerDonnees(exemples(aujourdhui))}>
+            Voir l’app avec des exemples
+          </button>
+        )}
         <p>
           Sans compte. Vos factures restent sur votre appareil. <Lien vers={{ nom: 'reglages' }}>Importer une sauvegarde</Lien>
         </p>

@@ -12,11 +12,16 @@ function siteComplet(): Plugin {
   return {
     name: 'sonnant-site',
     apply: 'build',
-    transformIndexHtml() {
+    // Les deux polices du premier écran partent avec la page : pas de saut de texte à l'ouverture.
+    transformIndexHtml(_, { bundle }) {
+      const polices = Object.keys(bundle ?? {})
+        .filter((f) => /(besley-600|hanken-400).*woff2$/.test(f))
+        .map((f) => ({ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: '', href: `/${f}` }, injectTo: 'head' as const }));
       const site = (process.env.VITE_SITE ?? '').replace(/\/$/, '');
-      if (!site) return [];
+      if (!site) return polices;
       const og = { 'og:type': 'website', 'og:locale': 'fr_FR', 'og:url': site, 'og:title': 'Sonnant : votre client paie en retard, il vous doit plus', 'og:description': 'Calculez au centime ce que la loi vous donne, puis relancez avec le bon message.', 'og:image': `${site}/icones/partage.png` };
       return [
+        ...polices,
         { tag: 'link', attrs: { rel: 'canonical', href: site }, injectTo: 'head' as const },
         ...Object.entries(og).map(([property, content]) => ({ tag: 'meta', attrs: { property, content }, injectTo: 'head' as const })),
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' as const },
@@ -36,10 +41,20 @@ function siteComplet(): Plugin {
   };
 }
 
+/** Page unique hébergée sur claude.ai : ni icônes ni manifeste à côté, et une description pour la recherche. */
+function pageUnique(): Plugin {
+  const description =
+    'Sonnant, une app mobile en français pour les indépendants et les artisans dont les clients paient en retard. On saisit une facture, l’app calcule au centime les pénalités de retard et l’indemnité de 40 €, puis prépare la relance, la mise en demeure et le dossier en PDF. Chaque facture ressemble à un billet de banque, avec une rosace gravée et un papier qui change de couleur à chaque étape. Autres noms : relance d’impayés, calcul de pénalités de retard, recouvrement de factures.';
+  return {
+    name: 'sonnant-apercu',
+    transformIndexHtml: { order: 'post', handler: (html) => html.replace(/\s*<link rel="(icon|apple-touch-icon|manifest)"[^>]*>/g, '').replace('</title>', `</title>\n    <meta name="claude:search" content="${description}" />`) },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const apercu = mode === 'apercu';
   return {
-    plugins: [react(), apercu ? viteSingleFile({ removeViteModuleLoader: true }) : siteComplet()],
+    plugins: [react(), ...(apercu ? [pageUnique(), viteSingleFile({ removeViteModuleLoader: true })] : [siteComplet()])],
     // jsPDF propose le rendu de pages HTML et de SVG. On ne s'en sert pas : inutile d'embarquer ces bibliothèques.
     resolve: { alias: { html2canvas: vide, canvg: vide, dompurify: vide } },
     build: { target: 'es2023', outDir: apercu ? 'dist-apercu' : 'dist', assetsInlineLimit: apercu ? 100_000_000 : 0, copyPublicDir: !apercu, chunkSizeWarningLimit: 700 },

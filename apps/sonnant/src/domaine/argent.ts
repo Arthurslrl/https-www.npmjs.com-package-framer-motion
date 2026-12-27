@@ -23,6 +23,8 @@ export function lireMontant(saisie: string): number | null {
     entiers = entiers.split(milliers).join('');
   } else if (dernierPoint >= 0 || derniereVirgule >= 0) {
     const separateur = dernierPoint >= 0 ? '.' : ',';
+    // En français la virgule annonce les centimes : « 12,345 » est une faute de frappe, pas douze mille euros.
+    if (separateur === ',' && derniereVirgule === texte.indexOf(',') && texte.length - derniereVirgule > 3) return null;
     if (estGroupeParMilliers(texte, separateur)) {
       entiers = texte.split(separateur).join('');
     } else {

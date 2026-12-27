@@ -16,7 +16,7 @@ describe('montants', () => {
     expect(lireMontant('12.000.000')).toBe(1200000000);
   });
   it('refuse le reste', () => {
-    for (const mauvais of ['', 'abc', '-5', '0', '0,00', '12,345,6', '1,2,3', '1200,505', '1e9']) expect(lireMontant(mauvais)).toBeNull();
+    for (const mauvais of ['', 'abc', '-5', '0', '0,00', '12,345,6', '1,2,3', '1200,505', '12,345', '1,200', '1e9']) expect(lireMontant(mauvais)).toBeNull();
   });
   it('n’introduit pas d’erreur de virgule flottante', () => {
     expect(lireMontant('1,15')).toBe(115);

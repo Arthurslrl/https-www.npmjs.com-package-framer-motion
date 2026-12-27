@@ -3,6 +3,7 @@ import { autoriserRappels } from '../../appareil/rappels';
 import { EST_NATIF, partagerFichier } from '../../appareil/partage';
 import { EST_APERCU } from '../../config';
 import { formaterTaux, montantPourChamp } from '../../domaine/argent';
+import { lireTaux } from '../../domaine/saisie';
 import { semestreDe } from '../../domaine/dates';
 import { plancherContrat, tauxPenalites } from '../../domaine/taux';
 import type { Rythme } from '../../domaine/types';
@@ -12,7 +13,6 @@ import { boutique, type Boutique } from '../../pro/boutique';
 import { annoncer, annoncerErreur } from '../annonce';
 import { Champ, Choix, Feuillet, Interrupteur, Lien, LigneAction } from '../base';
 import { aller } from '../routes';
-import { lireTaux } from './Formulaire';
 
 const RYTHMES: Record<Rythme, string> = {
   souple: 'Rappel 5 jours après l’échéance, mise en demeure au bout de 45 jours.',
@@ -54,7 +54,7 @@ export function Reglages({ etat }: { etat: Etat }) {
     try {
       const issue = await partagerFichier({ nom: `sonnant-${etat.aujourdhui}.json`, type: 'application/json', contenu });
       if (issue === 'telecharge') annoncer('Sauvegarde téléchargée');
-      if (issue === 'indisponible') annoncer('La sauvegarde se crée dans l’app installée, pas dans cet aperçu.');
+      if (issue === 'indisponible') annoncer('Cette vue ne peut pas enregistrer de fichier.');
     } catch (e) {
       annoncerErreur(e);
     }

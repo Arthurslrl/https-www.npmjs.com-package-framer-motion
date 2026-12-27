@@ -10,7 +10,7 @@ export function Legal({ route }: { route: Route }) {
       <Entete titre="Informations légales" route={route} />
       <div className="legal">
         <h2>Confidentialité</h2>
-        <p>{`Vos factures, vos clients et vos coordonnées sont enregistrés sur votre appareil. ${NOM} ne les envoie nulle part et n’en a aucune copie. Il n’y a ni publicité, ni mesure d’audience, ni traceur.`}</p>
+        <p>{`Vos factures, vos clients et vos coordonnées sont enregistrés sur votre appareil. ${NOM} ne les envoie nulle part et n’en a aucune copie. Si la sauvegarde de votre téléphone est active, Apple ou Google les copient dans votre compte, comme pour vos autres applications. Il n’y a ni publicité, ni mesure d’audience, ni traceur.`}</p>
         <p>Quand vous envoyez un message ou un document, il part de votre propre messagerie, vers la personne que vous choisissez. Vous êtes responsable des données de vos clients que vous saisissez.</p>
         <p>
           Si vous passez à Pro, le paiement est traité par Stripe sur le web, et par Apple ou Google avec RevenueCat dans les applications. Nous recevons l’état de votre abonnement, jamais votre numéro de carte. Vos reçus sont conservés dix ans, comme la loi l’impose.

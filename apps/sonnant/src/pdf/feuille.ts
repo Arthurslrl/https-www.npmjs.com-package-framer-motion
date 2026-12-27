@@ -15,6 +15,8 @@ const FILET = '#c9cede';
 export type Police = 'texte' | 'gras' | 'titre';
 
 async function enBase64(url: string): Promise<string> {
+  // Dans l'aperçu en un seul fichier, la police est déjà dans l'adresse.
+  if (url.startsWith('data:')) return url.slice(url.indexOf(',') + 1);
   const octets = new Uint8Array(await (await fetch(url)).arrayBuffer());
   let binaire = '';
   for (let i = 0; i < octets.length; i += 0x8000) binaire += String.fromCharCode(...octets.subarray(i, i + 0x8000));

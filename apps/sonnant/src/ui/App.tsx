@@ -117,6 +117,9 @@ export function App() {
         </p>
       )}
       <div className={`coque${surFacture ? ' coque-double' : ''}`} data-ecran={route.nom}>
+        <button type="button" className="lu passer" onClick={() => principal.current?.querySelector<HTMLElement>('h1')?.focus()}>
+          Aller au contenu
+        </button>
         <Navigation route={route} />
         {surFacture && route.nom !== 'accueil' && (
           <aside className="volet-liste" aria-label="Mes factures">

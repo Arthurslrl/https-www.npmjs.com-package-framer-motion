@@ -28,6 +28,7 @@
   --encre: #16215b;
   --encre-douce: #46507f;
   --filet: #ccd1e2;
+  --bord: #858db0;
   --papier: #f6f7fb;
   --blanc: #ffffff;
   --bleu: #d3dff6;
@@ -138,6 +139,20 @@ strong {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+.passer:focus {
+  position: fixed;
+  z-index: 30;
+  top: calc(10px + var(--haut));
+  left: 10px;
+  width: auto;
+  height: auto;
+  padding: 12px 16px;
+  clip-path: none;
+  border: 0;
+  border-radius: var(--rayon-bouton);
+  background: var(--encre);
+  color: var(--blanc);
 }
 .montant {
   font-family: var(--chiffres);
@@ -402,7 +417,13 @@ strong {
   gap: 2px 14px;
 }
 .par-jour {
+  flex-basis: 100%;
   font-weight: 600;
+}
+@media (min-width: 700px) and (max-width: 999px) {
+  .par-jour {
+    flex-basis: auto;
+  }
 }
 .caisse-rosace {
   position: absolute;
@@ -436,6 +457,8 @@ strong {
   grid-template-rows: 1fr auto;
   border-radius: var(--rayon);
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 190px;
 }
 .billet-lien {
   display: flex;
@@ -578,14 +601,14 @@ strong {
   display: flex;
   align-items: center;
   min-height: 50px;
-  border: 1.5px solid var(--filet);
+  border: 1px solid var(--bord);
   border-radius: var(--rayon-bouton);
   background: var(--blanc);
   transition: border-color 0.15s;
 }
 .saisie:focus-within {
   border-color: var(--encre);
-  box-shadow: 0 0 0 1.5px var(--encre);
+  box-shadow: 0 0 0 1px var(--encre);
 }
 .saisie input,
 .saisie textarea {
@@ -1120,7 +1143,7 @@ details :is(th, td):not(:first-child) {
   gap: 14px;
   min-height: 66px;
   padding: 12px 18px;
-  border: 1.5px solid var(--filet);
+  border: 1px solid var(--bord);
   border-radius: var(--rayon);
   background: var(--blanc);
   cursor: pointer;
@@ -1259,7 +1282,7 @@ details :is(th, td):not(:first-child) {
   display: grid;
   gap: 2px;
   padding: 11px 14px;
-  border: 1.5px solid var(--filet);
+  border: 1px solid var(--bord);
   border-radius: var(--rayon-bouton);
   background: var(--blanc);
   text-align: left;

@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
-import { copier, partagerFichier } from '../../appareil/partage';
-import { EST_APERCU } from '../../config';
+import { partagerFichier } from '../../appareil/partage';
 import { dateLongue, estJour } from '../../domaine/dates';
 import { delaiDemeure } from '../../domaine/etapes';
 import { lettreDemeure } from '../../domaine/messages';
@@ -31,15 +30,12 @@ export function Demeure({ etat, route, facture: f }: { etat: Etat; route: Route;
   const creer = async () => {
     if (!etat.pro) return aller({ nom: 'pro' });
     if (!complet) return annoncer('Complétez les adresses en haut de l’écran.');
-    if (EST_APERCU) {
-      const ok = await copier([lettre.objet, ...lettre.paragraphes].join('\n\n'));
-      return annoncer(ok ? 'Texte copié. Le PDF se crée dans l’app installée.' : 'Le PDF se crée dans l’app installée, pas dans cet aperçu.');
-    }
     setOccupe(true);
     try {
       const { pdfDemeure } = await import('../../pdf/documents');
       const issue = await partagerFichier(await pdfDemeure({ facture: f, compte, emetteur, aujourdhui: etat.aujourdhui, lettre }));
       if (issue === 'telecharge') annoncer('Lettre téléchargée');
+      if (issue === 'indisponible') annoncer('Cette vue ne peut pas enregistrer de fichier.');
     } catch (e) {
       annoncerErreur(e);
     } finally {

@@ -48,6 +48,16 @@ async function lancer(): Promise<void> {
 }
 
 // Une nouvelle version est en ligne et l'ancienne page demande un fichier qui n'existe plus : on recharge.
-window.addEventListener('vite:preloadError', () => location.reload());
+// Une seule fois par minute, sinon un fichier vraiment absent ferait recharger la page sans fin.
+window.addEventListener('vite:preloadError', () => {
+  try {
+    const dernier = Number(sessionStorage.getItem('sonnant.recharge') ?? 0);
+    if (Date.now() - dernier < 60_000) return;
+    sessionStorage.setItem('sonnant.recharge', String(Date.now()));
+    location.reload();
+  } catch {
+    // Sans mémoire de session, on ne peut pas éviter la boucle : l'erreur s'affiche.
+  }
+});
 
 void lancer();
