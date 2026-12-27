@@ -7,7 +7,7 @@ import { enregistrer, exporterDiapos, exporterVideo, type Fichier } from '../exp
 import { preparerImage } from '../images';
 import { Lecteur, Vignette } from '../moteur-ui';
 import { Attente, Champ, Copier, EtatVerif, Fenetre, NOMS_FORMAT, NOMS_STATUT, pluriel, quand, Segments, useAction } from '../ui';
-import { Apercu, IconeVariante, mediasDe, scenario, variante } from './commun';
+import { Apercu, IconeVariante, ecarter, mediasDe, scenario, variante } from './commun';
 
 export function Bibliotheque() {
   const { etat } = useProjet();
@@ -26,7 +26,7 @@ export function Bibliotheque() {
             return (
               <a key={c.id} href={`#studio-${c.id}`}>
                 <Apercu c={c} />
-                <div><h3>{titreDe(c.diapos)}</h3><p className="meta" style={{ marginTop: 5 }}><span>{NOMS_STATUT[c.statut]}{c.prevuLe || c.publieLe ? ` ${quand(c.publieLe ?? c.prevuLe!, etat.projet.fuseau, { day: 'numeric', month: 'short' })}` : ''}</span>{v && c.statut === 'publie' && <span>{pluriel(v.visites + v.bio, 'visite')}</span>}</p></div>
+                <div><h2>{titreDe(c.diapos)}</h2><p className="meta" style={{ marginTop: 5 }}><span>{NOMS_STATUT[c.statut]}{c.prevuLe || c.publieLe ? ` ${quand(c.publieLe ?? c.prevuLe!, etat.projet.fuseau, { day: 'numeric', month: 'short' })}` : ''}</span>{v && c.statut === 'publie' && <span>{pluriel(v.visites + v.bio, 'visite')}</span>}</p></div>
               </a>
             );
           })}
@@ -135,9 +135,9 @@ export function Editeur({ id }: { id: string }) {
               {c.statut === 'programme'
                 ? <button className="b b-cadre" disabled={!!occupe} onClick={() => lancer('retirer', () => agir(`/contenus/${id}/retirer`, {}), 'Retiré du calendrier.')}>Déprogrammer</button>
                 : <button className="b b-fort" disabled={!!occupe || !publiable(c)} onClick={async () => { await envoyer(); await lancer('valider', () => agir<Contenu>(`/contenus/${id}/valider`, {}), (r) => `Programmé ${quand(r.prevuLe!, etat.projet.fuseau)}.`); }}>{occupe === 'valider' && <Attente />}Programmer</button>}
-              {moi.serveur && <button className="b b-cadre" disabled={!!occupe || !publiable(c)} onClick={async () => { await envoyer(); await lancer('publier', () => agir<Contenu>(`/contenus/${id}/publier`, {}), (r) => (r.statut === 'publie' ? 'C’est publié.' : r.statut === 'echec' ? 'Une sortie a refusé. Regarde ta semaine.' : 'Prêt à partager depuis ton téléphone.')); }}>{occupe === 'publier' ? <Attente /> : <PaperPlaneTilt size={18} weight="bold" />}Publier maintenant</button>}
+              {moi.serveur && <button className="b b-cadre" disabled={!!occupe || !publiable(c)} onClick={async () => { await envoyer(); await lancer('publier', () => agir<Contenu>(`/contenus/${id}/publier`, {}), (r) => (r.statut === 'publie' ? 'C’est publié.' : r.statut === 'echec' ? 'Une sortie a refusé. Regarde ta semaine.' : 'Prêt à partager depuis ton téléphone.')); }}>{occupe === 'publier' ? <Attente /> : <PaperPlaneTilt size={18} weight="bold" />}Publier</button>}
               <button className="b b-cadre" disabled={!!occupe} onClick={() => lancer('variante', () => variante(etat, c, agir))}><IconeVariante size={18} weight="bold" />Variante</button>
-              <button className="b b-nu b-icone b-rouge" aria-label="Écarter ce contenu" disabled={!!occupe} onClick={() => lancer('ecarter', async () => { aEnvoyer.current = null; await agir(`/contenus/${id}`, undefined, 'DELETE'); aller('studio'); }, 'Contenu écarté.')}><Trash size={19} weight="bold" /></button>
+              <button className="b b-nu b-icone b-rouge" aria-label="Écarter ce contenu" disabled={!!occupe} onClick={() => lancer('ecarter', async () => { aEnvoyer.current = null; await ecarter(c, agir); aller('studio'); })}><Trash size={19} weight="bold" /></button>
             </>}
           </div>
           {alertes('tout')}

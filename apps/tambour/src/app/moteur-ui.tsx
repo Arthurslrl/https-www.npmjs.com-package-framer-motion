@@ -68,11 +68,7 @@ export function frapper(genre: Parameters<typeof coup>[0], hauteur = 72, quand =
   s.start(quand ? Math.max(quand, a.currentTime) : a.currentTime);
 }
 
-export const useMouvementReduit = () => useSyncExternalStore(
-  (f) => { const m = matchMedia('(prefers-reduced-motion: reduce)'); m.addEventListener('change', f); return () => m.removeEventListener('change', f); },
-  () => matchMedia('(prefers-reduced-motion: reduce)').matches,
-  () => true,
-);
+const reduitMaintenant = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function preparer(toile: HTMLCanvasElement, s: Scenario, largeur: number) {
   const { l, h } = DIMENSIONS[s.format];
@@ -122,18 +118,22 @@ export function Lecteur({ scenario, base = '', titre, auto = false, sobre = fals
   const toile = useRef<HTMLCanvasElement>(null);
   const boite = useRef<HTMLDivElement>(null);
   const barres = useRef<HTMLDivElement>(null);
-  const T = useRef(0);
+  /** À l'arrêt dès l'ouverture, on montre la première scène écrite en entier, puis la lecture part du début. */
+  const fixe = useRef(!(auto && !reduitMaintenant()));
+  const T = useRef(-1);
   const visible = useRef(false);
   const source = useRef<AudioBufferSourceNode | null>(null);
-  const reduit = useMouvementReduit();
   const pret = usePolices();
   const images = useImages(scenario, base);
-  const [joue, setJoue] = useState(auto && !reduit);
+  const [joue, setJoue] = useState(false);
+  /** Après l'hydratation seulement : la page pré-rendue ne connaît pas le réglage du visiteur. */
+  useEffect(() => { if (auto && !reduitMaintenant()) setJoue(true); }, []);
   const [son, setSon] = useState(false);
   const video = scenario.format === 'video';
   const cle = JSON.stringify(scenario);
   const chrono = useMemo(() => chronologie(scenario), [cle]);
   const { l, h } = DIMENSIONS[scenario.format];
+  if (T.current < 0) T.current = fixe.current ? chrono.scenes[0]!.duree * 0.92 : 0;
   const rappel = useRef(auChangement);
   rappel.current = auChangement;
 
@@ -158,6 +158,7 @@ export function Lecteur({ scenario, base = '', titre, auto = false, sobre = fals
     const s = chrono.scenes[Math.min(saut.i, chrono.scenes.length - 1)];
     if (!s) return;
     couper();
+    fixe.current = false;
     setJoue(false);
     T.current = s.debut + s.duree * 0.92;
     peindre();
@@ -206,7 +207,8 @@ export function Lecteur({ scenario, base = '', titre, auto = false, sobre = fals
     return couper;
   }, [joue, son, cle]);
 
-  const actionner = () => setJoue((j) => !j);
+  const partir = () => { if (fixe.current) { fixe.current = false; T.current = 0; } };
+  const actionner = () => { partir(); setJoue((j) => !j); };
   return (
     <div ref={boite} className={`lecteur ${className}`} style={{ aspectRatio: `${l} / ${h}` }}>
       <canvas ref={toile} role="img" aria-label={titre} />
@@ -215,7 +217,7 @@ export function Lecteur({ scenario, base = '', titre, auto = false, sobre = fals
         <div className="lecteur-bas">
           <button onClick={actionner} aria-label={joue ? 'Mettre en pause' : 'Lire'}>{joue ? <Pause size={18} weight="fill" /> : <Play size={18} weight="fill" />}</button>
           <div className="lecteur-temps" ref={barres} aria-hidden="true">{scenario.diapos.map((_, i) => <i key={i} />)}</div>
-          {video && scenario.son !== 'muet' && <button onClick={() => { contexteAudio(); setSon(!son); if (!joue) setJoue(true); }} aria-pressed={son} aria-label={son ? 'Couper le son' : 'Activer le son'}>{son ? <SpeakerHigh size={18} weight="fill" /> : <SpeakerSlash size={18} weight="fill" />}</button>}
+          {video && scenario.son !== 'muet' && <button onClick={() => { contexteAudio(); setSon(!son); if (!joue) { partir(); setJoue(true); } }} aria-pressed={son} aria-label={son ? 'Couper le son' : 'Activer le son'}>{son ? <SpeakerHigh size={18} weight="fill" /> : <SpeakerSlash size={18} weight="fill" />}</button>}
         </div>
       )}
     </div>

@@ -28,7 +28,7 @@ export function Resultats() {
       <div className="vue-tete"><h1>Résultats</h1><Segments nom="Période" valeur={String(periode)} changer={(v) => void rafraichir(Number(v))} choix={[{ id: '7', nom: '7 jours' }, { id: '28', nom: '28 jours' }, { id: '90', nom: '90 jours' }]} /></div>
       {!b.mesures ? <div className="vide"><h3>Rien à compter pour l’instant</h3><p>Dès la première publication, chaque lien suivi relie les visites, les inscriptions et les ventes à la vidéo qui les a amenées.</p><a className="b b-encre" href="#semaine">Préparer la semaine</a></div> : <>
         <dl className="mesures">{mesures.map((m) => (
-          <div key={m.nom}><dt>{m.nom}</dt><dd className="chiffres">{m.valeur}</dd><small>{m.e !== null && <span style={{ color: m.e >= 0 ? 'var(--succes)' : 'var(--erreur)', fontWeight: 800, marginRight: 7, whiteSpace: 'nowrap' }}>{m.e >= 0 ? <ArrowUp size={13} weight="bold" style={{ display: 'inline', verticalAlign: -1 }} aria-label="hausse" /> : <ArrowDown size={13} weight="bold" style={{ display: 'inline', verticalAlign: -1 }} aria-label="baisse" />} {Math.abs(m.e)} %</span>}{m.note}</small></div>
+          <div key={m.nom}><dt>{m.nom}</dt><dd className="chiffres">{m.valeur}</dd><dd className="note">{m.e !== null && <span style={{ color: m.e >= 0 ? 'var(--succes)' : 'var(--erreur)', fontWeight: 800, marginRight: 7, whiteSpace: 'nowrap' }}>{m.e >= 0 ? <ArrowUp size={13} weight="bold" style={{ display: 'inline', verticalAlign: -1 }} aria-label="hausse" /> : <ArrowDown size={13} weight="bold" style={{ display: 'inline', verticalAlign: -1 }} aria-label="baisse" />} {Math.abs(m.e)} %</span>}{m.note}</dd></div>
         ))}</dl>
         <section className="bloc">
           <div className="graphes">

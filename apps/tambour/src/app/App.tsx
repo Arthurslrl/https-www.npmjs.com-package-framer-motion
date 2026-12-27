@@ -43,13 +43,13 @@ export function App() {
         <Marque href={__APERCU__ ? '#accueil' : '#semaine'} />
         <nav aria-label="Navigation">{ONGLETS.map(([r, nom, Icone]) => <a key={r} href={`#${r}`} aria-current={route === r ? 'page' : undefined}><Icone size={23} weight={route === r ? 'fill' : 'bold'} />{nom}{r === 'semaine' && aFaire > 0 && <span className="chiffres" aria-label={`${aFaire} à traiter`}>{aFaire}</span>}</a>)}</nav>
         <div className="rail-bas">
-          <nav aria-label="Réglages"><a href="#reglages" aria-current={route === 'reglages' ? 'page' : undefined}><GearSix size={23} weight={route === 'reglages' ? 'fill' : 'bold'} />Réglages</a></nav>
+          <nav aria-label="Compte"><a href="#reglages" aria-current={route === 'reglages' ? 'page' : undefined}><GearSix size={23} weight={route === 'reglages' ? 'fill' : 'bold'} />Réglages</a></nav>
           <ChoixProjet />
         </div>
       </aside>
       <header className="haut-mobile"><ChoixProjet /><a className="b b-nu b-icone" href="#reglages" aria-label="Réglages"><GearSix size={24} weight="bold" /></a></header>
       <main className="corps" id="vue" tabIndex={-1} style={{ outline: 'none' }}>
-        {etat.projet.exemple && <div className="bande-exemple"><span>Bocal est un exemple. L’app est imaginaire et ses résultats sont fictifs.</span><button onClick={() => aller('depart')}>Essayer avec mon app</button></div>}
+        {etat.projet.exemple && <div className="bande-exemple"><span>Bocal, exemple fictif<span className="large"> : l’app et ses résultats sont inventés</span></span><button onClick={() => aller('depart')}>Essayer avec mon app</button></div>}
         {route === 'faits' ? <Faits /> : route === 'studio' ? (id ? <Editeur key={id} id={id} /> : <Bibliotheque />) : route === 'veille' ? <Veille /> : route === 'resultats' ? <Resultats /> : route === 'reglages' ? <Reglages depart={id} /> : <Semaine />}
       </main>
       <nav className="onglets" aria-label="Navigation">{ONGLETS.map(([r, nom, Icone]) => <a key={r} href={`#${r}`} aria-current={route === r ? 'page' : undefined}><Icone size={23} weight={route === r ? 'fill' : 'bold'} />{nom}{r === 'semaine' && aFaire > 0 && <span className="chiffres" aria-label={`${aFaire} à traiter`}>{aFaire}</span>}</a>)}</nav>
@@ -63,7 +63,7 @@ function ChoixProjet() {
   const [ouvert, setOuvert] = useState(false);
   const Pastille = ({ m }: { m: { nom: string; fond: string; accent: string } }) => <span className="pastille" style={{ background: m.fond, color: clair(m.fond) ? '#14131A' : '#fff' }} aria-hidden="true">{m.nom[0]?.toUpperCase()}</span>;
   return <>
-    <button className="projet-choix" onClick={() => setOuvert(true)} aria-label={`Projet ${etat!.projet.nom}, changer`}><Pastille m={etat!.projet.marque} /><span>{etat!.projet.nom}</span><CaretUpDown size={17} weight="bold" /></button>
+    <button className="projet-choix" onClick={() => setOuvert(true)} title="Changer de projet"><Pastille m={etat!.projet.marque} /><span>{etat!.projet.nom}</span><CaretUpDown size={17} weight="bold" /></button>
     {ouvert && <Fenetre titre="Projets" fermer={() => setOuvert(false)}>
       <div className="lignes">{moi!.projets.map((p) => <button key={p.id} className="sortie" style={{ gridTemplateColumns: 'auto 1fr auto', textAlign: 'left' }} onClick={async () => { await choisirProjet(p.id); setOuvert(false); aller('semaine'); }}><Pastille m={p.marque} /><b>{p.nom}</b>{p.id === etat!.projet.id && <span className="puce puce-ciel">Ouvert</span>}</button>)}</div>
       <button className="b b-encre" onClick={() => { setOuvert(false); aller('depart'); }}><Plus size={18} weight="bold" />Nouveau projet</button>

@@ -16,11 +16,14 @@ export function Reglages({ depart }: { depart?: string }) {
   const [partie, setPartie] = useState<Partie>(PARTIES.some(([p]) => p === depart) ? (depart as Partie) : 'produit');
   useEffect(() => { if (PARTIES.some(([p]) => p === depart)) setPartie(depart as Partie); }, [depart]);
   const { etat } = useProjet();
+  /** Sur téléphone la rangée défile : l'onglet ouvert reste visible. */
+  const onglets = useRef<HTMLElement>(null);
+  useEffect(() => { const n = onglets.current, b = n?.querySelector<HTMLElement>('[aria-current=true]'); if (n && b) n.scrollLeft = b.offsetLeft - n.offsetLeft - 16; }, [partie]);
   return (
     <div className="vue">
       <div className="vue-tete"><h1>Réglages</h1></div>
       <div className="reglages">
-        <nav aria-label="Réglages">{PARTIES.map(([id, nom]) => <button key={id} aria-current={id === partie} onClick={() => { setPartie(id); history.replaceState(null, '', `#reglages-${id}`); }}>{nom}</button>)}</nav>
+        <nav aria-label="Parties des réglages" ref={onglets}>{PARTIES.map(([id, nom]) => <button key={id} aria-current={id === partie} onClick={() => { setPartie(id); history.replaceState(null, '', `#reglages-${id}`); }}>{nom}</button>)}</nav>
         <div className="formulaire" key={etat.projet.id}>
           {partie === 'produit' && <Produit />}
           {partie === 'marque' && <MarqueR />}

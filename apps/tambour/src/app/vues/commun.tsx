@@ -58,6 +58,16 @@ export function Creer({ fait, formuleDepart, prevuLe, brief, fermer }: { fait: F
   );
 }
 
+/** Écarte, avec huit secondes pour changer d'avis. La date revient aussi. */
+export async function ecarter(c: Contenu, agir: ReturnType<typeof useProjet>['agir']) {
+  await agir(`/contenus/${c.id}`, undefined, 'DELETE');
+  annoncer('Contenu écarté.', 'ok', { nom: 'Annuler', faire: () => void (async () => {
+    await agir(`/contenus/${c.id}/retirer`, {});
+    if (c.prevuLe) await agir(`/contenus/${c.id}`, { prevuLe: c.prevuLe }, 'PATCH');
+    if (c.statut === 'programme') await agir(`/contenus/${c.id}/valider`, {});
+  })().catch((e: Error) => annoncer(e.message, 'erreur')) });
+}
+
 export async function variante(etat: Etat, c: Contenu, agir: ReturnType<typeof useProjet>['agir']) {
   const v = await agir<Contenu>(`/contenus/${c.id}/variante`, {});
   aller(`studio-${v.id}`);

@@ -58,9 +58,9 @@ export function Depart() {
             <h1>Quelle app ?</h1>
             <Champ libelle="Son adresse" {...(moi?.serveur ? { aide: 'Tambour y lit le nom et les couleurs.' } : {})}>{(x) => <span style={{ display: 'flex', gap: 8 }}><input {...x} className="saisie" value={p.url} onChange={(e) => setP({ ...p, url: e.target.value })} placeholder="monapp.fr" autoCapitalize="off" autoCorrect="off" spellCheck={false} inputMode="url" />{moi?.serveur && <button type="button" className="b b-doux" disabled={net(p.url).length < 4 || !!occupe} onClick={lireSite}>{occupe === 'site' ? <Attente /> : <MagnifyingGlass size={18} weight="bold" />}Lire</button>}</span>}</Champ>
             <Champ libelle="Son nom">{(x) => <input {...x} className="saisie" value={p.nom} maxLength={40} required onChange={(e) => setP({ ...p, nom: e.target.value })} />}</Champ>
-            <div className="champ"><span className="etiquette">Sa couleur</span><div className="actions">
-              {(trouvees.length ? trouvees.map((fond) => ({ nom: fond, fond, encre: marque.encre, accent: marque.accent })) : PALETTES).map((c) => <button key={c.nom} type="button" aria-label={c.nom} aria-pressed={marque.fond === c.fond} onClick={() => setMarque({ fond: c.fond, encre: c.encre, accent: c.accent })} style={{ width: 44, height: 44, borderRadius: 12, background: c.fond, boxShadow: marque.fond === c.fond ? '0 0 0 3px #fff, 0 0 0 6px var(--encre)' : 'none' }} />)}
-              <input type="color" aria-label="Autre couleur" className="saisie" style={{ height: 44, minHeight: 44 }} value={marque.fond.toLowerCase()} onChange={(e) => setMarque({ ...marque, fond: e.target.value.toUpperCase() })} />
+            <div className="champ"><span className="etiquette">Sa couleur</span><div className="nuancier">
+              {(trouvees.length ? trouvees.map((fond) => ({ nom: fond, fond, encre: marque.encre, accent: marque.accent })) : PALETTES).map((c) => <button key={c.nom} type="button" aria-label={c.nom} aria-pressed={marque.fond === c.fond} onClick={() => setMarque({ fond: c.fond, encre: c.encre, accent: c.accent })} style={{ borderRadius: 12, background: c.fond, boxShadow: marque.fond === c.fond ? '0 0 0 3px #fff, 0 0 0 6px var(--encre)' : 'none' }} />)}
+              <input type="color" aria-label="Autre couleur" className="saisie" style={{ minHeight: 0, padding: 4 }} value={marque.fond.toLowerCase()} onChange={(e) => setMarque({ ...marque, fond: e.target.value.toUpperCase() })} />
             </div></div>
           </>}
           {pas === 1 && <>

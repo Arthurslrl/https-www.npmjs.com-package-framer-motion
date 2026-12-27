@@ -4,7 +4,7 @@ import { caseDe, creneaux, debutSemaine, enLocal, FORMULES, JOURS, PLAFOND, publ
 import { aller, appel, rafraichir, useProjet } from '../client';
 import { jouerPad, useBoucle } from '../boucle';
 import { annoncer, Attente, Bascule, EtatVerif, NOMS_FORMAT, NOMS_STATUT, pluriel, quand, useAction } from '../ui';
-import { Apercu, Creer } from './commun';
+import { Apercu, Creer, ecarter } from './commun';
 
 const J = 86_400_000;
 const ICONES = { a_valider: Eye, programme: Clock, publie: Check, echec: Warning, ecarte: X };
@@ -132,7 +132,7 @@ export function Semaine() {
           <Attendu key={c.id} c={c} action={<>
             {publiable(c) ? <button className="b b-encre b-petit" disabled={!!occupe} onClick={() => lancer(c.id, () => agir<Contenu>(`/contenus/${c.id}/valider`, {}), (r) => `Programmé ${quand(r.prevuLe!, p.fuseau)}.`)}>{occupe === c.id && <Attente taille={16} />}Programmer</button> : <a className="b b-encre b-petit" href={`#studio-${c.id}`}>Relire</a>}
             <a className="b b-doux b-petit b-icone" href={`#studio-${c.id}`} aria-label="Modifier"><PencilSimple size={17} weight="bold" /></a>
-            <button className="b b-doux b-petit b-icone" aria-label="Écarter" disabled={!!occupe} onClick={() => lancer(`x${c.id}`, () => agir(`/contenus/${c.id}`, undefined, 'DELETE'), 'Contenu écarté.')}><X size={17} weight="bold" /></button>
+            <button className="b b-doux b-petit b-icone" aria-label="Écarter" disabled={!!occupe} onClick={() => lancer(`x${c.id}`, () => ecarter(c, agir))}><X size={17} weight="bold" /></button>
           </>} />
         ))}</div>
       </section>}

@@ -44,7 +44,7 @@ export function Annonces() {
         <div key={a.id} className="annonce">
           {a.genre === 'ok' ? <CheckCircle size={20} weight="fill" color="#6FE0AE" /> : <Warning size={20} weight="fill" color="#FFB49F" />}
           <span>{a.texte}</span>
-          {a.action && <button onClick={a.action.faire}>{a.action.nom}</button>}
+          {a.action && <button onClick={() => { poser(annonces.filter((x) => x.id !== a.id)); a.action!.faire(); }}>{a.action.nom}</button>}
         </div>
       ))}
     </div>
