@@ -301,17 +301,25 @@ const scenarios = {
           const liste = [];
           for (const r of routes) {
             await o.page.goto(`${URL_SITE}/${r}`);
-            await o.page.waitForTimeout(250);
-            const debords = await o.page.evaluate(() =>
-              [...document.querySelectorAll('#app *')]
-                .filter((e) => !e.closest('svg, .rosace, .caisse-rosace, .lu') && e.getClientRects().length)
-                .filter((e) => {
-                  const b = e.getBoundingClientRect();
-                  return b.right > innerWidth + 0.5 || b.left < -0.5 || (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' && [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) && !['INPUT', 'TEXTAREA'].includes(e.tagName) && !/retards-nom/.test(e.className));
-                })
-                .map((e) => `${e.tagName}.${e.className}`)
-                .slice(0, 4),
-            );
+            // Une animation d'arrivée peut agrandir un élément un court instant : seul un débordement qui dure est une faute.
+            const debords = await o.page.evaluate(async () => {
+              const mesurer = () =>
+                [...document.querySelectorAll('#app *')]
+                  .filter((e) => !e.closest('svg, .rosace, .caisse-rosace, .lu') && e.getClientRects().length)
+                  .filter((e) => {
+                    const b = e.getBoundingClientRect();
+                    return b.right > innerWidth + 0.5 || b.left < -0.5 || (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' && [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) && !['INPUT', 'TEXTAREA'].includes(e.tagName) && !/retards-nom/.test(e.className));
+                  })
+                  .map((e) => `${e.tagName}.${e.className}`)
+                  .slice(0, 4);
+              let liste;
+              for (let essai = 0; essai < 12; essai++) {
+                await new Promise((ok) => setTimeout(ok, 250));
+                liste = mesurer();
+                if (liste.length === 0) break;
+              }
+              return liste;
+            });
             if (debords.length) liste.push(`${largeur}px ${r || 'accueil'} : ${debords.join(', ')}`);
           }
           assert.deepEqual(o.soucis, []);
