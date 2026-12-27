@@ -1,7 +1,7 @@
 import { ArrowRight, MagnifyingGlass } from '@phosphor-icons/react';
 import { useMemo, useState } from 'react';
 import { creneaux, estInfinitif, lireTexte, type Contenu, type Fait, type Projet } from '../../domaine';
-import { aller, appel, choisirProjet, useMagasin } from '../client';
+import { aller, appel, choisirProjet, useMagasin, lireNeuf } from '../client';
 import { Attente, Champ, Marque, useAction } from '../ui';
 import { Angles } from './Reglages';
 
@@ -13,7 +13,7 @@ const PALETTES = [
 const net = (u: string) => u.trim().replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 /** Ce que le visiteur a tapé sur la page d'accueil. */
-const apporte = (() => { let x: { nom: string; texte: string } | null | undefined; return () => { if (x === undefined) try { x = JSON.parse(sessionStorage.getItem('tambour:neuf') ?? 'null'); } catch { x = null; } return x && x.nom !== 'Bocal' ? x : null; }; })();
+const apporte = lireNeuf;
 
 /** Trois questions, puis une vraie vidéo. */
 export function Depart() {

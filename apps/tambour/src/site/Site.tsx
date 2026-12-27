@@ -1,3 +1,4 @@
+import { garderNeuf } from '../app/client';
 import { ArrowRight, CheckCircle, Play, Plus, Stop, WarningOctagon, Warning } from '@phosphor-icons/react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { JOURS, verifier, type Fait } from '../domaine';
@@ -61,7 +62,7 @@ function Heros() {
     const t = setTimeout(() => setScene(mettreEnScene(nom, texte, 'affiche')), 260);
     return () => clearTimeout(t);
   }, [nom, texte]);
-  const garder = () => { try { sessionStorage.setItem('tambour:neuf', JSON.stringify({ nom, texte })); } catch { /* Tant pis : il le retapera. */ } };
+  const garder = () => garderNeuf({ nom, texte });
   return (
     <section className="heros">
       <div className="l">

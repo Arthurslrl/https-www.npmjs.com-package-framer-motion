@@ -94,3 +94,12 @@ export const lireHash = () => decodeURIComponent(location.hash.slice(1));
 const suivreHash = (f: () => void) => (addEventListener('hashchange', f), () => removeEventListener('hashchange', f));
 export const useHash = () => useSyncExternalStore(suivreHash, lireHash, () => '');
 export const aller = (h: string) => { location.hash = h; };
+
+/** Ce que le visiteur a tapé sur l'accueil suit jusqu'à la création, même si le navigateur refuse le stockage. */
+interface Neuf { nom: string; texte: string }
+let neuf: Neuf | null = null;
+export const garderNeuf = (x: Neuf) => { neuf = x; try { sessionStorage.setItem('tambour:neuf', JSON.stringify(x)); } catch { /* La mémoire de la page suffit sur claude.ai. */ } };
+export const lireNeuf = (): Neuf | null => {
+  if (!neuf) try { neuf = JSON.parse(sessionStorage.getItem('tambour:neuf') ?? 'null'); } catch { /* Rien d'apporté. */ }
+  return neuf && neuf.nom !== 'Bocal' ? neuf : null;
+};

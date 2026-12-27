@@ -20,6 +20,7 @@
 .vue-tete h1 { font-size: clamp(28px, 3.2vw, 38px); }
 .nuancier { display: grid; grid-template-columns: repeat(7, minmax(0, 44px)); gap: 10px; }
 .nuancier > * { width: 100%; min-width: 0; max-width: 44px; height: auto; aspect-ratio: 1; }
+.nuancier > input { aspect-ratio: auto; height: 0; min-height: 100% !important; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .sous-titre { font-size: 21px; display: flex; align-items: baseline; gap: 10px; }
 .sous-titre .chiffres { color: var(--gris); font-weight: 650; font-stretch: 100%; font-size: 17px; letter-spacing: 0; }
