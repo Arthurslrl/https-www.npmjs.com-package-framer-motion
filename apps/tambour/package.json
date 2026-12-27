@@ -1,0 +1,51 @@
+{
+  "name": "tambour",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tambour transforme ce que tu livres en vidéos et carrousels, vérifie chaque affirmation, publie et compte les clients ramenés.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n web,api \"vite\" \"npm run dev:api\"",
+    "dev:api": "tsx watch --env-file-if-exists=.env src/serveur/index.ts",
+    "build": "vite build && npm run build:serveur",
+    "build:serveur": "esbuild src/serveur/index.ts src/serveur/rendu/ouvrier.ts --bundle --platform=node --format=esm --target=node22 --packages=external --outdir=dist/serveur --out-extension:.js=.mjs",
+    "build:apercu": "vite build --mode apercu",
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env dist/serveur/index.mjs",
+    "test": "vitest run",
+    "types": "tsc --noEmit",
+    "polices": "python3 outils/polices.py"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.2.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@napi-rs/canvas": "^1.2.1",
+    "@phosphor-icons/react": "^2.1.10",
+    "hono": "^5.0.6",
+    "mediabunny": "^1.66.8",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "uqr": "^0.1.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/figtree": "^6.0.0",
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "@fontsource/young-serif": "^6.0.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
