@@ -25,21 +25,22 @@ npm install
 npm run dev
 ```
 
-**Sur un téléphone Android** : ouvrez l'onglet Actions du dépôt, la dernière exécution de « Sonnant », puis téléchargez `sonnant-test-android`. L'APK de l'archive s'installe directement. Dans cette version, Pro s'ouvre sans payer : elle sert à tester, jamais à publier.
+**Sur un iPhone** : ouvrez l'adresse du site dans Safari, puis Partager et « Sur l'écran d'accueil ». Tant que la vente n'est pas branchée, Pro s'y ouvre sans payer (`VITE_PRO_ESSAI` dans `netlify.toml`).
+
+**Sur un téléphone Android** : ouvrez l'onglet Actions du dépôt, « Sonnant », puis « Run workflow ». Une fois l'exécution finie, téléchargez `sonnant-test-android`. L'APK de l'archive s'installe directement. Dans cette version, Pro s'ouvre sans payer : elle sert à tester, jamais à publier.
 
 ## Vendre sur le web
 
 C'est le chemin le plus court vers un premier paiement. L'app s'ajoute à l'écran d'accueil du téléphone depuis le navigateur.
 
 1. **Statut.** Il faut un numéro SIRET pour encaisser. Une micro-entreprise suffit.
-2. **Dépôt privé.** Ce dépôt est public : copiez `apps/sonnant` dans un dépôt privé avant de vendre.
-3. **Stripe.** Créez un produit « Sonnant Pro » avec deux prix récurrents : 39 € par an et 5,90 € par mois. Notez les deux identifiants `price_…` et la clé secrète. Activez le portail client (Paramètres, Billing, Portail client) avec la résiliation autorisée, et les reçus par e-mail.
-4. **Clés de licence.** `npm run cles` crée la paire de clés. Gardez une copie hors ligne de `LICENCE_CLE_PRIVEE` et ne la changez plus : toutes les licences en dépendent.
-5. **Netlify.** Créez un site depuis le dépôt et copiez-y toutes les variables de `.env.example`. Si l'app est dans un sous-dossier, indiquez-le comme dossier de base.
-6. **Contrôle.** `npm run lancement` liste tout ce qui manque encore. Il doit répondre « Tout est prêt ».
-7. **Premier achat.** Faites un vrai achat avec votre carte, vérifiez que Pro s'ouvre, puis remboursez-le dans Stripe.
+2. **Stripe.** Créez un produit « Sonnant Pro » avec deux prix récurrents : 39 € par an et 5,90 € par mois. Notez les deux identifiants `price_…` et la clé secrète. Activez le portail client (Paramètres, Billing, Portail client) avec la résiliation autorisée, et les reçus par e-mail.
+3. **Clés de licence.** `npm run cles` crée la paire de clés. Gardez une copie hors ligne de `LICENCE_CLE_PRIVEE` et ne la changez plus : toutes les licences en dépendent.
+4. **Netlify.** Copiez dans le site toutes les variables de `.env.example`, puis relancez un déploiement. La clé de licence éteint d'elle-même le mode d'essai.
+5. **Contrôle.** `npm run lancement` liste tout ce qui manque encore. Il doit répondre « Tout est prêt ».
+6. **Premier achat.** Faites un vrai achat avec votre carte, vérifiez que Pro s'ouvre, puis remboursez-le dans Stripe.
 
-Si une variable manque, l'app n'affiche pas de paiement factice : le bouton d'achat reste fermé.
+Tant que la clé de licence manque, le site reste en mode d'essai : Pro s'ouvre sans payer et l'écran le dit. N'en faites pas la publicité avant l'étape 5.
 
 ## Publier dans les stores
 
@@ -87,7 +88,7 @@ npm test
 npm run test:e2e
 ```
 
-Le premier contrôle le calcul, les dates, les textes, les licences et les formulaires. Le second ouvre l'app dans un navigateur et joue les parcours complets, achat compris, avec un faux Stripe. Les deux tournent aussi à chaque envoi sur GitHub, avec la compilation Android et iOS.
+Le premier contrôle le calcul, les dates, les textes, les licences et les formulaires. Le second ouvre l'app dans un navigateur et joue les parcours complets, achat compris, avec un faux Stripe. Les deux tournent aussi à chaque envoi sur GitHub. Les applications Android et iOS se compilent et s'essaient à la demande : onglet Actions, « Sonnant », « Run workflow ».
 
 ## Organisation
 

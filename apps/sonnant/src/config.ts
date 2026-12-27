@@ -5,13 +5,17 @@ export const NOM = 'Sonnant';
 /** Aperçu en ligne : un seul fichier, sans paiement, sans téléchargement ni partage. */
 export const EST_APERCU = env.MODE === 'apercu';
 
-/** Version de test sur un vrai téléphone : tout marche, et Pro s'ouvre sans payer. Ne jamais publier ainsi. */
-export const EST_ESSAI = env.VITE_PRO_ESSAI === '1';
+export const CLE_LICENCE = env.VITE_LICENCE_CLE_PUBLIQUE ?? '';
+
+/**
+ * Version de test sur un vrai téléphone : tout marche, et Pro s'ouvre sans payer.
+ * La clé de licence l'éteint : dès que la vente est branchée, Pro se paie, même si ce réglage est resté.
+ */
+export const EST_ESSAI = env.VITE_PRO_ESSAI === '1' && !CLE_LICENCE;
 
 /** Adresse publique du site. Sert aux applis des stores pour actualiser les taux et ouvrir les pages légales. */
 export const SITE = (env.VITE_SITE ?? '').replace(/\/$/, '');
 
-export const CLE_LICENCE = env.VITE_LICENCE_CLE_PUBLIQUE ?? '';
 export const CLES_REVENUECAT = { android: env.VITE_REVENUECAT_ANDROID ?? '', ios: env.VITE_REVENUECAT_IOS ?? '' };
 
 /** Factures suivies en même temps sans abonnement. */

@@ -4,6 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # Pro s'ouvre sans payer, le temps des essais. S'éteint seul dès que VITE_LICENCE_CLE_PUBLIQUE est renseignée.
+  VITE_PRO_ESSAI = "1"
 
 [functions]
   directory = "netlify/functions"
