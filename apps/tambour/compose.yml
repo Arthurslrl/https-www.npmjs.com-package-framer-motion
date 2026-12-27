@@ -1,0 +1,21 @@
+# Tambour derrière Caddy, qui s'occupe du certificat HTTPS.
+# Avant : remplis .env, fais pointer DOMAINE vers le serveur, puis `docker compose up -d --build`.
+services:
+  tambour:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      URL_PUBLIQUE: https://${DOMAINE:?Mets ton domaine dans .env}
+      DERRIERE_PROXY: '1'
+    volumes: [donnees:/donnees]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAINE} --to tambour:8787
+    ports: ['80:80', '443:443']
+    volumes: [caddy:/data]
+    depends_on: [tambour]
+volumes:
+  donnees:
+  caddy:

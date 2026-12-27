@@ -4,3 +4,4 @@ dist-apercu/
 donnees/
 .env
 *.log
+lancement/

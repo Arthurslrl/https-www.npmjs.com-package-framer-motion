@@ -1,7 +1,7 @@
 .site .l { width: min(1240px, 100% - clamp(32px, 7vw, 96px)); margin-inline: auto; }
 .site section { padding-block: clamp(64px, 9vw, 124px); }
 .site h2 { font-size: clamp(31px, 4.5vw, 58px); max-width: 21ch; }
-.nav { position: sticky; top: 0; z-index: 30; background: var(--ciel); }
+.nav { position: sticky; top: 0; z-index: 30; background: var(--ciel); padding-top: env(safe-area-inset-top); }
 .nav .l { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
 .nav nav { display: flex; gap: 4px; }
 .nav nav a { min-height: 44px; display: grid; place-items: center; padding: 0 14px; border-radius: 10px; font-weight: 700; font-size: 15.5px; text-decoration: none; }

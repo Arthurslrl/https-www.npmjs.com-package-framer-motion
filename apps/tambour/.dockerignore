@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-apercu
+donnees
+lancement
+.env
+*.log
