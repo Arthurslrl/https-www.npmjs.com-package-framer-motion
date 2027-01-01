@@ -32,3 +32,10 @@ d'une landing page, d'une app ou d'un composant UI — même si le prompt ne le 
 
 Si l'utilisateur nomme explicitement un skill ou un style dans son prompt, celui-ci prime
 sur le choix automatique.
+
+## Images
+
+Dès qu'une image est demandée ou nécessaire, la générer directement avec le skill
+`image-chatgpt` (GPT Image, le modèle de ChatGPT), sans demander quel outil utiliser.
+C'est aussi l'outil de génération des skills `imagegen-*`, `image-to-code`, `brandkit` et
+`design-taste-frontend`. Si l'utilisateur nomme un autre générateur, celui-ci prime.
