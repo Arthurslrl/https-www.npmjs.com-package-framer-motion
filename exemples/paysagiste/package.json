@@ -1,0 +1,12 @@
+{
+  "name": "exemple-site-paysagiste",
+  "private": true,
+  "description": "Site d'exemple pour un paysagiste (entreprise fictive), généré en HTML statique.",
+  "scripts": { "build": "node build.js" },
+  "devDependencies": {
+    "@fontsource-variable/familjen-grotesk": "^6.0.3",
+    "@fontsource-variable/hanken-grotesk": "^6.0.2",
+    "@phosphor-icons/core": "^2.1.1",
+    "sharp": "^0.35.6"
+  }
+}
