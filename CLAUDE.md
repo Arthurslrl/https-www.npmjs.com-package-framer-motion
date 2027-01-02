@@ -19,9 +19,9 @@ d'une landing page, d'une app ou d'un composant UI — même si le prompt ne le 
    - toujours : `full-output-enforcement` (code complet, sans placeholders)
 
    Pour une retouche ponctuelle, suivre le style déjà en place dans le projet.
-2. **Consulter la bibliothèque `design-md/`** : si la demande évoque une marque ou un style
-   (ex. « style Stripe », « comme Linear »), lire le `DESIGN.md` du dossier correspondant dans
-   `design-md/`. Le nom du dossier peut porter une extension : `linear.app`, `mistral.ai`, `x.ai`.
+2. **S'inspirer de vrais sites professionnels du même métier** (restaurant, artisan, commerce) :
+   vraies photos, mise en page sobre, informations pratiques en évidence. Pas d'images générées
+   par IA, pas de gros titres fantaisie ni de jeux de mots illustrés : l'utilisateur les a refusés.
    Si un `DESIGN.md` existe à la racine du projet, il fait autorité.
 3. **Synthétiser, ne pas empiler** : les skills de style se contredisent (minimaliste vs
    brutaliste, etc.). Retenir **une direction visuelle principale** adaptée à la demande ;
